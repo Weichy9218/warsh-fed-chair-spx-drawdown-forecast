@@ -1,0 +1,272 @@
+{
+  "schema_version": "woshi_capital_flow_source_ledger_v1",
+  "module": "capital_flow_global_shock",
+  "as_of": "2026-05-15 Asia/Shanghai",
+  "scout_type": "Global shock, dollar, oil, tariffs, and funding capital-flow ledger",
+  "handoff_to_factor_cards": [
+    "F8_fiscal_geo_structural_regime",
+    "F2_macro_growth_inflation",
+    "F6_credit_financial_stability"
+  ],
+  "source_ledger": [
+    {
+      "ledger_id": "GCFL-01",
+      "source_name": "Nominal Broad U.S. Dollar Index (DTWEXBGS) | FRED",
+      "source_url_or_path": "https://fred.stlouisfed.org/series/DTWEXBGS",
+      "url_or_doc": "https://fred.stlouisfed.org/series/DTWEXBGS",
+      "publisher": "FRED, Federal Reserve Bank of St. Louis",
+      "publication_date": "2026-05-11",
+      "observation_date": "2026-05-08",
+      "source_type": "official_time_series",
+      "source_priority": "high",
+      "metric_family": "broad dollar / risk appetite",
+      "metric_name": "Nominal Broad U.S. Dollar Index",
+      "numeric_value": 118.0392,
+      "unit": "index, Jan 2006=100",
+      "value_or_claim": "Latest displayed observation was 118.0392 on 2026-05-08; series is daily and updated 2026-05-11 with next release dated 2026-05-18.",
+      "capital_flow_axis": "flow_direction",
+      "linked_factor_ids": [
+        "F8_fiscal_geo_structural_regime",
+        "F2_macro_growth_inflation",
+        "F6_credit_financial_stability"
+      ],
+      "direction_for_drawdown_risk": "up",
+      "why_relevant": "A firm broad dollar is a proxy for global defensive positioning, tighter global financial conditions, and preference for dollar collateral over risk assets.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "Broad-dollar proxy is not the ICE DXY basket; it is a wider trade-weighted Fed measure."
+    },
+    {
+      "ledger_id": "GCFL-02",
+      "source_name": "Looking Back on Three Decades in Foreign Exchange",
+      "source_url_or_path": "https://www.newyorkfed.org/newsevents/speeches/2026/nor260421",
+      "url_or_doc": "https://www.newyorkfed.org/newsevents/speeches/2026/nor260421",
+      "publisher": "Federal Reserve Bank of New York",
+      "publication_date": "2026-04-21",
+      "observation_date": "2025-2026 context",
+      "source_type": "official_speech",
+      "source_priority": "medium",
+      "metric_family": "broad dollar / cross-border risk appetite",
+      "metric_name": "Interpretation of dollar weakness amid rising yields and falling equities",
+      "numeric_value": null,
+      "unit": null,
+      "value_or_claim": "The speech says that in 2025 the dollar depreciated even as Treasury yields rose and equities fell, but a year later the move appeared more tied to increased FX hedging by foreign investors than to large-scale selling of U.S. assets; it also notes the importance of swap lines and the FIMA repo facility as dollar-liquidity backstops.",
+      "capital_flow_axis": "flow_direction",
+      "linked_factor_ids": [
+        "F8_fiscal_geo_structural_regime",
+        "F6_credit_financial_stability"
+      ],
+      "direction_for_drawdown_risk": "mixed",
+      "why_relevant": "This source helps separate genuine capital flight from market-structure hedging flows, preventing over-reading dollar moves as outright foreign liquidation of U.S. assets.",
+      "access_status": "accessed_primary",
+      "confidence": "medium",
+      "caveat": "Speech text provides interpretive claims and no direct facility-usage table."
+    },
+    {
+      "ledger_id": "GCFL-03",
+      "source_name": "Short-Term Energy Outlook, May 2026",
+      "source_url_or_path": "https://www.eia.gov/outlooks/steo/",
+      "url_or_doc": "https://www.eia.gov/outlooks/steo/",
+      "publisher": "U.S. Energy Information Administration",
+      "publication_date": "2026-05-12",
+      "observation_date": "2026-04",
+      "source_type": "official_outlook",
+      "source_priority": "high",
+      "metric_family": "oil / geopolitical shock",
+      "metric_name": "Middle East disruption assumption and global inventory draw",
+      "numeric_value": 10.5,
+      "unit": "million barrels per day",
+      "value_or_claim": "EIA's May 12, 2026 STEO, completed May 7, assumes a major Middle East disruption with 10.5 million b/d of crude output shut in during April 2026 and projects global liquid-fuels inventories to fall by 2.6 million b/d in 2026, with especially sharp draws in May-June.",
+      "capital_flow_axis": "flow_direction",
+      "linked_factor_ids": [
+        "F8_fiscal_geo_structural_regime",
+        "F2_macro_growth_inflation"
+      ],
+      "direction_for_drawdown_risk": "up",
+      "why_relevant": "An oil supply shock raises inflation and geopolitical risk, which can pull global capital toward safe-haven dollar and Treasury collateral while pressuring equities.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "This is an outlook/scenario source, not an observed spot-price series."
+    },
+    {
+      "ledger_id": "GCFL-04",
+      "source_name": "Actions by the United States Related to the Statutory 4-Year Review of the Section 301 Investigation",
+      "source_url_or_path": "https://www.federalregister.gov/documents/2024/05/20/2024-11193/actions-by-the-united-states-related-to-the-statutory-4-year-review-of-the-section-301-investigation",
+      "url_or_doc": "https://www.federalregister.gov/documents/2024/05/20/2024-11193/actions-by-the-united-states-related-to-the-statutory-4-year-review-of-the-section-301-investigation",
+      "publisher": "Federal Register / Executive Office of the President / USTR",
+      "publication_date": "2024-05-20",
+      "observation_date": "2025-2026 phase-in schedule",
+      "source_type": "official_register_notice",
+      "source_priority": "high",
+      "metric_family": "tariff / trade-policy shock",
+      "metric_name": "Section 301 tariff phase-in schedule",
+      "numeric_value": null,
+      "unit": null,
+      "value_or_claim": "The May 14, 2024 presidential memorandum published at 89 FR 44541 directs USTR to maintain existing Section 301 tariffs and increase tariffs on specified Chinese products, including semiconductors to 50% in 2025 and lithium-ion non-EV batteries, natural graphite, permanent magnets, and medical gloves to 25% in 2026.",
+      "capital_flow_axis": "flow_direction",
+      "linked_factor_ids": [
+        "F8_fiscal_geo_structural_regime",
+        "F2_macro_growth_inflation"
+      ],
+      "direction_for_drawdown_risk": "up",
+      "why_relevant": "Staggered tariff increases extend trade-policy uncertainty and supply-chain cost pressure into 2025-2026, adding to external-shock and inflation-risk channels.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "The notice is a policy directive; realized trade diversion and pricing effects depend on implementation and product exposure."
+    },
+    {
+      "ledger_id": "GCFL-05",
+      "source_name": "Financial Stability Report, May 2026",
+      "source_url_or_path": "https://www.federalreserve.gov/publications/files/financial-stability-report-20260508.pdf",
+      "url_or_doc": "https://www.federalreserve.gov/publications/files/financial-stability-report-20260508.pdf",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "publication_date": "2026-05-08",
+      "observation_date": "2026-04-23",
+      "source_type": "official_financial_stability_report",
+      "source_priority": "high",
+      "metric_family": "funding stress / Treasury market functioning",
+      "metric_name": "Funding risk and Treasury market liquidity assessment",
+      "numeric_value": null,
+      "unit": null,
+      "value_or_claim": "The report assessed vulnerabilities as of 2026-04-23 and said financial stability vulnerabilities were mixed, leverage in the financial sector remained notable, funding risks were moderate, Treasury term premiums increased amid interest-rate volatility partly linked to geopolitical tensions, and Treasury market liquidity briefly weakened before recovering.",
+      "capital_flow_axis": "flow_velocity",
+      "linked_factor_ids": [
+        "F6_credit_financial_stability",
+        "F8_fiscal_geo_structural_regime",
+        "F2_macro_growth_inflation"
+      ],
+      "direction_for_drawdown_risk": "up",
+      "why_relevant": "When leverage is notable and liquidity briefly weakens, shocks can accelerate rotation into the most liquid collateral and amplify equity drawdown transmission.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "Qualitative assessment rather than a single market-stress index."
+    },
+    {
+      "ledger_id": "GCFL-06",
+      "source_name": "Factors Affecting Reserve Balances (H.4.1), current release",
+      "source_url_or_path": "https://www.federalreserve.gov/releases/h41/current/",
+      "url_or_doc": "https://www.federalreserve.gov/releases/h41/current/",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "publication_date": "2026-05-14",
+      "observation_date": "2026-05-13",
+      "source_type": "official_statistical_release",
+      "source_priority": "high",
+      "metric_family": "dollar funding / swap lines",
+      "metric_name": "Central bank liquidity swaps outstanding",
+      "numeric_value": 42000000,
+      "unit": "USD",
+      "value_or_claim": "The H.4.1 release dated 2026-05-14 (week ended 2026-05-13) showed central bank liquidity swaps outstanding at $42 million.",
+      "capital_flow_axis": "flow_velocity",
+      "linked_factor_ids": [
+        "F6_credit_financial_stability",
+        "F8_fiscal_geo_structural_regime"
+      ],
+      "direction_for_drawdown_risk": "down",
+      "why_relevant": "Low outstanding swap usage argues against an acute contemporaneous global dollar funding squeeze at the cutoff.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "A low balance does not rule out latent stress because standing backstops can suppress usage until conditions worsen."
+    },
+    {
+      "ledger_id": "GCFL-07",
+      "source_name": "Factors Affecting Reserve Balances (H.4.1), current release",
+      "source_url_or_path": "https://www.federalreserve.gov/releases/h41/current/",
+      "url_or_doc": "https://www.federalreserve.gov/releases/h41/current/",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "publication_date": "2026-05-14",
+      "observation_date": "2026-05-13",
+      "source_type": "official_statistical_release",
+      "source_priority": "high",
+      "metric_family": "money-market / foreign official funding",
+      "metric_name": "Reverse repurchase agreements with foreign official and international accounts",
+      "numeric_value": 298300000000,
+      "unit": "USD",
+      "value_or_claim": "The same H.4.1 release showed reverse repurchase agreements with foreign official and international accounts outstanding at $298.3 billion, versus $299.6 billion total reverse repos.",
+      "capital_flow_axis": "flow_quantity",
+      "linked_factor_ids": [
+        "F6_credit_financial_stability",
+        "F8_fiscal_geo_structural_regime"
+      ],
+      "direction_for_drawdown_risk": "up",
+      "why_relevant": "Large foreign-official repo balances indicate sizable use of Fed money-market infrastructure for dollar liquidity and collateral management, consistent with defensive reserve positioning.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "This series reflects official cash/collateral management and is not a direct read on private-sector risk appetite or net selling of U.S. equities."
+    },
+    {
+      "ledger_id": "GCFL-08",
+      "source_name": "Treasury International Capital (TIC) Press Releases by Topic",
+      "source_url_or_path": "https://home.treasury.gov/data/tic-press-releases-by-topic",
+      "url_or_doc": "https://home.treasury.gov/data/tic-press-releases-by-topic",
+      "publisher": "U.S. Department of the Treasury",
+      "publication_date": null,
+      "observation_date": "2026-05-15 page access",
+      "source_type": "official_release_calendar",
+      "source_priority": "high",
+      "metric_family": "cross-border risk appetite / foreign demand for U.S. securities",
+      "metric_name": "Availability of monthly TIC flow release before cutoff",
+      "numeric_value": null,
+      "unit": null,
+      "value_or_claim": "Treasury's TIC release page indicated the next monthly cross-border financial-flow release was scheduled for 2026-05-18 at 4:00 p.m. Washington time, so the March 2026 monthly TIC data were not yet available before the 2026-05-15 Asia/Shanghai cutoff.",
+      "capital_flow_axis": "flow_quantity",
+      "linked_factor_ids": [
+        "F8_fiscal_geo_structural_regime",
+        "F6_credit_financial_stability"
+      ],
+      "direction_for_drawdown_risk": "mixed",
+      "why_relevant": "This defines the official boundary on directly observable foreign net purchases/sales of U.S. long-term securities at the cutoff.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "This page is a release calendar/index and does not itself provide the missing March 2026 flow values."
+    }
+  ],
+  "extraction_plan": {
+    "evidence_cutoff": "Use only material published or observable on/before 2026-05-15 Asia/Shanghai; later releases only as named out-of-window context and not as contemporaneous evidence.",
+    "source_family_order": [
+      "Federal Reserve/FRED funding and dollar series",
+      "NY Fed funding/liquidity commentary",
+      "EIA oil-shock outlooks",
+      "Federal Register/USTR tariff notices",
+      "Treasury TIC release calendar and methodology pages"
+    ],
+    "normalization_rules": [
+      "Separate publication_date from observation_date whenever possible.",
+      "Use direct official URLs for audit.",
+      "Treat search results only as discovery leads, not final extracted values.",
+      "Mark missing pre-cutoff TIC flow quantities explicitly rather than inferring them."
+    ]
+  },
+  "credibility_rules": [
+    "Prefer official Fed/FRED, Treasury/TIC, EIA, Federal Register, and NY Fed materials over commentary.",
+    "Use search snippets only for discovery; ledger values require direct source access unless flagged otherwise.",
+    "Do not treat post-cutoff releases, social-media screenshots, or secondary summaries as source of truth for contemporaneous conditions.",
+    "Distinguish observed balances or index values from outlook/scenario assumptions and from interpretive speeches."
+  ],
+  "implication_for_capital_flows": {
+    "summary": "As of the cutoff, the evidence tilts toward defensive demand for dollar/Treasury collateral under geopolitical, oil, tariff, and funding-shock scenarios, but not toward a proven contemporaneous foreign liquidation of U.S. assets.",
+    "broad_dollar_and_risk_appetite": "The broad Fed dollar index remained firm into early May 2026, consistent with tighter global financial conditions and safe-haven dollar demand.",
+    "oil_and_geopolitical_channel": "EIA's May 2026 STEO embeds a severe Middle East disruption scenario, reinforcing the risk of higher oil prices, inflation pressure, and global de-risking.",
+    "tariff_and_trade_policy_channel": "Section 301 tariff increases phase into 2025 and 2026, extending trade-policy friction and supply-chain cost pressure beyond 2024.",
+    "funding_and_collateral_channel": "Fed stability and H.4.1 sources show moderate funding risks, some Treasury-market strain, very low swap-line usage, and large foreign-official repo balances—consistent with a functioning but defensive dollar-collateral system rather than a full funding crisis.",
+    "interpretive_balance": "The NY Fed speech cautions that dollar moves can reflect FX hedging mechanics rather than large-scale foreign selling of U.S. assets, so a weaker dollar alone should not be read as decisive capital flight."
+  },
+  "missing_data": [
+    "Latest monthly TIC flow quantities for March 2026 were not yet released before 2026-05-15 Asia/Shanghai; next scheduled Treasury release was 2026-05-18 Washington time.",
+    "No directly accessed pre-cutoff official TIC table in this scout yielded end-March 2026 foreign holdings of Treasury securities.",
+    "No direct ICE DXY primary series was opened; the ledger uses FRED's Nominal Broad U.S. Dollar Index as the official broad-dollar proxy."
+  ],
+  "do_not_use": [
+    "Social-media posts or screenshots as source of truth.",
+    "Search-result snippets as extracted values unless explicitly labeled search_summary_only.",
+    "Post-2026-05-15 releases as contemporaneous evidence for this ledger.",
+    "Secondary commentary that paraphrases official tariff, funding, or TIC data without direct document access."
+  ],
+  "source_module": "global_shock_dollar_oil_tariffs_funding_capital_flow_ledger",
+  "_collector": {
+    "collected_at": "2026-05-15T20:59:46Z",
+    "source": "main_agent_finalize",
+    "task_id": "woshi-capital-flow-global-shock-2026-05-15-v2",
+    "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_capital_flow_source_scout_codex_sub2api_haoxiang_subagents_044411/woshi-capital-flow-global-shock-2026-05-15-v2/main_agent.jsonl",
+    "warnings": []
+  }
+}

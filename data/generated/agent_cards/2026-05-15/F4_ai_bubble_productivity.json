@@ -1,0 +1,187 @@
+{
+  "module": "F4_ai_bubble_productivity",
+  "as_of": "2026-05-15 Asia/Shanghai",
+  "factor": "F4_ai_bubble_productivity",
+  "weight": 12,
+  "factor_score": 1.5,
+  "weighted_contribution": 0.18,
+  "confidence": "medium",
+  "raw_indicators": [
+    {
+      "id": "growth_vs_sp500_proxy",
+      "indicator": "QQQ / SPY",
+      "latest_value": 0.962067,
+      "unit": "ratio",
+      "date": "2026-05-15",
+      "change_20_obs_pct": 6.286567,
+      "direction_for_drawdown_risk": "AI/growth outperformance can signal crowding",
+      "source": "Wind paid database",
+      "source_codes": "QQQ.O,SPY.P",
+      "caveat": "Derived locally from Wind close series; not a resolution source."
+    },
+    {
+      "id": "technology_sector_vs_sp500_proxy",
+      "indicator": "XLK / SPY",
+      "latest_value": 0.239919,
+      "unit": "ratio",
+      "date": "2026-05-15",
+      "change_20_obs_pct": 12.622661,
+      "direction_for_drawdown_risk": "tech outperformance can signal AI-led concentration",
+      "source": "Wind paid database",
+      "source_codes": "XLK.P,SPY.P",
+      "caveat": "Derived locally from Wind close series; not a resolution source."
+    },
+    {
+      "id": "equal_weight_vs_cap_weight_proxy",
+      "indicator": "RSP / SPY",
+      "latest_value": 0.272211,
+      "unit": "ratio",
+      "date": "2026-05-15",
+      "change_20_obs_pct": -5.319265,
+      "direction_for_drawdown_risk": "weak equal-weight confirms narrow AI/mega-cap leadership",
+      "source": "Wind paid database",
+      "source_codes": "RSP.P,SPY.P",
+      "caveat": "Derived locally from Wind close series; not a resolution source."
+    },
+    {
+      "id": "mag7_weight_pct",
+      "indicator": "mag7_weight_pct",
+      "latest_value": 35.045032,
+      "unit": "percent",
+      "date": "14-May-2026",
+      "components": "NVDA,AAPL,MSFT,AMZN,GOOGL,GOOG,META,TSLA",
+      "direction_for_drawdown_risk": "higher Mag7 weight raises AI concentration risk",
+      "source": "State Street SPDR SPY daily holdings",
+      "source_url": "https://www.ssga.com/us/en/intermediary/etfs/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
+      "caveat": "Derived from public SPY holdings weights; treats GOOGL and GOOG as Alphabet share classes."
+    },
+    {
+      "id": "MSFT_capex_to_ocf",
+      "indicator": "MSFT capex / operating cash flow",
+      "latest_value": 0.661454,
+      "unit": "ratio",
+      "date": "2026-03-31",
+      "filed": "2026-04-29",
+      "direction_for_drawdown_risk": "higher capex/OCF raises AI payback risk if revenue evidence lags",
+      "source": "SEC companyfacts API / derived locally",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+      "caveat": "abs(capex) divided by operating cash flow using latest quarterly SEC frames."
+    },
+    {
+      "id": "META_capex_to_ocf",
+      "indicator": "META capex / operating cash flow",
+      "latest_value": 0.589493,
+      "unit": "ratio",
+      "date": "2026-03-31",
+      "filed": "2026-04-30",
+      "direction_for_drawdown_risk": "higher capex/OCF raises AI payback risk if revenue evidence lags",
+      "source": "SEC companyfacts API / derived locally",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+      "caveat": "abs(capex) divided by operating cash flow using latest quarterly SEC frames."
+    },
+    {
+      "id": "GOOGL_capex_to_ocf",
+      "indicator": "GOOGL capex / operating cash flow",
+      "latest_value": 0.779078,
+      "unit": "ratio",
+      "date": "2026-03-31",
+      "filed": "2026-04-30",
+      "direction_for_drawdown_risk": "higher capex/OCF raises AI payback risk if revenue evidence lags",
+      "source": "SEC companyfacts API / derived locally",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+      "caveat": "abs(capex) divided by operating cash flow using latest quarterly SEC frames."
+    }
+  ],
+  "latest_signal": "AI/mega-cap leadership remains strong and narrow: QQQ/SPY 6.286567%, XLK/SPY 12.622661%, RSP/SPY -5.319265%, SPY Mag7 35.045032%; SEC capex/OCF ratios: MSFT 0.661454x, META 0.589493x, GOOGL 0.779078x.",
+  "evidence": [
+    {
+      "claim": "Growth and technology leadership outperformed over 20 observations.",
+      "value": "QQQ/SPY 6.286567%, XLK/SPY 12.622661%",
+      "source": "Wind paid database",
+      "date": "2026-05-15",
+      "direction": "+",
+      "caveat": "Proxy leadership measures derived locally from Wind closes; signal concentration/crowding rather than standalone valuation."
+    },
+    {
+      "claim": "Equal-weight proxy underperformed, indicating narrow leadership.",
+      "value": "RSP/SPY -5.319265%",
+      "source": "Wind paid database",
+      "date": "2026-05-15",
+      "direction": "+",
+      "caveat": "Uses ETF relative performance as breadth proxy; does not isolate AI from other mega-cap drivers."
+    },
+    {
+      "claim": "SPY Mag7 weight remained elevated, reinforcing concentration risk.",
+      "value": "35.045032%",
+      "source": "State Street SPDR SPY daily holdings",
+      "date": "2026-05-14",
+      "direction": "+",
+      "caveat": "Derived from public SPY holdings weights and includes both Alphabet share classes."
+    },
+    {
+      "claim": "Hyperscaler capex/OCF ratios were high for major AI spenders.",
+      "value": "MSFT 0.661454x, META 0.589493x, GOOGL 0.779078x",
+      "source": "SEC companyfacts API / derived locally",
+      "date": "2026-03-31",
+      "direction": "0",
+      "caveat": "High spend intensity raises payback risk, but missing direct AI revenue/productivity linkage keeps this evidence mixed rather than fully bearish."
+    }
+  ],
+  "trigger_status": "watch",
+  "what_would_change_this_score": "Raise if AI revenue/payback evidence disappoints or semiconductor EPS revisions roll over; lower if capex is matched by broad free-cash-flow and productivity evidence across hyperscalers and customers.",
+  "double_counting_guardrail": "Only score AI incremental risk or productivity offset here; broad valuation remains F3.",
+  "missing_data": [
+    "cloud revenue table",
+    "AI revenue/productivity evidence",
+    "semiconductor EPS revisions and AI basket valuation",
+    "structural: SEC primary-tag gaps listed in sec_ai_capex_ocf_diagnostics."
+  ],
+  "schema_version": "woshi_factor_card_v2",
+  "source_ledger_dependencies": [
+    {
+      "module": "capital_flow_ai_payback",
+      "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_ai_payback.json",
+      "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_ai_payback.json",
+      "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_ai_payback*.json",
+      "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+      "exists": true,
+      "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+    },
+    {
+      "module": "capital_flow_options_positioning",
+      "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_options_positioning.json",
+      "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_options_positioning.json",
+      "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_options_positioning*.json",
+      "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+      "exists": true,
+      "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+    }
+  ],
+  "source_ledger_refs": [],
+  "capital_flow_axis_impacts": [
+    {
+      "axis": "flow_quantity",
+      "direction": "bearish",
+      "rationale": "High capex/OCF ratios at MSFT, META, and GOOGL imply large AI investment flow volume that can amplify payback risk if monetization lags."
+    },
+    {
+      "axis": "flow_direction",
+      "direction": "bearish",
+      "rationale": "QQQ/SPY and XLK/SPY outperformance alongside RSP/SPY weakness indicate flows are concentrating into AI-linked mega-cap leadership rather than broadening across the index."
+    },
+    {
+      "axis": "flow_velocity",
+      "direction": "mixed",
+      "rationale": "Recent leadership acceleration is strong, but without filled cloud revenue and productivity gaps the speed of durable AI monetization versus crowding cannot yet be cleanly separated."
+    }
+  ],
+  "aggregation_notes": "Seeded recommended_card retained: local evidence already supports a +1.5 watch-level AI concentration/payback risk signal, while unresolved web-fillable gaps limit confidence from moving above medium. This module scores only incremental AI bubble/productivity effects and should not absorb broad valuation or generic concentration already handled elsewhere.",
+  "contrary_evidence": [],
+  "_collector": {
+    "collected_at": "2026-05-15T21:04:59Z",
+    "source": "task_summary",
+    "task_id": "woshi-factor-F4-ai-bubble-productivity-2026-05-15-v2",
+    "main_agent_path": "",
+    "original_module": "F4_ai_bubble_productivity"
+  }
+}

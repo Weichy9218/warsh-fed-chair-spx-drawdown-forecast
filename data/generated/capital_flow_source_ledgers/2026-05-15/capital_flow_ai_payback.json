@@ -1,0 +1,350 @@
+{
+  "schema_version": "woshi_capital_flow_source_ledger_v1",
+  "module": "capital_flow_ai_payback",
+  "as_of": "2026-05-15 Asia/Shanghai",
+  "scout_type": "AI payback and semiconductor revisions capital-flow ledger",
+  "handoff_to_factor_cards": [
+    "F3_equity_valuation_market_structure",
+    "F4_ai_bubble_productivity",
+    "F2_macro_growth_inflation"
+  ],
+  "source_ledger": [
+    {
+      "ledger_id": "L1",
+      "source_name": "Amazon.com Announces First Quarter Results",
+      "source_url_or_path": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-First-Quarter-Results/",
+      "url_or_doc": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-First-Quarter-Results/",
+      "publisher": "Amazon Investor Relations",
+      "publication_date": null,
+      "observation_date": "2026-03-31",
+      "source_type": "earnings release",
+      "source_priority": "primary",
+      "metric_family": "hyperscaler_ai_capex_fcf_coverage",
+      "metric_name": "TTM operating cash flow versus property and equipment purchases",
+      "numeric_value": 2.5,
+      "unit": "x",
+      "value_or_claim": "Trailing-twelve-month operating cash flow was $148.5B versus $59.3B of property and equipment purchases, while trailing free cash flow fell to $1.2B from $25.9B; the release said the free-cash-flow decline was mainly due to higher property and equipment purchases largely reflecting AI investments.",
+      "capital_flow_axis": "flow_quantity",
+      "linked_factor_ids": [
+        "F4_ai_bubble_productivity",
+        "F2_macro_growth_inflation"
+      ],
+      "direction_for_drawdown_risk": "mixed",
+      "why_relevant": "Shows AI buildout is being funded by very large internal cash generation, but near-term free-cash-flow coverage has tightened sharply; this is the clearest direct test of whether AI capex is productive or duration-like.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "Coverage ratio is derived from source-stated TTM figures and is not a GAAP management metric; property and equipment purchases are not solely AI-related."
+    },
+    {
+      "ledger_id": "L2",
+      "source_name": "Amazon.com Announces First Quarter Results",
+      "source_url_or_path": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-First-Quarter-Results/",
+      "url_or_doc": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-First-Quarter-Results/",
+      "publisher": "Amazon Investor Relations",
+      "publication_date": null,
+      "observation_date": "2026-03-31",
+      "source_type": "earnings release",
+      "source_priority": "primary",
+      "metric_family": "cloud_growth_backlog_ai_disclosure",
+      "metric_name": "AWS net sales growth",
+      "numeric_value": 28,
+      "unit": "% YoY",
+      "value_or_claim": "AWS net sales were $37.6B, up 28% year over year in Q1 2026; management said AWS posted its fastest growth in 15 quarters.",
+      "capital_flow_axis": "flow_velocity",
+      "linked_factor_ids": [
+        "F4_ai_bubble_productivity",
+        "F2_macro_growth_inflation"
+      ],
+      "direction_for_drawdown_risk": "decreases",
+      "why_relevant": "Faster AWS growth is direct evidence that some AI infrastructure spend is already translating into revenue acceleration rather than only long-duration promise.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "AWS growth includes non-AI cloud demand too; no explicit RPO/backlog metric was extracted from this page."
+    },
+    {
+      "ledger_id": "L3",
+      "source_name": "Alphabet 2026 Q1 Earnings Call",
+      "source_url_or_path": "https://abc.xyz/investor/events/event-details/2026/2026-Q1-Earnings-Call-2026-nW8kCrBAKS/default.aspx",
+      "url_or_doc": "https://abc.xyz/investor/events/event-details/2026/2026-Q1-Earnings-Call-2026-nW8kCrBAKS/default.aspx",
+      "publisher": "Alphabet Investor Relations",
+      "publication_date": null,
+      "observation_date": "2026-03-31",
+      "source_type": "earnings call page",
+      "source_priority": "primary",
+      "metric_family": "cloud_growth_backlog_ai_disclosure",
+      "metric_name": "Google Cloud revenue growth",
+      "numeric_value": 63,
+      "unit": "% YoY",
+      "value_or_claim": "Google Cloud revenue was up 63% year over year in Q1 2026, surpassing $20B for the first time.",
+      "capital_flow_axis": "flow_velocity",
+      "linked_factor_ids": [
+        "F4_ai_bubble_productivity",
+        "F2_macro_growth_inflation"
+      ],
+      "direction_for_drawdown_risk": "decreases",
+      "why_relevant": "Strong cloud growth supports the case that AI-related capex is converting into recognized revenue, not just narrative multiple expansion.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "The accessed page did not disclose exact Q1 2026 capex in the returned summary."
+    },
+    {
+      "ledger_id": "L4",
+      "source_name": "Alphabet 2026 Q1 Earnings Call",
+      "source_url_or_path": "https://abc.xyz/investor/events/event-details/2026/2026-Q1-Earnings-Call-2026-nW8kCrBAKS/default.aspx",
+      "url_or_doc": "https://abc.xyz/investor/events/event-details/2026/2026-Q1-Earnings-Call-2026-nW8kCrBAKS/default.aspx",
+      "publisher": "Alphabet Investor Relations",
+      "publication_date": null,
+      "observation_date": "2026-03-31",
+      "source_type": "earnings call page",
+      "source_priority": "primary",
+      "metric_family": "cloud_growth_backlog_ai_disclosure",
+      "metric_name": "Google Cloud backlog",
+      "numeric_value": 460,
+      "unit": "USD bn+",
+      "value_or_claim": "Google Cloud backlog nearly doubled sequentially to over $460B; the number of $100M-$1B deals doubled year over year, multiple $1B+ deals were signed, and customers exceeded initial Cloud commitments by 45%.",
+      "capital_flow_axis": "flow_quantity",
+      "linked_factor_ids": [
+        "F4_ai_bubble_productivity",
+        "F2_macro_growth_inflation"
+      ],
+      "direction_for_drawdown_risk": "decreases",
+      "why_relevant": "Large committed backlog and bigger deal sizes argue that AI demand is being contractualized rather than merely bid up in equity valuations.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "Backlog was management commentary on the earnings-call page, not a standardized audited RPO figure in this extract."
+    },
+    {
+      "ledger_id": "L5",
+      "source_name": "Microsoft FY26 Q3 Press Release / Webcast",
+      "source_url_or_path": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q3/press-release-webcast",
+      "url_or_doc": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q3/press-release-webcast",
+      "publisher": "Microsoft Investor Relations",
+      "publication_date": null,
+      "observation_date": "2026-03-31",
+      "source_type": "earnings release landing page",
+      "source_priority": "primary",
+      "metric_family": "cloud_growth_backlog_ai_disclosure",
+      "metric_name": "Quarterly revenue and cloud/AI growth framing",
+      "numeric_value": 82.9,
+      "unit": "USD bn revenue",
+      "value_or_claim": "Microsoft reported FY26 Q3 revenue of $82.9B, up 18% year over year, and the accessible page framed the quarter as driven by cloud and AI strength.",
+      "capital_flow_axis": "flow_velocity",
+      "linked_factor_ids": [
+        "F4_ai_bubble_productivity",
+        "F2_macro_growth_inflation"
+      ],
+      "direction_for_drawdown_risk": "decreases",
+      "why_relevant": "Provides corroborating hyperscaler evidence that AI-linked growth remained strong into the March 2026 quarter.",
+      "access_status": "accessed_primary",
+      "confidence": "med",
+      "caveat": "The available query summary did not preserve exact capex, free-cash-flow, Azure growth, or backlog figures, so this entry is corroborative rather than complete."
+    },
+    {
+      "ledger_id": "L6",
+      "source_name": "SPDR S&P 500 ETF Trust Factsheet",
+      "source_url_or_path": "https://www.ssga.com/library-content/products/factsheets/etfs/us/factsheet-us-en-spy.pdf",
+      "url_or_doc": "https://www.ssga.com/library-content/products/factsheets/etfs/us/factsheet-us-en-spy.pdf",
+      "publisher": "State Street Global Advisors",
+      "publication_date": null,
+      "observation_date": "2026-03-31",
+      "source_type": "ETF factsheet PDF",
+      "source_priority": "primary",
+      "metric_family": "ai_basket_valuation_index_concentration",
+      "metric_name": "Top-10 holdings concentration and Information Technology sector weight",
+      "numeric_value": 36.48,
+      "unit": "% of portfolio",
+      "value_or_claim": "Using the factsheet's stated weights, the top 10 holdings sum to 36.48% of the fund; NVIDIA is 7.58%, Apple 6.66%, Microsoft 4.91%, Amazon 3.64%, and Information Technology is 32.91% of sector weight. Number of holdings was 503.",
+      "capital_flow_axis": "flow_direction",
+      "linked_factor_ids": [
+        "F3_equity_valuation_market_structure",
+        "F4_ai_bubble_productivity"
+      ],
+      "direction_for_drawdown_risk": "increases",
+      "why_relevant": "Even if AI earnings are real, extreme mega-cap concentration means capital flows are crowded into a narrow set of index-heavy names that can amplify any disappointment.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "Top-10 concentration is simple arithmetic derived from the factsheet's listed weights; SPY is a broad-market proxy, not a bespoke AI basket."
+    },
+    {
+      "ledger_id": "L7",
+      "source_name": "SPDR S&P 500 ETF Trust product page",
+      "source_url_or_path": "https://www.ssga.com/us/en/intermediary/etfs/spdr-sp-500-etf-trust-spy",
+      "url_or_doc": "https://www.ssga.com/us/en/intermediary/etfs/spdr-sp-500-etf-trust-spy",
+      "publisher": "State Street Global Advisors",
+      "publication_date": null,
+      "observation_date": "2026-05-14",
+      "source_type": "ETF product page",
+      "source_priority": "primary",
+      "metric_family": "ai_basket_valuation_index_concentration",
+      "metric_name": "Forward P/E",
+      "numeric_value": 22.91,
+      "unit": "x FY1 forward P/E",
+      "value_or_claim": "As of 2026-05-14, SPY showed forward P/E of 22.91x, price/book of 5.43x, 504 holdings, and weighted average market cap of about $1.688T.",
+      "capital_flow_axis": "flow_direction",
+      "linked_factor_ids": [
+        "F3_equity_valuation_market_structure",
+        "F4_ai_bubble_productivity"
+      ],
+      "direction_for_drawdown_risk": "increases",
+      "why_relevant": "A high market-level valuation proxy near the cutoff raises the chance that AI-linked winners are already embedded in a long-duration, valuation-sensitive structure.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "This is a fund-level proxy for broad S&P 500 valuation and concentration, not a pure measure of standalone AI-basket valuation."
+    },
+    {
+      "ledger_id": "L8",
+      "source_name": "EIA Today in Energy: EIA extends five key energy forecasts through December 2026",
+      "source_url_or_path": "https://www.eia.gov/Todayinenergy/detail.php?id=64264",
+      "url_or_doc": "https://www.eia.gov/Todayinenergy/detail.php?id=64264",
+      "publisher": "U.S. Energy Information Administration",
+      "publication_date": null,
+      "observation_date": "2025-2026 forecast horizon",
+      "source_type": "government analysis page",
+      "source_priority": "primary",
+      "metric_family": "power_data_center_constraints",
+      "metric_name": "U.S. electricity demand growth linked to data centers and semiconductor factories",
+      "numeric_value": 2,
+      "unit": "% annual growth",
+      "value_or_claim": "EIA said U.S. electricity consumption increased 2% in 2024 and is forecast to grow another 2% in both 2025 and 2026, driven mainly by new semiconductor and battery factories and expanding data center demand; EIA expects 26 GW of new solar capacity in 2025 and 22 GW in 2026.",
+      "capital_flow_axis": "flow_velocity",
+      "linked_factor_ids": [
+        "F2_macro_growth_inflation",
+        "F4_ai_bubble_productivity"
+      ],
+      "direction_for_drawdown_risk": "increases",
+      "why_relevant": "Shows the physical infrastructure demand behind AI is real, but also highlights power availability as a possible bottleneck that could delay monetization and flip AI from support to drawdown amplifier.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "This is a national forecast, not a direct measure of local interconnection or transmission constraints at specific data-center hubs."
+    },
+    {
+      "ledger_id": "L9",
+      "source_name": "NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2026",
+      "source_url_or_path": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/",
+      "url_or_doc": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/",
+      "publisher": "NVIDIA Investor Relations",
+      "publication_date": null,
+      "observation_date": null,
+      "source_type": "search lead to primary earnings release",
+      "source_priority": "lead",
+      "metric_family": "semiconductor_realized_earnings_eps_revisions",
+      "metric_name": "Official Q4 FY2026 results page identified",
+      "numeric_value": null,
+      "unit": null,
+      "value_or_claim": "Official NVIDIA IR press release and quarterly presentation for Q4 FY2026 were identified within the cutoff, but no direct extraction was performed in this run.",
+      "capital_flow_axis": "flow_velocity",
+      "linked_factor_ids": [
+        "F4_ai_bubble_productivity",
+        "F3_equity_valuation_market_structure"
+      ],
+      "direction_for_drawdown_risk": "uncertain",
+      "why_relevant": "Confirms a primary-source path for semiconductor realized earnings, but it is not yet usable as extracted numeric evidence in this ledger.",
+      "access_status": "search_summary_only",
+      "confidence": "low",
+      "caveat": "Search lead only; do not treat as extracted fundamental data."
+    },
+    {
+      "ledger_id": "L10",
+      "source_name": "AMD Reports First Quarter 2026 Financial Results",
+      "source_url_or_path": "https://ir.amd.com/news-events/press-releases/detail/1284/amd-reports-first-quarter-2026-financial-results",
+      "url_or_doc": "https://ir.amd.com/news-events/press-releases/detail/1284/amd-reports-first-quarter-2026-financial-results",
+      "publisher": "AMD Investor Relations",
+      "publication_date": "2026-05-05",
+      "observation_date": "2026-03-28",
+      "source_type": "search lead to primary earnings release and 10-Q",
+      "source_priority": "lead",
+      "metric_family": "semiconductor_realized_earnings_eps_revisions",
+      "metric_name": "Official Q1 2026 results and 10-Q identified",
+      "numeric_value": null,
+      "unit": null,
+      "value_or_claim": "Official AMD press release, 8-K, and 10-Q were identified within the cutoff, but no direct extraction of realized AI/Data Center earnings or EPS-revision language was performed in this run.",
+      "capital_flow_axis": "flow_velocity",
+      "linked_factor_ids": [
+        "F4_ai_bubble_productivity",
+        "F3_equity_valuation_market_structure"
+      ],
+      "direction_for_drawdown_risk": "uncertain",
+      "why_relevant": "Confirms the primary-source path for supplier-side realized earnings, but the ledger still lacks extracted revision or realized-growth detail.",
+      "access_status": "search_summary_only",
+      "confidence": "low",
+      "caveat": "Search lead only; do not treat as extracted semiconductor earnings evidence."
+    }
+  ],
+  "extraction_plan": [
+    {
+      "step": 1,
+      "focus": "Hyperscaler AI capex, free-cash-flow coverage, and cloud monetization",
+      "status": "completed_primary_access",
+      "result": "Amazon, Alphabet, and Microsoft primary IR pages were directly accessed; Amazon provided the cleanest capex/FCF evidence, Alphabet the cleanest monetization/backlog evidence, and Microsoft served as corroboration."
+    },
+    {
+      "step": 2,
+      "focus": "AI basket valuation and concentration",
+      "status": "completed_primary_access",
+      "result": "SSGA SPY factsheet PDF and live ETF page were directly accessed to anchor top-holdings concentration, sector concentration, and valuation proxy near the cutoff."
+    },
+    {
+      "step": 3,
+      "focus": "Power and data-center constraints",
+      "status": "completed_primary_access",
+      "result": "EIA national electricity-demand guidance was directly accessed to document data-center and semiconductor-factory demand growth plus supply additions."
+    },
+    {
+      "step": 4,
+      "focus": "Semiconductor realized earnings and EPS revisions",
+      "status": "partial",
+      "result": "NVIDIA and AMD official IR pages were identified but not directly extracted; no local FactSet/consensus revision pack path surfaced during this run, so semiconductor revision confirmation remains incomplete."
+    }
+  ],
+  "credibility_rules": [
+    "Prefer directly accessed official IR, SEC, SSGA, and EIA documents over search snippets or media summaries.",
+    "Use search results only as leads unless explicitly labeled search_summary_only in the ledger.",
+    "Keep publication_date separate from observation_date; when unavailable, leave publication_date null rather than infer it.",
+    "Do not use facts published after 2026-05-15 Asia/Shanghai as contemporaneous evidence.",
+    "Derived metrics are allowed only when they are simple arithmetic from source-stated figures and the caveat discloses the derivation.",
+    "Treat ETF-level concentration as a market-structure proxy for AI crowding, not as a pure AI-basket measure."
+  ],
+  "implication_for_capital_flows": {
+    "current_read": "Mixed-supportive rather than purely speculative: the ledger shows direct monetization and contractual demand in cloud/AI, but also sharp free-cash-flow compression from infrastructure spending and very high mega-cap concentration.",
+    "supportive_to_productive_ai": [
+      "Amazon AWS grew 28% YoY while Amazon still generated $148.5B of TTM operating cash flow, showing hyperscalers can internally fund large AI capex even as free cash flow compresses.",
+      "Alphabet reported Google Cloud revenue up 63% YoY and backlog above $460B, which is strong evidence of paid demand rather than only equity-market narrative.",
+      "Microsoft's FY26 Q3 page corroborated that cloud and AI strength was still driving large-scale revenue growth into the March 2026 quarter."
+    ],
+    "flip_to_drawdown_amplifier_if": [
+      "Cloud revenue growth and backlog growth decelerate meaningfully while capex/property-equipment purchases remain elevated, causing FCF coverage to deteriorate further.",
+      "Semiconductor realized earnings or consensus EPS revisions roll over, breaking the link between hyperscaler spending and near-term supplier earnings delivery.",
+      "Market concentration stays extreme or rises further, so any AI disappointment transmits through a narrow set of index-heavy names.",
+      "Power availability, interconnection, or data-center build constraints slow deployment enough that booked demand cannot convert into recognized revenue on time."
+    ],
+    "highest_sensitivity_metrics": [
+      "Hyperscaler TTM operating cash flow, free cash flow, and property-and-equipment purchases",
+      "Cloud revenue growth, backlog/RPO, and large-deal disclosures",
+      "Semiconductor Data Center/AI revenue and consensus EPS revision breadth",
+      "Top-10 index concentration, forward P/E, and IT-sector weight",
+      "Electricity-demand growth versus available generation and transmission additions"
+    ]
+  },
+  "missing_data": [
+    "No directly accessed local FactSet or other consensus EPS-revision pack was surfaced, so semiconductor revisions remain under-documented.",
+    "NVIDIA and AMD official results pages were identified but not directly read in this run; those entries remain search_summary_only rather than extracted values.",
+    "Broadcom Q2 FY2026 results were not yet released by the 2026-05-15 cutoff, so a fresh Broadcom semiconductor readout is unavailable contemporaneously.",
+    "Microsoft and Meta primary pages were not fully harvested for exact capex, free-cash-flow, Azure, or data-center-capacity line items in the accessible summaries used here.",
+    "No direct utility/interconnection-queue or regional power-market primary source was opened; the power constraint evidence is national EIA level only."
+  ],
+  "do_not_use": [
+    "Social-media screenshots, anonymous posts, or influencer threads as source of truth.",
+    "Post-cutoff earnings releases, guidance updates, or analyst note revisions published after 2026-05-15 Asia/Shanghai.",
+    "Search-engine snippets for numeric facts unless they are explicitly labeled search_summary_only and treated as leads rather than extracted evidence.",
+    "Generic ETF marketing copy without an as-of date when a dated factsheet or holdings page is available.",
+    "Any factor scores, model weights, drawdown quantiles, or investment advice; this ledger is source evidence only."
+  ],
+  "source_module": "ai_payback_semiconductor_revisions_capital_flow",
+  "_collector": {
+    "collected_at": "2026-05-15T20:59:46Z",
+    "source": "main_agent_finalize",
+    "task_id": "woshi-capital-flow-ai-payback-2026-05-15-v2",
+    "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_capital_flow_source_scout_codex_sub2api_haoxiang_subagents_044411/woshi-capital-flow-ai-payback-2026-05-15-v2/main_agent.jsonl",
+    "warnings": []
+  }
+}

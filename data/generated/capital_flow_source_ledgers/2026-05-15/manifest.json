@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-05-15T20:59:46Z",
+  "output_dir": "/Users/weichy/code/finance_woshi/data/generated/capital_flow_source_ledgers/2026-05-15",
+  "ledger_count": 5,
+  "modules": [
+    "capital_flow_options_positioning",
+    "capital_flow_policy_path",
+    "capital_flow_ai_payback",
+    "capital_flow_treasury_demand",
+    "capital_flow_global_shock"
+  ],
+  "diagnostics": [
+    {
+      "source": "task_summary",
+      "task_id": "woshi-capital-flow-options-positioning-2026-05-15-v2",
+      "main_agent_path": "",
+      "module": "capital_flow_options_positioning",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "task_summary",
+      "task_id": "woshi-capital-flow-policy-path-2026-05-15-v2",
+      "main_agent_path": "",
+      "module": "capital_flow_policy_path",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "task_summary",
+      "task_id": "woshi-capital-flow-ai-payback-2026-05-15-v2",
+      "main_agent_path": "",
+      "module": "capital_flow_ai_payback",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "task_summary",
+      "task_id": "woshi-capital-flow-treasury-demand-2026-05-15-v2",
+      "main_agent_path": "",
+      "module": "capital_flow_treasury_demand",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "task_summary",
+      "task_id": "woshi-capital-flow-global-shock-2026-05-15-v2",
+      "main_agent_path": "",
+      "module": "capital_flow_global_shock",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_record_forecast",
+      "task_id": "woshi-capital-flow-ai-payback-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_capital_flow_source_scout_codex_sub2api_haoxiang_subagents_044411/woshi-capital-flow-ai-payback-2026-05-15-v2/main_agent.jsonl",
+      "module": "capital_flow_ai_payback",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_finalize",
+      "task_id": "woshi-capital-flow-ai-payback-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_capital_flow_source_scout_codex_sub2api_haoxiang_subagents_044411/woshi-capital-flow-ai-payback-2026-05-15-v2/main_agent.jsonl",
+      "module": "capital_flow_ai_payback",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_record_forecast",
+      "task_id": "woshi-capital-flow-global-shock-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_capital_flow_source_scout_codex_sub2api_haoxiang_subagents_044411/woshi-capital-flow-global-shock-2026-05-15-v2/main_agent.jsonl",
+      "module": "capital_flow_global_shock",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_finalize",
+      "task_id": "woshi-capital-flow-global-shock-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_capital_flow_source_scout_codex_sub2api_haoxiang_subagents_044411/woshi-capital-flow-global-shock-2026-05-15-v2/main_agent.jsonl",
+      "module": "capital_flow_global_shock",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_record_forecast",
+      "task_id": "woshi-capital-flow-options-positioning-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_capital_flow_source_scout_codex_sub2api_haoxiang_subagents_044411/woshi-capital-flow-options-positioning-2026-05-15-v2/main_agent.jsonl",
+      "module": "capital_flow_options_positioning",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_finalize",
+      "task_id": "woshi-capital-flow-options-positioning-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_capital_flow_source_scout_codex_sub2api_haoxiang_subagents_044411/woshi-capital-flow-options-positioning-2026-05-15-v2/main_agent.jsonl",
+      "module": "capital_flow_options_positioning",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_record_forecast",
+      "task_id": "woshi-capital-flow-policy-path-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_capital_flow_source_scout_codex_sub2api_haoxiang_subagents_044411/woshi-capital-flow-policy-path-2026-05-15-v2/main_agent.jsonl",
+      "module": "capital_flow_policy_path",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_finalize",
+      "task_id": "woshi-capital-flow-policy-path-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_capital_flow_source_scout_codex_sub2api_haoxiang_subagents_044411/woshi-capital-flow-policy-path-2026-05-15-v2/main_agent.jsonl",
+      "module": "capital_flow_policy_path",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_record_forecast",
+      "task_id": "woshi-capital-flow-treasury-demand-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_capital_flow_source_scout_codex_sub2api_haoxiang_subagents_044411/woshi-capital-flow-treasury-demand-2026-05-15-v2/main_agent.jsonl",
+      "module": "capital_flow_treasury_demand",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_finalize",
+      "task_id": "woshi-capital-flow-treasury-demand-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_capital_flow_source_scout_codex_sub2api_haoxiang_subagents_044411/woshi-capital-flow-treasury-demand-2026-05-15-v2/main_agent.jsonl",
+      "module": "capital_flow_treasury_demand",
+      "status": "accepted",
+      "warnings": []
+    }
+  ]
+}

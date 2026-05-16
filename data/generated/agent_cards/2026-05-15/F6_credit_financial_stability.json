@@ -1,0 +1,160 @@
+{
+  "module": "F6_credit_financial_stability",
+  "as_of": "2026-05-15 Asia/Shanghai",
+  "factor": "F6_credit_financial_stability",
+  "weight": 10,
+  "factor_score": -1.0,
+  "weighted_contribution": -0.1,
+  "confidence": "high",
+  "raw_indicators": [
+    {
+      "id": "BAMLH0A0HYM2_level",
+      "indicator": "ICE BofA US High Yield Index Option-Adjusted Spread latest level",
+      "latest_value": 2.76,
+      "unit": "percent",
+      "date": "2026-05-14",
+      "change_1m": -0.08,
+      "change_3m": -0.19,
+      "direction_for_drawdown_risk": "wider HY spreads raise credit drawdown risk",
+      "source": "FRED / ICE Data Indices, LLC",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+      "caveat": "High-yield credit stress proxy. FRED public history may be license-limited."
+    },
+    {
+      "id": "BAMLC0A0CM_level",
+      "indicator": "ICE BofA US Corporate Index Option-Adjusted Spread latest level",
+      "latest_value": 0.76,
+      "unit": "percent",
+      "date": "2026-05-14",
+      "change_1m": -0.05,
+      "change_3m": -0.03,
+      "direction_for_drawdown_risk": "wider IG spreads raise credit drawdown risk",
+      "source": "FRED / ICE Data Indices, LLC",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
+      "caveat": "Investment-grade credit spread proxy. FRED public history may be license-limited."
+    },
+    {
+      "id": "NFCI_level",
+      "indicator": "Chicago Fed National Financial Conditions Index latest level",
+      "latest_value": -0.524,
+      "unit": "index",
+      "date": "2026-05-08",
+      "change_1m": -0.07,
+      "change_3m": 0.027,
+      "direction_for_drawdown_risk": "higher NFCI means tighter financial conditions",
+      "source": "FRED / Federal Reserve Bank of Chicago",
+      "source_url": "https://fred.stlouisfed.org/series/NFCI",
+      "caveat": "Broad financial-conditions context; weekly."
+    },
+    {
+      "id": "hy_credit_vs_ig_credit_proxy",
+      "indicator": "HYG / LQD",
+      "latest_value": 0.735606,
+      "unit": "ratio",
+      "date": "2026-05-15",
+      "change_20_obs_pct": 0.499275,
+      "direction_for_drawdown_risk": "higher HYG/LQD indicates credit risk appetite versus IG",
+      "source": "Wind paid database",
+      "source_codes": "HYG.P,LQD.P",
+      "caveat": "Derived locally from Wind close series; not a resolution source."
+    }
+  ],
+  "latest_signal": "Credit/financial conditions remain an offset to left-tail risk: HY OAS is 2.76% and tightening, IG OAS is 0.76%, NFCI is -0.524, and HYG/LQD has improved over the past 20 observations.",
+  "evidence": [
+    {
+      "claim": "HY spreads are low/tightening rather than stress-widening.",
+      "value": "2.76%, -0.08pp/1m",
+      "source": "FRED / ICE Data Indices, LLC",
+      "source_name": "ICE BofA US High Yield Index Option-Adjusted Spread via FRED",
+      "source_url_or_path": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+      "publisher": "Federal Reserve Bank of St. Louis / ICE Data Indices, LLC",
+      "date": "2026-05-14",
+      "observation_date": "2026-05-14",
+      "unit": "percent",
+      "direction": "-",
+      "caveat": "Public FRED history may be license-limited, but latest level indicates benign HY stress conditions."
+    },
+    {
+      "claim": "IG spreads are also tight.",
+      "value": "0.76%, -0.05pp/1m",
+      "source": "FRED / ICE Data Indices, LLC",
+      "source_name": "ICE BofA US Corporate Index Option-Adjusted Spread via FRED",
+      "source_url_or_path": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
+      "publisher": "Federal Reserve Bank of St. Louis / ICE Data Indices, LLC",
+      "date": "2026-05-14",
+      "observation_date": "2026-05-14",
+      "unit": "percent",
+      "direction": "-",
+      "caveat": "Investment-grade spread compression argues against ongoing credit contagion."
+    },
+    {
+      "claim": "NFCI is negative, consistent with loose financial conditions.",
+      "value": "-0.524",
+      "source": "FRED / Federal Reserve Bank of Chicago",
+      "source_name": "Chicago Fed National Financial Conditions Index",
+      "source_url_or_path": "https://fred.stlouisfed.org/series/NFCI",
+      "publisher": "Federal Reserve Bank of Chicago via FRED",
+      "date": "2026-05-08",
+      "observation_date": "2026-05-08",
+      "unit": "index",
+      "direction": "-",
+      "caveat": "Weekly series; it captures broad conditions but may lag sudden funding-market stress."
+    }
+  ],
+  "trigger_status": "inactive",
+  "what_would_change_this_score": "Raise sharply if HY OAS widens toward/above 500bp, NFCI rises above zero, or repo/bank/CRE stress appears.",
+  "double_counting_guardrail": "Score financial contagion and credit transmission here; macro growth weakness belongs in F2.",
+  "missing_data": [
+    "leveraged loan/private credit stress",
+    "regional bank/CRE stress",
+    "repo/SOFR/basis funding stress"
+  ],
+  "schema_version": "woshi_factor_card_v2",
+  "source_ledger_dependencies": [
+    {
+      "module": "capital_flow_treasury_demand",
+      "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_treasury_demand.json",
+      "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_treasury_demand.json",
+      "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_treasury_demand*.json",
+      "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+      "exists": true,
+      "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+    },
+    {
+      "module": "capital_flow_global_shock",
+      "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_global_shock.json",
+      "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_global_shock.json",
+      "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_global_shock*.json",
+      "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+      "exists": true,
+      "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+    }
+  ],
+  "source_ledger_refs": [],
+  "capital_flow_axis_impacts": [
+    {
+      "axis": "flow_quantity",
+      "direction": "offset",
+      "rationale": "Tight HY/IG spreads and negative NFCI imply credit supply is not currently contracting enough to force a broad reduction in market liquidity or financing quantity."
+    },
+    {
+      "axis": "flow_direction",
+      "direction": "offset",
+      "rationale": "Firm HYG/LQD risk appetite suggests capital is not rotating sharply away from lower-quality credit into defensive balance-sheet shelters."
+    },
+    {
+      "axis": "flow_velocity",
+      "direction": "offset",
+      "rationale": "Absent spread blowout or funding stress, there is limited evidence of a fast deleveraging impulse that would accelerate forced selling across risk assets."
+    }
+  ],
+  "aggregation_notes": "Seed evidence is internally consistent and recent enough to keep the default -1.0 score. This module should only capture credit contagion and funding transmission, leaving macro-growth deterioration to F2.",
+  "contrary_evidence": [],
+  "_collector": {
+    "collected_at": "2026-05-15T21:04:59Z",
+    "source": "task_summary",
+    "task_id": "woshi-factor-F6-credit-financial-stability-2026-05-15-v2",
+    "main_agent_path": "",
+    "original_module": "F6_credit_financial_stability"
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "generated_at": "2026-05-15T21:04:59Z",
+  "card_count": 8,
+  "mix_policy": "Factor cards collected from the latest complete galaxy run; deterministic aggregation consumes only accepted card JSON files.",
+  "source_runs": {
+    "run_1": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010"
+  },
+  "cards": [
+    {
+      "module": "F6_credit_financial_stability",
+      "factor_score": -1.0,
+      "confidence": "high",
+      "trigger_status": "inactive",
+      "path": "F6_credit_financial_stability.json",
+      "source": "task_summary",
+      "task_id": "woshi-factor-F6-credit-financial-stability-2026-05-15-v2"
+    },
+    {
+      "module": "F8_fiscal_geo_structural_regime",
+      "factor_score": 0.5,
+      "confidence": "low",
+      "trigger_status": "watch",
+      "path": "F8_fiscal_geo_structural_regime.json",
+      "source": "task_summary",
+      "task_id": "woshi-factor-F8-fiscal-geo-structural-regime-2026-05-15-v2"
+    },
+    {
+      "module": "F4_ai_bubble_productivity",
+      "factor_score": 1.5,
+      "confidence": "medium",
+      "trigger_status": "watch",
+      "path": "F4_ai_bubble_productivity.json",
+      "source": "task_summary",
+      "task_id": "woshi-factor-F4-ai-bubble-productivity-2026-05-15-v2"
+    },
+    {
+      "module": "F2_macro_growth_inflation",
+      "factor_score": 0.5,
+      "confidence": "medium",
+      "trigger_status": "watch",
+      "path": "F2_macro_growth_inflation.json",
+      "source": "task_summary",
+      "task_id": "woshi-factor-F2-macro-growth-inflation-2026-05-15-v2"
+    },
+    {
+      "module": "F1_rates_liquidity",
+      "factor_score": 1.0,
+      "confidence": "medium",
+      "trigger_status": "watch",
+      "path": "F1_rates_liquidity.json",
+      "source": "task_summary",
+      "task_id": "woshi-factor-F1-rates-liquidity-2026-05-15-v2"
+    },
+    {
+      "module": "F5_warsh_policy_reaction",
+      "factor_score": 0.5,
+      "confidence": "medium",
+      "trigger_status": "watch",
+      "path": "F5_warsh_policy_reaction.json",
+      "source": "task_summary",
+      "task_id": "woshi-factor-F5-warsh-policy-reaction-2026-05-15-v2"
+    },
+    {
+      "module": "F7_positioning_options_technicals",
+      "factor_score": 0.5,
+      "confidence": "medium",
+      "trigger_status": "watch",
+      "path": "F7_positioning_options_technicals.json",
+      "source": "task_summary",
+      "task_id": "woshi-factor-F7-positioning-options-technicals-2026-05-15-v2"
+    },
+    {
+      "module": "F3_equity_valuation_market_structure",
+      "factor_score": 2.0,
+      "confidence": "high",
+      "trigger_status": "watch",
+      "path": "F3_equity_valuation_market_structure.json",
+      "source": "task_summary",
+      "task_id": "woshi-factor-F3-equity-valuation-market-structure-2026-05-15-v2"
+    }
+  ],
+  "diagnostics": [
+    {
+      "source": "task_summary",
+      "task_id": "woshi-factor-F6-credit-financial-stability-2026-05-15-v2",
+      "main_agent_path": "",
+      "module": "F6_credit_financial_stability",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "task_summary",
+      "task_id": "woshi-factor-F8-fiscal-geo-structural-regime-2026-05-15-v2",
+      "main_agent_path": "",
+      "module": "F8_fiscal_geo_structural_regime",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "task_summary",
+      "task_id": "woshi-factor-F4-ai-bubble-productivity-2026-05-15-v2",
+      "main_agent_path": "",
+      "module": "F4_ai_bubble_productivity",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "task_summary",
+      "task_id": "woshi-factor-F2-macro-growth-inflation-2026-05-15-v2",
+      "main_agent_path": "",
+      "module": "F2_macro_growth_inflation",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "task_summary",
+      "task_id": "woshi-factor-F1-rates-liquidity-2026-05-15-v2",
+      "main_agent_path": "",
+      "module": "F1_rates_liquidity",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "task_summary",
+      "task_id": "woshi-factor-F5-warsh-policy-reaction-2026-05-15-v2",
+      "main_agent_path": "",
+      "module": "F5_warsh_policy_reaction",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "task_summary",
+      "task_id": "woshi-factor-F7-positioning-options-technicals-2026-05-15-v2",
+      "main_agent_path": "",
+      "module": "F7_positioning_options_technicals",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "task_summary",
+      "task_id": "woshi-factor-F3-equity-valuation-market-structure-2026-05-15-v2",
+      "main_agent_path": "",
+      "module": "F3_equity_valuation_market_structure",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_record_forecast",
+      "task_id": "woshi-factor-F1-rates-liquidity-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010/woshi-factor-F1-rates-liquidity-2026-05-15-v2/main_agent.jsonl",
+      "module": "F1_rates_liquidity",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_finalize",
+      "task_id": "woshi-factor-F1-rates-liquidity-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010/woshi-factor-F1-rates-liquidity-2026-05-15-v2/main_agent.jsonl",
+      "module": "F1_rates_liquidity",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_record_forecast",
+      "task_id": "woshi-factor-F2-macro-growth-inflation-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010/woshi-factor-F2-macro-growth-inflation-2026-05-15-v2/main_agent.jsonl",
+      "module": "F2_macro_growth_inflation",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_finalize",
+      "task_id": "woshi-factor-F2-macro-growth-inflation-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010/woshi-factor-F2-macro-growth-inflation-2026-05-15-v2/main_agent.jsonl",
+      "module": "F2_macro_growth_inflation",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_record_forecast",
+      "task_id": "woshi-factor-F3-equity-valuation-market-structure-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010/woshi-factor-F3-equity-valuation-market-structure-2026-05-15-v2/main_agent.jsonl",
+      "module": "F3_equity_valuation_market_structure",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_finalize",
+      "task_id": "woshi-factor-F3-equity-valuation-market-structure-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010/woshi-factor-F3-equity-valuation-market-structure-2026-05-15-v2/main_agent.jsonl",
+      "module": "F3_equity_valuation_market_structure",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_record_forecast",
+      "task_id": "woshi-factor-F4-ai-bubble-productivity-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010/woshi-factor-F4-ai-bubble-productivity-2026-05-15-v2/main_agent.jsonl",
+      "module": "F4_ai_bubble_productivity",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_finalize",
+      "task_id": "woshi-factor-F4-ai-bubble-productivity-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010/woshi-factor-F4-ai-bubble-productivity-2026-05-15-v2/main_agent.jsonl",
+      "module": "F4_ai_bubble_productivity",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_record_forecast",
+      "task_id": "woshi-factor-F5-warsh-policy-reaction-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010/woshi-factor-F5-warsh-policy-reaction-2026-05-15-v2/main_agent.jsonl",
+      "module": "F5_warsh_policy_reaction",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_finalize",
+      "task_id": "woshi-factor-F5-warsh-policy-reaction-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010/woshi-factor-F5-warsh-policy-reaction-2026-05-15-v2/main_agent.jsonl",
+      "module": "F5_warsh_policy_reaction",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_record_forecast",
+      "task_id": "woshi-factor-F6-credit-financial-stability-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010/woshi-factor-F6-credit-financial-stability-2026-05-15-v2/main_agent.jsonl",
+      "module": "F6_credit_financial_stability",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_finalize",
+      "task_id": "woshi-factor-F6-credit-financial-stability-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010/woshi-factor-F6-credit-financial-stability-2026-05-15-v2/main_agent.jsonl",
+      "module": "F6_credit_financial_stability",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_record_forecast",
+      "task_id": "woshi-factor-F7-positioning-options-technicals-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010/woshi-factor-F7-positioning-options-technicals-2026-05-15-v2/main_agent.jsonl",
+      "module": "F7_positioning_options_technicals",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_finalize",
+      "task_id": "woshi-factor-F7-positioning-options-technicals-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010/woshi-factor-F7-positioning-options-technicals-2026-05-15-v2/main_agent.jsonl",
+      "module": "F7_positioning_options_technicals",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_record_forecast",
+      "task_id": "woshi-factor-F8-fiscal-geo-structural-regime-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010/woshi-factor-F8-fiscal-geo-structural-regime-2026-05-15-v2/main_agent.jsonl",
+      "module": "F8_fiscal_geo_structural_regime",
+      "status": "accepted",
+      "warnings": []
+    },
+    {
+      "source": "main_agent_finalize",
+      "task_id": "woshi-factor-F8-fiscal-geo-structural-regime-2026-05-15-v2",
+      "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010/woshi-factor-F8-fiscal-geo-structural-regime-2026-05-15-v2/main_agent.jsonl",
+      "module": "F8_fiscal_geo_structural_regime",
+      "status": "accepted",
+      "warnings": []
+    }
+  ]
+}

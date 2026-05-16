@@ -1,0 +1,193 @@
+{
+  "module": "F1_rates_liquidity",
+  "as_of": "2026-05-15 Asia/Shanghai",
+  "factor": "F1_rates_liquidity",
+  "weight": 18,
+  "factor_score": 1.0,
+  "weighted_contribution": 0.18,
+  "confidence": "medium",
+  "raw_indicators": [
+    {
+      "id": "DGS10_level",
+      "indicator": "10-Year Treasury Constant Maturity Rate latest level",
+      "latest_value": 4.46,
+      "unit": "percent",
+      "date": "2026-05-13",
+      "change_1m": 0.16,
+      "change_3m": 0.37,
+      "direction_for_drawdown_risk": "higher 10Y yield raises duration/multiple-compression risk",
+      "source": "FRED / Board of Governors H.15",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10",
+      "caveat": "Nominal long-rate anchor for duration and term-premium risk."
+    },
+    {
+      "id": "DGS2_level",
+      "indicator": "2-Year Treasury Constant Maturity Rate latest level",
+      "latest_value": 3.98,
+      "unit": "percent",
+      "date": "2026-05-13",
+      "change_1m": 0.2,
+      "change_3m": 0.51,
+      "direction_for_drawdown_risk": "higher 2Y yield raises policy-path repricing risk",
+      "source": "FRED / Board of Governors H.15",
+      "source_url": "https://fred.stlouisfed.org/series/DGS2",
+      "caveat": "Front-end Treasury-rate anchor for policy-path repricing."
+    },
+    {
+      "id": "DFII10_level",
+      "indicator": "10-Year Treasury Inflation-Indexed Security latest level",
+      "latest_value": 1.99,
+      "unit": "percent",
+      "date": "2026-05-13",
+      "change_1m": 0.07,
+      "change_3m": 0.19,
+      "direction_for_drawdown_risk": "higher real yield raises valuation pressure",
+      "source": "FRED / Board of Governors H.15",
+      "source_url": "https://fred.stlouisfed.org/series/DFII10",
+      "caveat": "Real-yield anchor; starts in 2003."
+    },
+    {
+      "id": "T10YIE_level",
+      "indicator": "10-Year Breakeven Inflation Rate latest level",
+      "latest_value": 2.47,
+      "unit": "percent",
+      "date": "2026-05-14",
+      "change_1m": 0.1,
+      "change_3m": 0.2,
+      "direction_for_drawdown_risk": "higher breakeven raises sticky-inflation risk",
+      "source": "FRED / Federal Reserve Bank of St. Louis",
+      "source_url": "https://fred.stlouisfed.org/series/T10YIE",
+      "caveat": "Market-implied long-horizon inflation compensation proxy."
+    },
+    {
+      "id": "WRESBAL_level",
+      "indicator": "Reserve Balances with Federal Reserve Banks latest level",
+      "latest_value": 3102810.0,
+      "unit": "millions USD",
+      "date": "2026-05-13",
+      "change_1m": -13437.0,
+      "change_3m": 163253.0,
+      "direction_for_drawdown_risk": "falling reserves can tighten liquidity",
+      "source": "FRED / Board of Governors H.4.1",
+      "source_url": "https://fred.stlouisfed.org/series/WRESBAL",
+      "caveat": "Bank-reserve liquidity context; weekly Wednesday level."
+    },
+    {
+      "id": "WTREGEN_level",
+      "indicator": "U.S. Treasury General Account latest level",
+      "latest_value": 838584.0,
+      "unit": "millions USD",
+      "date": "2026-05-13",
+      "change_1m": 90208.0,
+      "change_3m": -76722.0,
+      "direction_for_drawdown_risk": "rising TGA can drain private liquidity",
+      "source": "FRED / U.S. Treasury / Board of Governors H.4.1",
+      "source_url": "https://fred.stlouisfed.org/series/WTREGEN",
+      "caveat": "Treasury cash balance proxy; higher TGA can drain reserves at the margin."
+    },
+    {
+      "id": "WALCL_level",
+      "indicator": "Federal Reserve total assets latest level",
+      "latest_value": 6728502.0,
+      "unit": "millions USD",
+      "date": "2026-05-13",
+      "change_1m": 34631.0,
+      "change_3m": 106120.0,
+      "direction_for_drawdown_risk": "balance-sheet expansion offsets liquidity stress",
+      "source": "FRED / Board of Governors H.4.1",
+      "source_url": "https://fred.stlouisfed.org/series/WALCL",
+      "caveat": "Fed balance-sheet/liquidity context; weekly Wednesday level."
+    }
+  ],
+  "latest_signal": "Restrictive rates are a clear risk input: DGS10 4.46% (0.37pp/3m) and DFII10 1.99% (0.19pp/3m). Liquidity is not in acute drain mode because WRESBAL is 3102810.0mm with 163253.0mm 3m change.",
+  "evidence": [
+    {
+      "claim": "10Y nominal yield rose over three months.",
+      "value": "4.46%, 0.37pp/3m",
+      "source": "FRED / Board of Governors H.15",
+      "source_name": "FRED / Board of Governors H.15",
+      "source_url_or_path": "https://fred.stlouisfed.org/series/DGS10",
+      "date": "2026-05-13",
+      "observation_date": "2026-05-13",
+      "direction": "+",
+      "caveat": "Nominal long-rate anchor for duration and term-premium risk."
+    },
+    {
+      "claim": "10Y real yield is near 2%.",
+      "value": "1.99%, 0.19pp/3m",
+      "source": "FRED / Board of Governors H.15",
+      "source_name": "FRED / Board of Governors H.15",
+      "source_url_or_path": "https://fred.stlouisfed.org/series/DFII10",
+      "date": "2026-05-13",
+      "observation_date": "2026-05-13",
+      "direction": "+",
+      "caveat": "Real yields near 2% keep equity valuation pressure elevated."
+    },
+    {
+      "claim": "Reserve balances are not showing an acute 3m drain.",
+      "value": "3102810.0mm, 163253.0mm/3m",
+      "source": "FRED / Board of Governors H.4.1",
+      "source_name": "FRED / Board of Governors H.4.1",
+      "source_url_or_path": "https://fred.stlouisfed.org/series/WRESBAL",
+      "date": "2026-05-13",
+      "observation_date": "2026-05-13",
+      "direction": "0",
+      "caveat": "Weekly reserve data reduce immediate funding-stress concern but do not negate higher-rate pressure."
+    }
+  ],
+  "trigger_status": "watch",
+  "what_would_change_this_score": "Raise on a 10Y/30Y bear-steepening or funding/MOVE stress; lower if real yields and nominal yields decline while reserves rise.",
+  "double_counting_guardrail": "Treat already-priced rates/liquidity here; Warsh-specific policy surprise belongs in F5, structural fiscal regime belongs in F8.",
+  "missing_data": [
+    "30Y Treasury yield and MOVE index if not locally present",
+    "OIS/fed-funds futures path through the 126-observation horizon"
+  ],
+  "schema_version": "woshi_factor_card_v2",
+  "source_ledger_dependencies": [
+    {
+      "module": "capital_flow_policy_path",
+      "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_policy_path.json",
+      "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_policy_path.json",
+      "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_policy_path*.json",
+      "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+      "exists": true,
+      "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+    },
+    {
+      "module": "capital_flow_treasury_demand",
+      "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_treasury_demand.json",
+      "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_treasury_demand.json",
+      "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_treasury_demand*.json",
+      "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+      "exists": true,
+      "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+    }
+  ],
+  "source_ledger_refs": [],
+  "capital_flow_axis_impacts": [
+    {
+      "axis": "flow_quantity",
+      "direction": "bearish",
+      "rationale": "Higher nominal and real Treasury yields tighten the effective price of capital and reduce valuation support even without outright reserve contraction."
+    },
+    {
+      "axis": "flow_direction",
+      "direction": "mixed",
+      "rationale": "A higher TGA can redirect cash toward Treasury financing and away from private risk assets, but still-rising reserves and Fed assets offset part of that drain."
+    },
+    {
+      "axis": "flow_velocity",
+      "direction": "mixed",
+      "rationale": "Rates have repriced higher over 1m/3m windows, but the absence of confirmed funding or volatility stress keeps the tightening impulse at watch rather than active."
+    }
+  ],
+  "aggregation_notes": "Seed-aligned card: restrictive rates are the dominant bearish input, while liquidity gauges do not yet confirm acute stress. This card supplies bounded evidence for deterministic aggregation and does not set final forecast quantiles or model weights.",
+  "contrary_evidence": [],
+  "_collector": {
+    "collected_at": "2026-05-15T21:04:59Z",
+    "source": "task_summary",
+    "task_id": "woshi-factor-F1-rates-liquidity-2026-05-15-v2",
+    "main_agent_path": "",
+    "original_module": "F1_rates_liquidity"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "case_id": "woshi_fed_chair",
+  "generated_at": "2026-05-15T18:21:34Z",
+  "as_of": "2026-05-15 Asia/Shanghai",
+  "extended_spx": {
+    "source_id": "openintro_sp500_plus_fred",
+    "label": "S&P 500 daily close alternate history",
+    "source_name": "OpenIntro sp500_1950_2018 plus FRED SP500 recent extension",
+    "source_url": "https://www.openintro.org/data/csv/sp500_1950_2018.csv",
+    "raw_path": "data/raw/extended_prices/openintro_sp500/2026-05-15T18-21-34Z.csv",
+    "source_hash": "sha256:71835dbbd3b35058dc673db07b6500b9146034dde765225120a203ef1b2ae667",
+    "retrieved_at": "2026-05-15T18:21:34Z",
+    "observations": 19212,
+    "first_date": "1950-01-03",
+    "last_date": "2026-05-13",
+    "openintro_rows": 17346,
+    "fred_extension_rows": 2513,
+    "caveat": "Alternate SPX calibration layer. It combines OpenIntro's 1950-2018 S&P 500 dataset with recent FRED SP500 rows; do not use as the formal resolution source.",
+    "fetch_status": "downloaded",
+    "fetch_error": ""
+  },
+  "warsh_official_status": {
+    "retrieved_at": "2026-05-15T18:21:34Z",
+    "official_t0_resolved": false,
+    "status": "unresolved_no_official_t0",
+    "official_current_chair": "Jerome H. Powell",
+    "caveat": "Ledger uses official pages/search surfaces only. News reports are intentionally excluded from T0 resolution."
+  },
+  "sec_ai_capex_ocf": {
+    "retrieved_at": "2026-05-15T18:21:34Z",
+    "companies": [
+      "MSFT",
+      "META",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+    ],
+    "row_count": 11,
+    "diagnostic_count": 2,
+    "primary_tags": {
+      "capex": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "operating_cash_flow": "NetCashProvidedByUsedInOperatingActivities"
+    },
+    "caveat": "SEC companyfacts values are standardized XBRL facts; tag availability differs by company."
+  },
+  "spy_holdings": {
+    "retrieved_at": "2026-05-15T18:21:34Z",
+    "as_of": "14-May-2026",
+    "holding_count": 505,
+    "top_5_weight_pct": 28.118704,
+    "top_10_weight_pct": 39.665085,
+    "mag7_weight_pct": 35.045032,
+    "source_url": "https://www.ssga.com/us/en/intermediary/etfs/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
+    "raw_path": "data/raw/holdings/ssga_spy/2026-05-15T18-21-34Z.xlsx",
+    "source_hash": "sha256:d14d169b09a6113b30b79311cb129b73af20c1b191886eedfc36f3893eff411b",
+    "fetch_status": "downloaded",
+    "fetch_error": ""
+  },
+  "files": {
+    "extended_spx_prices_csv": "data/normalized/market/extended_spx_prices.csv",
+    "warsh_official_status_ledger_csv": "data/normalized/events/warsh_official_status_ledger.csv",
+    "sec_ai_capex_ocf_csv": "data/normalized/market/sec_ai_capex_ocf.csv",
+    "sec_ai_capex_ocf_diagnostics_csv": "data/normalized/market/sec_ai_capex_ocf_diagnostics.csv",
+    "spy_holdings_csv": "data/normalized/market/spy_holdings.csv",
+    "spy_concentration_metrics_csv": "data/normalized/market/spy_concentration_metrics.csv"
+  },
+  "caveats": [
+    "Extended SPX is an alternate calibration layer and not the FRED SP500 resolution source.",
+    "Warsh T0 is unresolved unless an official row has official_t0_evidence=true.",
+    "SEC companyfacts tag coverage differs by company; missing primary tags remain explicit diagnostics.",
+    "SPY holdings are a public ETF proxy for S&P 500 concentration."
+  ]
+}

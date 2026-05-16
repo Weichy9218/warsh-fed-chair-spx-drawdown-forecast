@@ -1,0 +1,94 @@
+{
+  "module": "F5_warsh_policy_reaction",
+  "as_of": "2026-05-15 Asia/Shanghai",
+  "factor": "F5_warsh_policy_reaction",
+  "weight": 12,
+  "factor_score": 0.5,
+  "weighted_contribution": 0.06,
+  "confidence": "medium",
+  "raw_indicators": [
+    {
+      "id": "warsh_official_status",
+      "indicator": "Official Warsh T0/status ledger",
+      "latest_value": "unresolved_no_official_t0",
+      "current_official_chair": "Jerome H. Powell",
+      "source_count": 3,
+      "date": "2026-05-15T18:21:34Z",
+      "direction_for_drawdown_risk": "unresolved official T0 keeps event-study evidence unavailable",
+      "source": "data/normalized/events/warsh_official_status_ledger.csv"
+    }
+  ],
+  "latest_signal": "Warsh reaction-function risk is conditional rather than active: official-status ledger is unresolved_no_official_t0; current official chair page shows Jerome H. Powell; T0/P0 remain dynamic.",
+  "evidence": [
+    {
+      "claim": "Official-status ledger has not resolved a Warsh T0 as of the cutoff.",
+      "value": "unresolved_no_official_t0",
+      "source": "data/normalized/events/warsh_official_status_ledger.csv",
+      "source_name": "warsh_official_status_ledger",
+      "source_url_or_path": "data/normalized/events/warsh_official_status_ledger.csv",
+      "date": "2026-05-15",
+      "observation_date": "2026-05-15T18:21:34Z",
+      "direction": "0",
+      "caveat": "No official T0/P0 means first-day reaction-function evidence is still unavailable; historical percentile is not applicable to this event-status indicator."
+    },
+    {
+      "claim": "The local official-source ledger still points to Jerome H. Powell as current chair, indicating no confirmed handoff in the official record used here.",
+      "value": "Jerome H. Powell",
+      "source": "data/normalized/events/warsh_official_status_ledger.csv",
+      "source_name": "Federal Reserve official chair page via local ledger",
+      "source_url_or_path": "data/normalized/events/warsh_official_status_ledger.csv",
+      "date": "2026-05-15",
+      "observation_date": "2026-05-15T18:21:34Z",
+      "direction": "-",
+      "caveat": "This offsets active transition risk but does not remove conditional repricing risk if official status changes."
+    }
+  ],
+  "trigger_status": "watch",
+  "what_would_change_this_score": "Raise if official T0 resolves and first communications steepen long yields or weaken Fed-independence credibility; lower if communications anchor inflation and market expectations.",
+  "double_counting_guardrail": "Do not score already-observed rates here; score Warsh reaction-function and event-shock risk relative to market expectations.",
+  "missing_data": [
+    "Warsh speeches/testimony/op-eds primary corpus",
+    "market reaction around nomination/confirmation/swearing-in/first FOMC when available",
+    "Official Warsh T0/status update from Federal Reserve, White House, Congress.gov, or Senate Banking pages.",
+    "future_event: first chaired FOMC and first press conference event-study rows if they have not happened yet"
+  ],
+  "schema_version": "woshi_factor_card_v2",
+  "source_ledger_dependencies": [
+    {
+      "module": "capital_flow_policy_path",
+      "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_policy_path.json",
+      "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_policy_path.json",
+      "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_policy_path*.json",
+      "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+      "exists": true,
+      "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+    }
+  ],
+  "source_ledger_refs": [],
+  "capital_flow_axis_impacts": [
+    {
+      "axis": "flow_quantity",
+      "direction": "mixed",
+      "rationale": "Without an official Warsh T0 or first-policy communication, there is no confirmed change yet in aggregate capital committed to risky assets from this channel."
+    },
+    {
+      "axis": "flow_direction",
+      "direction": "bearish",
+      "rationale": "If official status resolves hawkishly or undermines Fed-independence expectations, capital would likely tilt away from equities toward cash/duration/USD; for now this remains conditional."
+    },
+    {
+      "axis": "flow_velocity",
+      "direction": "mixed",
+      "rationale": "The unresolved status suppresses immediate repricing speed today, but it preserves jump-risk around any official handoff or first communication."
+    }
+  ],
+  "aggregation_notes": "Embedded local official-status evidence supports a conditional watch score only; unresolved official T0/P0 means this card captures transition/event risk relative to expectations rather than realized rates moves.",
+  "contrary_evidence": [],
+  "_collector": {
+    "collected_at": "2026-05-15T21:04:59Z",
+    "source": "task_summary",
+    "task_id": "woshi-factor-F5-warsh-policy-reaction-2026-05-15-v2",
+    "main_agent_path": "",
+    "original_module": "F5_warsh_policy_reaction"
+  }
+}

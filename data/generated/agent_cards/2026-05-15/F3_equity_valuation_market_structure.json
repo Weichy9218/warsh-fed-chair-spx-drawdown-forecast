@@ -1,0 +1,183 @@
+{
+  "module": "F3_equity_valuation_market_structure",
+  "as_of": "2026-05-15 Asia/Shanghai",
+  "factor": "F3_equity_valuation_market_structure",
+  "weight": 15,
+  "factor_score": 2.0,
+  "weighted_contribution": 0.3,
+  "confidence": "high",
+  "raw_indicators": [
+    {
+      "id": "DFII10_level",
+      "indicator": "10-Year Treasury Inflation-Indexed Security latest level",
+      "latest_value": 1.99,
+      "unit": "percent",
+      "date": "2026-05-13",
+      "change_1m": 0.07,
+      "change_3m": 0.19,
+      "direction_for_drawdown_risk": "high real yields make elevated equity multiples more fragile",
+      "source": "FRED / Board of Governors H.15",
+      "source_url": "https://fred.stlouisfed.org/series/DFII10",
+      "caveat": "Real-yield anchor; starts in 2003."
+    },
+    {
+      "id": "equal_weight_vs_cap_weight_proxy",
+      "indicator": "RSP / SPY",
+      "latest_value": 0.272211,
+      "unit": "ratio",
+      "date": "2026-05-15",
+      "change_20_obs_pct": -5.319265,
+      "direction_for_drawdown_risk": "underperformance signals weak breadth",
+      "source": "Wind paid database",
+      "source_codes": "RSP.P,SPY.P",
+      "caveat": "Derived locally from Wind close series; not a resolution source."
+    },
+    {
+      "id": "growth_vs_sp500_proxy",
+      "indicator": "QQQ / SPY",
+      "latest_value": 0.962067,
+      "unit": "ratio",
+      "date": "2026-05-15",
+      "change_20_obs_pct": 6.286567,
+      "direction_for_drawdown_risk": "growth outperformance signals narrow leadership",
+      "source": "Wind paid database",
+      "source_codes": "QQQ.O,SPY.P",
+      "caveat": "Derived locally from Wind close series; not a resolution source."
+    },
+    {
+      "id": "top_10_weight_pct",
+      "indicator": "top_10_weight_pct",
+      "latest_value": 39.665085,
+      "unit": "percent",
+      "date": "2026-05-14",
+      "components": "NVDA,AAPL,MSFT,AMZN,GOOGL,AVGO,GOOG,META,TSLA,BRK.B",
+      "direction_for_drawdown_risk": "higher top-10 weight raises concentration risk",
+      "source": "State Street SPDR SPY daily holdings",
+      "source_url": "https://www.ssga.com/us/en/intermediary/etfs/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
+      "caveat": "Derived from public SPY holdings weights."
+    },
+    {
+      "id": "mag7_weight_pct",
+      "indicator": "mag7_weight_pct",
+      "latest_value": 35.045032,
+      "unit": "percent",
+      "date": "2026-05-14",
+      "components": "NVDA,AAPL,MSFT,AMZN,GOOGL,GOOG,META,TSLA",
+      "direction_for_drawdown_risk": "higher Mag7 weight raises concentration risk",
+      "source": "State Street SPDR SPY daily holdings",
+      "source_url": "https://www.ssga.com/us/en/intermediary/etfs/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
+      "caveat": "Derived from public SPY holdings weights; treats GOOGL and GOOG as Alphabet share classes."
+    },
+    {
+      "id": "forward_12m_pe",
+      "indicator": "S&P 500 forward 12m P/E",
+      "latest_value": 21.0,
+      "unit": "x",
+      "date": "2026-05-08",
+      "comparators": {
+        "5y_avg": 19.9,
+        "10y_avg": 18.9
+      },
+      "direction_for_drawdown_risk": "higher multiple versus history raises drawdown risk",
+      "source": "FactSet Earnings Insight"
+    }
+  ],
+  "latest_signal": "Valuation/structure remains the clearest bearish local factor: forward P/E is 21.0x versus 19.9x 5y and 18.9x 10y averages, RSP/SPY is down 5.319265% over 20 observations, QQQ/SPY is up 6.286567%, and SPY top-10 concentration is 39.665085% with Mag7 at 35.045032%.",
+  "evidence": [
+    {
+      "claim": "Forward multiple remains above recent history.",
+      "value": "21.0x vs 19.9x 5y avg and 18.9x 10y avg",
+      "source": "/Users/weichy/code/finance_woshi/data/generated/agent_card_inputs/F3_equity_valuation_market_structure.json",
+      "date": "2026-05-08",
+      "direction": "+",
+      "caveat": "Embedded seed cites FactSet Earnings Insight; local seed is authoritative for this run."
+    },
+    {
+      "claim": "Equal-weight breadth lagged cap-weight market.",
+      "value": "RSP/SPY -5.319265% over 20 obs",
+      "source": "/Users/weichy/code/finance_woshi/data/generated/agent_card_inputs/F3_equity_valuation_market_structure.json",
+      "date": "2026-05-15",
+      "direction": "+",
+      "caveat": "Derived locally from Wind close series; breadth proxy rather than a primary resolution source."
+    },
+    {
+      "claim": "Growth leadership stayed narrow.",
+      "value": "QQQ/SPY +6.286567% over 20 obs",
+      "source": "/Users/weichy/code/finance_woshi/data/generated/agent_card_inputs/F3_equity_valuation_market_structure.json",
+      "date": "2026-05-15",
+      "direction": "+",
+      "caveat": "Derived locally from Wind close series; captures narrow leadership rather than absolute valuation."
+    },
+    {
+      "claim": "SPY concentration remains extreme.",
+      "value": "top-10 39.665085%, Mag7 35.045032%",
+      "source": "https://www.ssga.com/us/en/intermediary/etfs/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
+      "date": "2026-05-14",
+      "direction": "+",
+      "caveat": "SPY holdings proxy; Alphabet share classes counted separately."
+    },
+    {
+      "claim": "Real yields are still elevated enough to stress rich multiples.",
+      "value": "DFII10 1.99% after +0.19pp in 3m",
+      "source": "https://fred.stlouisfed.org/series/DFII10",
+      "date": "2026-05-13",
+      "direction": "+",
+      "caveat": "Real-yield anchor amplifies valuation fragility rather than acting as a pure structure metric."
+    }
+  ],
+  "trigger_status": "watch",
+  "what_would_change_this_score": "Lower if breadth broadens materially and multiples compress via earnings growth or lower real yields; raise or keep at the ceiling if real yields rise further while mega-cap concentration increases again.",
+  "double_counting_guardrail": "Score broad equity valuation and market structure here; AI-specific incremental bubble/productivity risk belongs in F4.",
+  "missing_data": [
+    "CAPE / Shiller valuation",
+    "market breadth and buyback support"
+  ],
+  "schema_version": "woshi_factor_card_v2",
+  "source_ledger_dependencies": [
+    {
+      "module": "capital_flow_ai_payback",
+      "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_ai_payback.json",
+      "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_ai_payback.json",
+      "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_ai_payback*.json",
+      "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+      "exists": true,
+      "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+    },
+    {
+      "module": "capital_flow_options_positioning",
+      "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_options_positioning.json",
+      "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_options_positioning.json",
+      "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_options_positioning*.json",
+      "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+      "exists": true,
+      "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+    }
+  ],
+  "source_ledger_refs": [],
+  "capital_flow_axis_impacts": [
+    {
+      "axis": "flow_quantity",
+      "direction": "bearish",
+      "rationale": "Rich forward valuation combined with ~2% real yields leaves a thinner earnings-yield cushion, so a given unit of equity demand supports less downside protection."
+    },
+    {
+      "axis": "flow_direction",
+      "direction": "bearish",
+      "rationale": "RSP/SPY weakness and QQQ/SPY strength indicate incremental flows are concentrating into mega-cap growth rather than broadening across the index."
+    },
+    {
+      "axis": "flow_velocity",
+      "direction": "bearish",
+      "rationale": "High top-10 and Mag7 concentration raises the risk that any reversal in leadership propagates quickly through index-level flows and volatility."
+    }
+  ],
+  "aggregation_notes": "Embedded seed evidence is sufficient for this card; no named web gap was required to keep the baseline score. Broad valuation and concentration risk are scored here, while AI-specific narrative excess remains reserved for F4.",
+  "contrary_evidence": [],
+  "_collector": {
+    "collected_at": "2026-05-15T21:04:59Z",
+    "source": "task_summary",
+    "task_id": "woshi-factor-F3-equity-valuation-market-structure-2026-05-15-v2",
+    "main_agent_path": "",
+    "original_module": "F3_equity_valuation_market_structure"
+  }
+}

@@ -1,0 +1,1101 @@
+{
+  "schema_version": "woshi_factor_agent_forecast_v3",
+  "case_id": "woshi_fed_chair",
+  "generated_at": "2026-05-16T07:43:26Z",
+  "as_of": "2026-05-15 Asia/Shanghai",
+  "status": "factor_agent_model_forecast",
+  "not_investment_advice": true,
+  "resolution": {
+    "event_trigger": "Kevin Warsh first official day as Chair of the Federal Reserve on or before 2027-01-31",
+    "event_source": "Official Federal Reserve or White House source",
+    "price_source": "FRED SP500",
+    "horizon_obs": 126,
+    "DD_entry_6m": "100 * (min SP500 close over 126 available observations including P0 as day 1 / P0 - 1)",
+    "MDD_path_6m": "largest peak-to-trough closing drawdown inside the same 126-observation window"
+  },
+  "event_status": {
+    "working_assumption": "Conditional Warsh forecast. Official-status ledger currently leaves Warsh T0 unresolved.",
+    "primary_T0": "official swearing-in / first official day as Fed Chair",
+    "event_T0_source_priority": [
+      "Federal Reserve official source",
+      "White House official source"
+    ],
+    "do_not_mix": [
+      "Senate confirmation date",
+      "official swearing-in date",
+      "first chaired FOMC date"
+    ]
+  },
+  "input_artifacts": {
+    "calibration_context": "data/generated/woshi_calibration_context.json",
+    "rolling_drawdowns": "data/normalized/market/sp500_rolling_126_drawdowns.csv",
+    "market_state_features": "data/normalized/market/market_state_features.csv",
+    "wind_derived_indicators": "data/normalized/market/wind_derived_indicators.csv",
+    "extended_rolling_drawdowns": "data/normalized/market/extended_spx_rolling_126_drawdowns.csv",
+    "spy_concentration_metrics": "data/normalized/market/spy_concentration_metrics.csv",
+    "sec_ai_capex_ocf": "data/normalized/market/sec_ai_capex_ocf.csv",
+    "factor_cards_dir": "data/generated/agent_cards/2026-05-15",
+    "capital_flow_source_ledgers_dir": "data/generated/capital_flow_source_ledgers/2026-05-15"
+  },
+  "model": {
+    "formula": "Final Distribution = 25% Historical Prior + 55% Factor-Weighted Conditional Distribution + 20% Market-Implied Proxy",
+    "model_weights": {
+      "historical_prior": 0.25,
+      "factor_weighted_conditional": 0.55,
+      "market_implied": 0.2
+    },
+    "factor_score_scale": "-2 to +2; positive means higher 126-observation SPX drawdown risk",
+    "risk_score": 0.785,
+    "risk_regime": "Elevated-risk regime",
+    "conditional_mapping": "Current risk score shifts historical DD_entry_6m samples deeper and adds extra tail shift for already-deep historical windows.",
+    "market_implied_mapping": "VIX/VXV and VIX level scale the historical distribution as a provisional market-implied calibration; true SPX 6M option surface is not yet available."
+  },
+  "factor_agent_model": {
+    "schema_version": "woshi_factor_agent_model_v3",
+    "role": "Factor agents estimate bounded factor posteriors on a -2..+2 drawdown-risk scale. The aggregate model consumes those posteriors deterministically.",
+    "factor_posteriors": [
+      {
+        "factor_id": "F1_rates_liquidity",
+        "factor": "Rates & Liquidity",
+        "weight": 18,
+        "score": 1.0,
+        "weighted_contribution": 0.18,
+        "confidence": "medium",
+        "trigger_status": "watch",
+        "latest_signal": "Restrictive rates are a clear risk input: DGS10 4.46% (0.37pp/3m) and DFII10 1.99% (0.19pp/3m). Liquidity is not in acute drain mode because WRESBAL is 3102810.0mm with 163253.0mm 3m change.",
+        "evidence_count": 3,
+        "missing_data_count": 2,
+        "source_ledger_ref_count": 0,
+        "role": "bounded posterior input; not a final forecast"
+      },
+      {
+        "factor_id": "F2_macro_growth_inflation",
+        "factor": "Macro Growth & Inflation",
+        "weight": 15,
+        "score": 0.5,
+        "weighted_contribution": 0.075,
+        "confidence": "medium",
+        "trigger_status": "watch",
+        "latest_signal": "Inflation compensation is elevated/rising (T10YIE 2.47%, T5YIE 2.67%) and the front end is firmer, while CY2026 EPS growth around 21.0% is an offset; net signal is mildly bearish but not a hard-landing trigger.",
+        "evidence_count": 4,
+        "missing_data_count": 3,
+        "source_ledger_ref_count": 0,
+        "role": "bounded posterior input; not a final forecast"
+      },
+      {
+        "factor_id": "F3_equity_valuation_market_structure",
+        "factor": "Equity Valuation & Market Structure",
+        "weight": 15,
+        "score": 2.0,
+        "weighted_contribution": 0.3,
+        "confidence": "high",
+        "trigger_status": "watch",
+        "latest_signal": "Valuation/structure remains the clearest bearish local factor: forward P/E is 21.0x versus 19.9x 5y and 18.9x 10y averages, RSP/SPY is down 5.319265% over 20 observations, QQQ/SPY is up 6.286567%, and SPY top-10 concentration is 39.665085% with Mag7 at 35.045032%.",
+        "evidence_count": 5,
+        "missing_data_count": 2,
+        "source_ledger_ref_count": 0,
+        "role": "bounded posterior input; not a final forecast"
+      },
+      {
+        "factor_id": "F4_ai_bubble_productivity",
+        "factor": "AI Bubble / Productivity",
+        "weight": 12,
+        "score": 1.5,
+        "weighted_contribution": 0.18,
+        "confidence": "medium",
+        "trigger_status": "watch",
+        "latest_signal": "AI/mega-cap leadership remains strong and narrow: QQQ/SPY 6.286567%, XLK/SPY 12.622661%, RSP/SPY -5.319265%, SPY Mag7 35.045032%; SEC capex/OCF ratios: MSFT 0.661454x, META 0.589493x, GOOGL 0.779078x.",
+        "evidence_count": 4,
+        "missing_data_count": 4,
+        "source_ledger_ref_count": 0,
+        "role": "bounded posterior input; not a final forecast"
+      },
+      {
+        "factor_id": "F5_warsh_policy_reaction",
+        "factor": "Warsh Policy Reaction Function",
+        "weight": 12,
+        "score": 0.5,
+        "weighted_contribution": 0.06,
+        "confidence": "medium",
+        "trigger_status": "watch",
+        "latest_signal": "Warsh reaction-function risk is conditional rather than active: official-status ledger is unresolved_no_official_t0; current official chair page shows Jerome H. Powell; T0/P0 remain dynamic.",
+        "evidence_count": 2,
+        "missing_data_count": 4,
+        "source_ledger_ref_count": 0,
+        "role": "bounded posterior input; not a final forecast"
+      },
+      {
+        "factor_id": "F6_credit_financial_stability",
+        "factor": "Credit & Financial Stability",
+        "weight": 10,
+        "score": -1.0,
+        "weighted_contribution": -0.1,
+        "confidence": "high",
+        "trigger_status": "inactive",
+        "latest_signal": "Credit/financial conditions remain an offset to left-tail risk: HY OAS is 2.76% and tightening, IG OAS is 0.76%, NFCI is -0.524, and HYG/LQD has improved over the past 20 observations.",
+        "evidence_count": 3,
+        "missing_data_count": 3,
+        "source_ledger_ref_count": 0,
+        "role": "bounded posterior input; not a final forecast"
+      },
+      {
+        "factor_id": "F7_positioning_options_technicals",
+        "factor": "Positioning / Options / Technicals",
+        "weight": 8,
+        "score": 0.5,
+        "weighted_contribution": 0.04,
+        "confidence": "medium",
+        "trigger_status": "watch",
+        "latest_signal": "Positioning/technicals remain mildly bearish overall: calm vol pricing (VIX 17.26, VIX-VXV -3.59) argues against an active stress regime, but breadth is weak and leadership is increasingly narrow via RSP/SPY -5.319265% and QQQ/SPY +6.286567% over 20 observations.",
+        "evidence_count": 4,
+        "missing_data_count": 3,
+        "source_ledger_ref_count": 0,
+        "role": "bounded posterior input; not a final forecast"
+      },
+      {
+        "factor_id": "F8_fiscal_geo_structural_regime",
+        "factor": "Fiscal / Geopolitical / U.S. Structural Regime",
+        "weight": 10,
+        "score": 0.5,
+        "weighted_contribution": 0.05,
+        "confidence": "low",
+        "trigger_status": "watch",
+        "latest_signal": "Structural-regime risk remains a small watch item rather than an active left-tail trigger: local evidence shows elevated long-rate and curve proxies, but the direct auction, oil/DXY, and geopolitical shock ledgers needed to confirm broader fiscal/geopolitical stress are still missing.",
+        "evidence_count": 2,
+        "missing_data_count": 3,
+        "source_ledger_ref_count": 0,
+        "role": "bounded posterior input; not a final forecast"
+      }
+    ],
+    "coverage": {
+      "expected_factor_count": 8,
+      "collected_factor_count": 8,
+      "missing_cards": [],
+      "minimum_factor_confidence": "low",
+      "active_triggers": [],
+      "watch_triggers": [
+        "F1_rates_liquidity",
+        "F2_macro_growth_inflation",
+        "F3_equity_valuation_market_structure",
+        "F4_ai_bubble_productivity",
+        "F5_warsh_policy_reaction",
+        "F7_positioning_options_technicals",
+        "F8_fiscal_geo_structural_regime"
+      ]
+    }
+  },
+  "aggregation_guidance": {
+    "schema_version": "woshi_aggregation_guidance_v3",
+    "llm_role": "model_supervisor_not_probability_writer",
+    "allowed_llm_influence": [
+      "propose factor score revisions with source-dated evidence",
+      "flag double counting and stale evidence",
+      "identify nonlinear gates and missing data severity",
+      "write report narrative from fixed model outputs"
+    ],
+    "forbidden_llm_influence": [
+      "overwrite final distribution quantiles",
+      "change model weights without an explicit code/config edit",
+      "resolve T0/P0 without official Federal Reserve or White House source",
+      "invent prices, odds, citations, or metrics"
+    ],
+    "numeric_policy": {
+      "model_weights": {
+        "historical_prior": 0.25,
+        "factor_weighted_conditional": 0.55,
+        "market_implied": 0.2
+      },
+      "final_distribution_formula": "weighted mixture of historical prior, factor-conditioned distribution, and market-implied proxy",
+      "risk_score_formula": "sum(factor_weight * factor_score / 100)",
+      "scenario_probabilities": "deterministically shifted from scenario templates by aggregate risk score"
+    },
+    "capital_flow_synthesis": {
+      "schema_version": "woshi_capital_flow_framework_v1",
+      "thesis": "The dominant risk is directional concentration, while credit/liquidity conditions still limit crash probability.",
+      "axes": [
+        {
+          "axis": "flow_quantity",
+          "label": "流量",
+          "interpretation": "marginal risk-bearing liquidity and cash-flow capacity",
+          "score": 0.225,
+          "regime": "balanced",
+          "contributors": [
+            {
+              "factor_id": "F1_rates_liquidity",
+              "factor": "Rates & Liquidity",
+              "axis_weight": 0.35,
+              "factor_score": 1.0,
+              "trigger_status": "watch",
+              "latest_signal": "Restrictive rates are a clear risk input: DGS10 4.46% (0.37pp/3m) and DFII10 1.99% (0.19pp/3m). Liquidity is not in acute drain mode because WRESBAL is 3102810.0mm with 163253.0mm 3m change."
+            },
+            {
+              "factor_id": "F2_macro_growth_inflation",
+              "factor": "Macro Growth & Inflation",
+              "axis_weight": 0.2,
+              "factor_score": 0.5,
+              "trigger_status": "watch",
+              "latest_signal": "Inflation compensation is elevated/rising (T10YIE 2.47%, T5YIE 2.67%) and the front end is firmer, while CY2026 EPS growth around 21.0% is an offset; net signal is mildly bearish but not a hard-landing trigger."
+            },
+            {
+              "factor_id": "F6_credit_financial_stability",
+              "factor": "Credit & Financial Stability",
+              "axis_weight": 0.3,
+              "factor_score": -1.0,
+              "trigger_status": "inactive",
+              "latest_signal": "Credit/financial conditions remain an offset to left-tail risk: HY OAS is 2.76% and tightening, IG OAS is 0.76%, NFCI is -0.524, and HYG/LQD has improved over the past 20 observations."
+            },
+            {
+              "factor_id": "F8_fiscal_geo_structural_regime",
+              "factor": "Fiscal / Geopolitical / U.S. Structural Regime",
+              "axis_weight": 0.15,
+              "factor_score": 0.5,
+              "trigger_status": "watch",
+              "latest_signal": "Structural-regime risk remains a small watch item rather than an active left-tail trigger: local evidence shows elevated long-rate and curve proxies, but the direct auction, oil/DXY, and geopolitical shock ledgers needed to confirm broader fiscal/geopolitical stress are still missing."
+            }
+          ]
+        },
+        {
+          "axis": "flow_direction",
+          "label": "流向",
+          "interpretation": "where marginal capital is clustering or exiting",
+          "score": 1.325,
+          "regime": "fragile",
+          "contributors": [
+            {
+              "factor_id": "F3_equity_valuation_market_structure",
+              "factor": "Equity Valuation & Market Structure",
+              "axis_weight": 0.35,
+              "factor_score": 2.0,
+              "trigger_status": "watch",
+              "latest_signal": "Valuation/structure remains the clearest bearish local factor: forward P/E is 21.0x versus 19.9x 5y and 18.9x 10y averages, RSP/SPY is down 5.319265% over 20 observations, QQQ/SPY is up 6.286567%, and SPY top-10 concentration is 39.665085% with Mag7 at 35.045032%."
+            },
+            {
+              "factor_id": "F4_ai_bubble_productivity",
+              "factor": "AI Bubble / Productivity",
+              "axis_weight": 0.3,
+              "factor_score": 1.5,
+              "trigger_status": "watch",
+              "latest_signal": "AI/mega-cap leadership remains strong and narrow: QQQ/SPY 6.286567%, XLK/SPY 12.622661%, RSP/SPY -5.319265%, SPY Mag7 35.045032%; SEC capex/OCF ratios: MSFT 0.661454x, META 0.589493x, GOOGL 0.779078x."
+            },
+            {
+              "factor_id": "F8_fiscal_geo_structural_regime",
+              "factor": "Fiscal / Geopolitical / U.S. Structural Regime",
+              "axis_weight": 0.2,
+              "factor_score": 0.5,
+              "trigger_status": "watch",
+              "latest_signal": "Structural-regime risk remains a small watch item rather than an active left-tail trigger: local evidence shows elevated long-rate and curve proxies, but the direct auction, oil/DXY, and geopolitical shock ledgers needed to confirm broader fiscal/geopolitical stress are still missing."
+            },
+            {
+              "factor_id": "F2_macro_growth_inflation",
+              "factor": "Macro Growth & Inflation",
+              "axis_weight": 0.15,
+              "factor_score": 0.5,
+              "trigger_status": "watch",
+              "latest_signal": "Inflation compensation is elevated/rising (T10YIE 2.47%, T5YIE 2.67%) and the front end is firmer, while CY2026 EPS growth around 21.0% is an offset; net signal is mildly bearish but not a hard-landing trigger."
+            }
+          ]
+        },
+        {
+          "axis": "flow_velocity",
+          "label": "流速",
+          "interpretation": "how fast repricing can propagate into forced drawdown",
+          "score": 0.375,
+          "regime": "strained",
+          "contributors": [
+            {
+              "factor_id": "F5_warsh_policy_reaction",
+              "factor": "Warsh Policy Reaction Function",
+              "axis_weight": 0.3,
+              "factor_score": 0.5,
+              "trigger_status": "watch",
+              "latest_signal": "Warsh reaction-function risk is conditional rather than active: official-status ledger is unresolved_no_official_t0; current official chair page shows Jerome H. Powell; T0/P0 remain dynamic."
+            },
+            {
+              "factor_id": "F7_positioning_options_technicals",
+              "factor": "Positioning / Options / Technicals",
+              "axis_weight": 0.25,
+              "factor_score": 0.5,
+              "trigger_status": "watch",
+              "latest_signal": "Positioning/technicals remain mildly bearish overall: calm vol pricing (VIX 17.26, VIX-VXV -3.59) argues against an active stress regime, but breadth is weak and leadership is increasingly narrow via RSP/SPY -5.319265% and QQQ/SPY +6.286567% over 20 observations."
+            },
+            {
+              "factor_id": "F1_rates_liquidity",
+              "factor": "Rates & Liquidity",
+              "axis_weight": 0.2,
+              "factor_score": 1.0,
+              "trigger_status": "watch",
+              "latest_signal": "Restrictive rates are a clear risk input: DGS10 4.46% (0.37pp/3m) and DFII10 1.99% (0.19pp/3m). Liquidity is not in acute drain mode because WRESBAL is 3102810.0mm with 163253.0mm 3m change."
+            },
+            {
+              "factor_id": "F6_credit_financial_stability",
+              "factor": "Credit & Financial Stability",
+              "axis_weight": 0.15,
+              "factor_score": -1.0,
+              "trigger_status": "inactive",
+              "latest_signal": "Credit/financial conditions remain an offset to left-tail risk: HY OAS is 2.76% and tightening, IG OAS is 0.76%, NFCI is -0.524, and HYG/LQD has improved over the past 20 observations."
+            },
+            {
+              "factor_id": "F8_fiscal_geo_structural_regime",
+              "factor": "Fiscal / Geopolitical / U.S. Structural Regime",
+              "axis_weight": 0.1,
+              "factor_score": 0.5,
+              "trigger_status": "watch",
+              "latest_signal": "Structural-regime risk remains a small watch item rather than an active left-tail trigger: local evidence shows elevated long-rate and curve proxies, but the direct auction, oil/DXY, and geopolitical shock ledgers needed to confirm broader fiscal/geopolitical stress are still missing."
+            }
+          ]
+        }
+      ],
+      "mapping": {
+        "flow_quantity": "流量: amount of risk-bearing liquidity, credit capacity, and cash-flow support",
+        "flow_direction": "流向: whether capital is broadening, clustering in AI/mega-cap, or rotating to cash/Treasuries/USD",
+        "flow_velocity": "流速: speed and convexity of repricing through policy, options, positioning, and funding channels"
+      },
+      "nonlinear_rule": "Credit/funding is a gatekeeper: benign credit caps crash probability; widening credit turns flow_quantity and flow_velocity into a left-tail amplifier."
+    },
+    "gatekeeper_rules": {
+      "credit_funding_state": "credit_brake",
+      "crash_language_allowed": false,
+      "warsh_event_state": "conditional_until_official_t0",
+      "market_implied_state": "proxy_only_until_spx_6m_surface_available"
+    },
+    "top_positive_contributors": [
+      {
+        "factor_id": "F3_equity_valuation_market_structure",
+        "factor": "Equity Valuation & Market Structure",
+        "weighted_contribution": 0.3,
+        "latest_signal": "Valuation/structure remains the clearest bearish local factor: forward P/E is 21.0x versus 19.9x 5y and 18.9x 10y averages, RSP/SPY is down 5.319265% over 20 observations, QQQ/SPY is up 6.286567%, and SPY top-10 concentration is 39.665085% with Mag7 at 35.045032%."
+      },
+      {
+        "factor_id": "F1_rates_liquidity",
+        "factor": "Rates & Liquidity",
+        "weighted_contribution": 0.18,
+        "latest_signal": "Restrictive rates are a clear risk input: DGS10 4.46% (0.37pp/3m) and DFII10 1.99% (0.19pp/3m). Liquidity is not in acute drain mode because WRESBAL is 3102810.0mm with 163253.0mm 3m change."
+      },
+      {
+        "factor_id": "F4_ai_bubble_productivity",
+        "factor": "AI Bubble / Productivity",
+        "weighted_contribution": 0.18,
+        "latest_signal": "AI/mega-cap leadership remains strong and narrow: QQQ/SPY 6.286567%, XLK/SPY 12.622661%, RSP/SPY -5.319265%, SPY Mag7 35.045032%; SEC capex/OCF ratios: MSFT 0.661454x, META 0.589493x, GOOGL 0.779078x."
+      }
+    ],
+    "top_offsets": [
+      {
+        "factor_id": "F6_credit_financial_stability",
+        "factor": "Credit & Financial Stability",
+        "weighted_contribution": -0.1,
+        "latest_signal": "Credit/financial conditions remain an offset to left-tail risk: HY OAS is 2.76% and tightening, IG OAS is 0.76%, NFCI is -0.524, and HYG/LQD has improved over the past 20 observations."
+      }
+    ],
+    "source_ledgers": {
+      "manifest_present": true,
+      "ledger_count": 5,
+      "used_for_numeric_weights": false,
+      "used_for_supervisor_guidance": true
+    },
+    "supervisor_notes": [
+      "Keep final quantiles and threshold probabilities in deterministic code; use LLM outputs to guide factor evidence, diagnostics, and narrative only.",
+      "Use capital-flow axes to explain why the same risk score maps to different mechanisms: quantity, direction, and velocity.",
+      "Credit/funding is nonlinear: it caps crash language while benign and becomes an accelerator only if spreads/funding stress activate.",
+      "Warsh policy reaction remains conditional until official T0 or source-dated market repricing evidence arrives.",
+      "Options/positioning is not strong enough to force a crash interpretation without credit/funding confirmation."
+    ]
+  },
+  "model_assumption_audit": [
+    {
+      "item": "Model weights",
+      "current_choice": "25% historical prior, 55% factor-conditioned distribution, 20% market-implied proxy",
+      "judgment_level": "high",
+      "why_it_is_judgmental": "Weights are design choices, not learned from rolling backtests yet.",
+      "upgrade_path": "Estimate or grid-search weights with rolling out-of-sample CRPS/Brier/calibration metrics."
+    },
+    {
+      "item": "Risk-score to distribution shift",
+      "current_choice": "conditional shift = 3.0 * risk_score; additional tail shift = 2.0 * risk_score for already-deep historical windows",
+      "judgment_level": "high",
+      "why_it_is_judgmental": "The shift size is a heuristic mapping from factor score to drawdown distribution.",
+      "upgrade_path": "Calibrate with historical factor vectors, nearest-neighbor windows, or a supervised distributional model."
+    },
+    {
+      "item": "Market-implied proxy",
+      "current_choice": "VIX/VXV and VIX level scale/shift historical drawdowns",
+      "judgment_level": "medium_high",
+      "why_it_is_judgmental": "It is not a true SPX 6M option surface and does not use skew or put-cost directly.",
+      "upgrade_path": "Replace with SPX 6M implied distribution, downside skew, put-cost, dealer gamma, and rates-vol inputs."
+    },
+    {
+      "item": "Factor scores",
+      "current_choice": "-2..+2 factor-agent posterior scores",
+      "judgment_level": "medium",
+      "why_it_is_judgmental": "Agent scores synthesize evidence but are not yet statistically estimated coefficients.",
+      "upgrade_path": "Add reviewer pass/fail, score-change logs, and historical calibration of factor-score vectors."
+    },
+    {
+      "item": "Scenario probabilities",
+      "current_choice": "hand-specified base probabilities shifted by aggregate risk score",
+      "judgment_level": "high",
+      "why_it_is_judgmental": "Scenario base rates and sensitivities are manually specified.",
+      "upgrade_path": "Treat scenarios as narrative stress tests until backtested base rates exist."
+    },
+    {
+      "item": "Warsh policy reaction factor",
+      "current_choice": "F5 stays at watch because official T0 and event-study evidence are unresolved",
+      "judgment_level": "medium",
+      "why_it_is_judgmental": "Reaction-function interpretation depends on primary corpus and market response that are incomplete.",
+      "upgrade_path": "Use official speeches, first communications, OIS/fed-funds path, and event windows after T0 resolves."
+    }
+  ],
+  "model_decision": {
+    "schema_version": "woshi_model_decision_v3",
+    "directional_call": "elevated_drawdown_risk",
+    "headline_metric": "typical_drawdown_q50",
+    "headline_drawdown_DD_entry_6m": -4.842,
+    "headline_drawdown_label": "-4.8%",
+    "expected_drawdown_metric": "mean_DD_entry_6m",
+    "expected_drawdown_DD_entry_6m": -7.885,
+    "expected_drawdown_label": "-7.9%",
+    "stress_drawdown_q25": -10.191,
+    "stress_drawdown_q25_label": "-10.2%",
+    "tail_drawdown_q10": -19.564,
+    "tail_drawdown_q10_label": "-19.6%",
+    "display_rule": "Use q50 as the plain-language typical case; show mean separately as tail-sensitive expected drawdown.",
+    "risk_regime": "Elevated-risk regime",
+    "primary_mechanism": "Equity Valuation & Market Structure; Rates & Liquidity; AI Bubble / Productivity. Capital-flow synthesis: The dominant risk is directional concentration, while credit/liquidity conditions still limit crash probability.",
+    "crash_call": false,
+    "crash_call_rule": "Only allowed when credit/funding gatekeeper is an accelerator.",
+    "warsh_t0_condition": "Conditional until official Federal Reserve or White House source resolves Warsh T0.",
+    "rerun_triggers": [
+      "official Warsh T0/P0 resolves",
+      "factor-card reviewer rejects or materially revises any factor posterior",
+      "credit/funding gatekeeper changes state",
+      "SPX 6M option surface or OIS/futures path becomes available",
+      "AI payback evidence changes F4 score by at least 0.5"
+    ]
+  },
+  "capital_flow_framework": {
+    "schema_version": "woshi_capital_flow_framework_v1",
+    "thesis": "The dominant risk is directional concentration, while credit/liquidity conditions still limit crash probability.",
+    "axes": [
+      {
+        "axis": "flow_quantity",
+        "label": "流量",
+        "interpretation": "marginal risk-bearing liquidity and cash-flow capacity",
+        "score": 0.225,
+        "regime": "balanced",
+        "contributors": [
+          {
+            "factor_id": "F1_rates_liquidity",
+            "factor": "Rates & Liquidity",
+            "axis_weight": 0.35,
+            "factor_score": 1.0,
+            "trigger_status": "watch",
+            "latest_signal": "Restrictive rates are a clear risk input: DGS10 4.46% (0.37pp/3m) and DFII10 1.99% (0.19pp/3m). Liquidity is not in acute drain mode because WRESBAL is 3102810.0mm with 163253.0mm 3m change."
+          },
+          {
+            "factor_id": "F2_macro_growth_inflation",
+            "factor": "Macro Growth & Inflation",
+            "axis_weight": 0.2,
+            "factor_score": 0.5,
+            "trigger_status": "watch",
+            "latest_signal": "Inflation compensation is elevated/rising (T10YIE 2.47%, T5YIE 2.67%) and the front end is firmer, while CY2026 EPS growth around 21.0% is an offset; net signal is mildly bearish but not a hard-landing trigger."
+          },
+          {
+            "factor_id": "F6_credit_financial_stability",
+            "factor": "Credit & Financial Stability",
+            "axis_weight": 0.3,
+            "factor_score": -1.0,
+            "trigger_status": "inactive",
+            "latest_signal": "Credit/financial conditions remain an offset to left-tail risk: HY OAS is 2.76% and tightening, IG OAS is 0.76%, NFCI is -0.524, and HYG/LQD has improved over the past 20 observations."
+          },
+          {
+            "factor_id": "F8_fiscal_geo_structural_regime",
+            "factor": "Fiscal / Geopolitical / U.S. Structural Regime",
+            "axis_weight": 0.15,
+            "factor_score": 0.5,
+            "trigger_status": "watch",
+            "latest_signal": "Structural-regime risk remains a small watch item rather than an active left-tail trigger: local evidence shows elevated long-rate and curve proxies, but the direct auction, oil/DXY, and geopolitical shock ledgers needed to confirm broader fiscal/geopolitical stress are still missing."
+          }
+        ]
+      },
+      {
+        "axis": "flow_direction",
+        "label": "流向",
+        "interpretation": "where marginal capital is clustering or exiting",
+        "score": 1.325,
+        "regime": "fragile",
+        "contributors": [
+          {
+            "factor_id": "F3_equity_valuation_market_structure",
+            "factor": "Equity Valuation & Market Structure",
+            "axis_weight": 0.35,
+            "factor_score": 2.0,
+            "trigger_status": "watch",
+            "latest_signal": "Valuation/structure remains the clearest bearish local factor: forward P/E is 21.0x versus 19.9x 5y and 18.9x 10y averages, RSP/SPY is down 5.319265% over 20 observations, QQQ/SPY is up 6.286567%, and SPY top-10 concentration is 39.665085% with Mag7 at 35.045032%."
+          },
+          {
+            "factor_id": "F4_ai_bubble_productivity",
+            "factor": "AI Bubble / Productivity",
+            "axis_weight": 0.3,
+            "factor_score": 1.5,
+            "trigger_status": "watch",
+            "latest_signal": "AI/mega-cap leadership remains strong and narrow: QQQ/SPY 6.286567%, XLK/SPY 12.622661%, RSP/SPY -5.319265%, SPY Mag7 35.045032%; SEC capex/OCF ratios: MSFT 0.661454x, META 0.589493x, GOOGL 0.779078x."
+          },
+          {
+            "factor_id": "F8_fiscal_geo_structural_regime",
+            "factor": "Fiscal / Geopolitical / U.S. Structural Regime",
+            "axis_weight": 0.2,
+            "factor_score": 0.5,
+            "trigger_status": "watch",
+            "latest_signal": "Structural-regime risk remains a small watch item rather than an active left-tail trigger: local evidence shows elevated long-rate and curve proxies, but the direct auction, oil/DXY, and geopolitical shock ledgers needed to confirm broader fiscal/geopolitical stress are still missing."
+          },
+          {
+            "factor_id": "F2_macro_growth_inflation",
+            "factor": "Macro Growth & Inflation",
+            "axis_weight": 0.15,
+            "factor_score": 0.5,
+            "trigger_status": "watch",
+            "latest_signal": "Inflation compensation is elevated/rising (T10YIE 2.47%, T5YIE 2.67%) and the front end is firmer, while CY2026 EPS growth around 21.0% is an offset; net signal is mildly bearish but not a hard-landing trigger."
+          }
+        ]
+      },
+      {
+        "axis": "flow_velocity",
+        "label": "流速",
+        "interpretation": "how fast repricing can propagate into forced drawdown",
+        "score": 0.375,
+        "regime": "strained",
+        "contributors": [
+          {
+            "factor_id": "F5_warsh_policy_reaction",
+            "factor": "Warsh Policy Reaction Function",
+            "axis_weight": 0.3,
+            "factor_score": 0.5,
+            "trigger_status": "watch",
+            "latest_signal": "Warsh reaction-function risk is conditional rather than active: official-status ledger is unresolved_no_official_t0; current official chair page shows Jerome H. Powell; T0/P0 remain dynamic."
+          },
+          {
+            "factor_id": "F7_positioning_options_technicals",
+            "factor": "Positioning / Options / Technicals",
+            "axis_weight": 0.25,
+            "factor_score": 0.5,
+            "trigger_status": "watch",
+            "latest_signal": "Positioning/technicals remain mildly bearish overall: calm vol pricing (VIX 17.26, VIX-VXV -3.59) argues against an active stress regime, but breadth is weak and leadership is increasingly narrow via RSP/SPY -5.319265% and QQQ/SPY +6.286567% over 20 observations."
+          },
+          {
+            "factor_id": "F1_rates_liquidity",
+            "factor": "Rates & Liquidity",
+            "axis_weight": 0.2,
+            "factor_score": 1.0,
+            "trigger_status": "watch",
+            "latest_signal": "Restrictive rates are a clear risk input: DGS10 4.46% (0.37pp/3m) and DFII10 1.99% (0.19pp/3m). Liquidity is not in acute drain mode because WRESBAL is 3102810.0mm with 163253.0mm 3m change."
+          },
+          {
+            "factor_id": "F6_credit_financial_stability",
+            "factor": "Credit & Financial Stability",
+            "axis_weight": 0.15,
+            "factor_score": -1.0,
+            "trigger_status": "inactive",
+            "latest_signal": "Credit/financial conditions remain an offset to left-tail risk: HY OAS is 2.76% and tightening, IG OAS is 0.76%, NFCI is -0.524, and HYG/LQD has improved over the past 20 observations."
+          },
+          {
+            "factor_id": "F8_fiscal_geo_structural_regime",
+            "factor": "Fiscal / Geopolitical / U.S. Structural Regime",
+            "axis_weight": 0.1,
+            "factor_score": 0.5,
+            "trigger_status": "watch",
+            "latest_signal": "Structural-regime risk remains a small watch item rather than an active left-tail trigger: local evidence shows elevated long-rate and curve proxies, but the direct auction, oil/DXY, and geopolitical shock ledgers needed to confirm broader fiscal/geopolitical stress are still missing."
+          }
+        ]
+      }
+    ],
+    "mapping": {
+      "flow_quantity": "流量: amount of risk-bearing liquidity, credit capacity, and cash-flow support",
+      "flow_direction": "流向: whether capital is broadening, clustering in AI/mega-cap, or rotating to cash/Treasuries/USD",
+      "flow_velocity": "流速: speed and convexity of repricing through policy, options, positioning, and funding channels"
+    },
+    "nonlinear_rule": "Credit/funding is a gatekeeper: benign credit caps crash probability; widening credit turns flow_quantity and flow_velocity into a left-tail amplifier."
+  },
+  "historical_prior": {
+    "source": "local FRED SP500 rolling 126-observation drawdowns",
+    "window_count": 2388,
+    "first_P0_date": "2016-05-16",
+    "last_P0_date": "2025-11-11",
+    "coverage_caveat": "Baseline uses only observations exposed by the public FRED SP500 CSV endpoint. As of this build, that endpoint begins in 2016, so this is not a full post-1950 S&P 500 baseline.",
+    "DD_entry_6m_quantiles": {
+      "q05": -23.031,
+      "q10": -17.72,
+      "q25": -8.608,
+      "q50": -3.442,
+      "q75": -0.99,
+      "q90": 0.0,
+      "q95": 0.0
+    },
+    "threshold_probabilities_DD_entry": {
+      "P_le_neg5": 0.3815,
+      "P_le_neg10": 0.2312,
+      "P_le_neg15": 0.1612,
+      "P_le_neg20": 0.0637,
+      "P_le_neg30": 0.0184
+    },
+    "extended_spx_alternate_calibration": {
+      "available": true,
+      "window_count": 19087,
+      "computed_transition_rows": 8,
+      "DD_entry_6m_quantiles": {
+        "q05": -20.707,
+        "q10": -15.35,
+        "q25": -8.517,
+        "q50": -4.003,
+        "q75": -1.367,
+        "q90": -0.061,
+        "q95": 0.0
+      },
+      "caveat": "Alternate calibration only; FRED SP500 remains the resolution source."
+    }
+  },
+  "research_grade_status": {
+    "backtest_calibrated": false,
+    "options_implied_model_available": false,
+    "extended_spx_history_available": true,
+    "warsh_t0_resolved": false,
+    "sec_ai_capex_ocf_available": true,
+    "spy_concentration_available": true,
+    "capital_flow_source_ledgers_available": true,
+    "confidence": "low"
+  },
+  "public_supplements": {
+    "case_id": "woshi_fed_chair",
+    "generated_at": "2026-05-15T18:21:34Z",
+    "as_of": "2026-05-15 Asia/Shanghai",
+    "extended_spx": {
+      "source_id": "openintro_sp500_plus_fred",
+      "label": "S&P 500 daily close alternate history",
+      "source_name": "OpenIntro sp500_1950_2018 plus FRED SP500 recent extension",
+      "source_url": "https://www.openintro.org/data/csv/sp500_1950_2018.csv",
+      "raw_path": "data/raw/extended_prices/openintro_sp500/2026-05-15T18-21-34Z.csv",
+      "source_hash": "sha256:71835dbbd3b35058dc673db07b6500b9146034dde765225120a203ef1b2ae667",
+      "retrieved_at": "2026-05-15T18:21:34Z",
+      "observations": 19212,
+      "first_date": "1950-01-03",
+      "last_date": "2026-05-13",
+      "openintro_rows": 17346,
+      "fred_extension_rows": 2513,
+      "caveat": "Alternate SPX calibration layer. It combines OpenIntro's 1950-2018 S&P 500 dataset with recent FRED SP500 rows; do not use as the formal resolution source.",
+      "fetch_status": "downloaded",
+      "fetch_error": ""
+    },
+    "warsh_official_status": {
+      "retrieved_at": "2026-05-15T18:21:34Z",
+      "official_t0_resolved": false,
+      "status": "unresolved_no_official_t0",
+      "official_current_chair": "Jerome H. Powell",
+      "caveat": "Ledger uses official pages/search surfaces only. News reports are intentionally excluded from T0 resolution."
+    },
+    "sec_ai_capex_ocf": {
+      "retrieved_at": "2026-05-15T18:21:34Z",
+      "companies": [
+        "MSFT",
+        "META",
+        "GOOGL",
+        "AMZN",
+        "NVDA"
+      ],
+      "row_count": 11,
+      "diagnostic_count": 2,
+      "primary_tags": {
+        "capex": "PaymentsToAcquirePropertyPlantAndEquipment",
+        "operating_cash_flow": "NetCashProvidedByUsedInOperatingActivities"
+      },
+      "caveat": "SEC companyfacts values are standardized XBRL facts; tag availability differs by company."
+    },
+    "spy_holdings": {
+      "retrieved_at": "2026-05-15T18:21:34Z",
+      "as_of": "14-May-2026",
+      "holding_count": 505,
+      "top_5_weight_pct": 28.118704,
+      "top_10_weight_pct": 39.665085,
+      "mag7_weight_pct": 35.045032,
+      "source_url": "https://www.ssga.com/us/en/intermediary/etfs/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
+      "raw_path": "data/raw/holdings/ssga_spy/2026-05-15T18-21-34Z.xlsx",
+      "source_hash": "sha256:d14d169b09a6113b30b79311cb129b73af20c1b191886eedfc36f3893eff411b",
+      "fetch_status": "downloaded",
+      "fetch_error": ""
+    },
+    "files": {
+      "extended_spx_prices_csv": "data/normalized/market/extended_spx_prices.csv",
+      "warsh_official_status_ledger_csv": "data/normalized/events/warsh_official_status_ledger.csv",
+      "sec_ai_capex_ocf_csv": "data/normalized/market/sec_ai_capex_ocf.csv",
+      "sec_ai_capex_ocf_diagnostics_csv": "data/normalized/market/sec_ai_capex_ocf_diagnostics.csv",
+      "spy_holdings_csv": "data/normalized/market/spy_holdings.csv",
+      "spy_concentration_metrics_csv": "data/normalized/market/spy_concentration_metrics.csv"
+    },
+    "caveats": [
+      "Extended SPX is an alternate calibration layer and not the FRED SP500 resolution source.",
+      "Warsh T0 is unresolved unless an official row has official_t0_evidence=true.",
+      "SEC companyfacts tag coverage differs by company; missing primary tags remain explicit diagnostics.",
+      "SPY holdings are a public ETF proxy for S&P 500 concentration."
+    ]
+  },
+  "factor_scorecard": [
+    {
+      "factor_id": "F1_rates_liquidity",
+      "factor": "Rates & Liquidity",
+      "weight": 18,
+      "raw_indicators": "[{\"id\": \"DGS10_level\", \"indicator\": \"10-Year Treasury Constant Maturity Rate latest level\", \"latest_value\": 4.46, \"unit\": \"percent\", \"date\": \"2026-05-13\", \"change_1m\": 0.16, \"change_3m\": 0.37, \"direction_for_drawdown_risk\": \"higher 10Y yield raises duration/multiple-compression risk\", \"source\": \"FRED / Board of Governors H.15\", \"source_url\": \"https://fred.stlouisfed.org/series/DGS10\", \"caveat\": \"Nominal long-rate anchor for duration and term-premium risk.\"}, {\"id\": \"DGS2_level\", \"indicator\": \"2-Year Treasury Constant Maturity Rate latest level\", \"latest_value\": 3.98, \"unit\": \"percent\", \"date\": \"2026-05-13\", \"change_1m\": 0.2, \"change_3m\": 0.51, \"direction_for_drawdown_risk\": \"higher 2Y yield raises policy-path repricing risk\", \"source\": \"FRED / Board of Governors H.15\", \"source_url\": \"https://fred.stlouisfed.org/series/DGS2\", \"caveat\": \"Front-end Treasury-rate anchor for policy-path repricing.\"}, {\"id\": \"DFII10_level\", \"indicator\": \"10-Year Treasury Inflation-Indexed Security latest level\", \"latest_value\": 1.99, \"unit\": \"percent\", \"date\": \"2026-05-13\", \"change_1m\": 0.07, \"change_3m\": 0.19, \"direction_for_drawdown_risk\": \"higher real yield raises valuation pressure\", \"source\": \"FRED / Board of Governors H.15\", \"source_url\": \"https://fred.stlouisfed.org/series/DFII10\", \"caveat\": \"Real-yield anchor; starts in 2003.\"}, {\"id\": \"T10YIE_level\", \"indicator\": \"10-Year Breakeven Inflation Rate latest level\", \"latest_value\": 2.47, \"unit\": \"percent\", \"date\": \"2026-05-14\", \"change_1m\": 0.1, \"change_3m\": 0.2, \"direction_for_drawdown_risk\": \"higher breakeven raises sticky-inflation risk\", \"source\": \"FRED / Federal Reserve Bank of St. Louis\", \"source_url\": \"https://fred.stlouisfed.org/series/T10YIE\", \"caveat\": \"Market-implied long-horizon inflation compensation proxy.\"}, {\"id\": \"WRESBAL_level\", \"indicator\": \"Reserve Balances with Federal Reserve Banks latest level\", \"latest_value\": 3102810.0, \"unit\": \"millions USD\", \"date\": \"2026-05-13\", \"change_1m\": -13437.0, \"change_3m\": 163253.0, \"direction_for_drawdown_risk\": \"falling reserves can tighten liquidity\", \"source\": \"FRED / Board of Governors H.4.1\", \"source_url\": \"https://fred.stlouisfed.org/series/WRESBAL\", \"caveat\": \"Bank-reserve liquidity context; weekly Wednesday level.\"}, {\"id\": \"WTREGEN_level\", \"indicator\": \"U.S. Treasury General Account latest level\", \"latest_value\": 838584.0, \"unit\": \"millions USD\", \"date\": \"2026-05-13\", \"change_1m\": 90208.0, \"change_3m\": -76722.0, \"direction_for_drawdown_risk\": \"rising TGA can drain private liquidity\", \"source\": \"FRED / U.S. Treasury / Board of Governors H.4.1\", \"source_url\": \"https://fred.stlouisfed.org/series/WTREGEN\", \"caveat\": \"Treasury cash balance proxy; higher TGA can drain reserves at the margin.\"}, {\"id\": \"WALCL_level\", \"indicator\": \"Federal Reserve total assets latest level\", \"latest_value\": 6728502.0, \"unit\": \"millions USD\", \"date\": \"2026-05-13\", \"change_1m\": 34631.0, \"change_3m\": 106120.0, \"direction_for_drawdown_risk\": \"balance-sheet expansion offsets liquidity stress\", \"source\": \"FRED / Board of Governors H.4.1\", \"source_url\": \"https://fred.stlouisfed.org/series/WALCL\", \"caveat\": \"Fed balance-sheet/liquidity context; weekly Wednesday level.\"}]",
+      "latest_signal": "Restrictive rates are a clear risk input: DGS10 4.46% (0.37pp/3m) and DFII10 1.99% (0.19pp/3m). Liquidity is not in acute drain mode because WRESBAL is 3102810.0mm with 163253.0mm 3m change.",
+      "score": 1.0,
+      "weighted_contribution": 0.18,
+      "confidence": "medium",
+      "trigger_status": "watch",
+      "evidence": "FRED rates/liquidity show restrictive real yields and rising long rates; liquidity is not in acute drain mode. Prior collected-card evidence: 10Y nominal yield rose over three months. (4.46%, 0.37pp/3m) [FRED / Board of Governors H.15]; 10Y real yield is near 2%. (1.99%, 0.19pp/3m) [FRED / Board of Governors H.15]; Reserve balances are not showing an acute 3m drain. (3102810.0mm, 163253.0mm/3m) [FRED / Board of Governors H.4.1]",
+      "what_would_change_this_score": "Raise on a 10Y/30Y bear-steepening or funding/MOVE stress; lower if real yields and nominal yields decline while reserves rise."
+    },
+    {
+      "factor_id": "F2_macro_growth_inflation",
+      "factor": "Macro Growth & Inflation",
+      "weight": 15,
+      "raw_indicators": "[{\"id\": \"T10YIE_level\", \"indicator\": \"10-Year Breakeven Inflation Rate latest level\", \"latest_value\": 2.47, \"unit\": \"percent\", \"date\": \"2026-05-14\", \"change_1m\": 0.1, \"change_3m\": 0.2, \"direction_for_drawdown_risk\": \"higher long breakevens raise inflation-risk pressure\", \"source\": \"FRED / Federal Reserve Bank of St. Louis\", \"source_url\": \"https://fred.stlouisfed.org/series/T10YIE\", \"caveat\": \"Market-implied long-horizon inflation compensation proxy.\"}, {\"id\": \"T5YIE_level\", \"indicator\": \"5-Year Breakeven Inflation Rate latest level\", \"latest_value\": 2.67, \"unit\": \"percent\", \"date\": \"2026-05-14\", \"change_1m\": 0.08, \"change_3m\": 0.25, \"direction_for_drawdown_risk\": \"higher 5Y breakevens raise near/intermediate inflation-risk pressure\", \"source\": \"FRED / Federal Reserve Bank of St. Louis\", \"source_url\": \"https://fred.stlouisfed.org/series/T5YIE\", \"caveat\": \"Market-implied medium-horizon inflation compensation proxy.\"}, {\"id\": \"DGS2_level\", \"indicator\": \"2-Year Treasury Constant Maturity Rate latest level\", \"latest_value\": 3.98, \"unit\": \"percent\", \"date\": \"2026-05-13\", \"change_1m\": 0.2, \"change_3m\": 0.51, \"direction_for_drawdown_risk\": \"higher front-end yield can reflect sticky inflation or tighter expected policy\", \"source\": \"FRED / Board of Governors H.15\", \"source_url\": \"https://fred.stlouisfed.org/series/DGS2\", \"caveat\": \"Front-end Treasury-rate anchor for policy-path repricing.\"}, {\"id\": \"cy2026_eps_growth_pct\", \"indicator\": \"CY2026 EPS growth estimate\", \"latest_value\": 21.0, \"unit\": \"percent\", \"date\": \"2026-05-08\", \"direction_for_drawdown_risk\": \"strong EPS growth offsets macro drawdown risk\", \"source\": \"FactSet Earnings Insight\", \"caveat\": \"Earnings breadth/revisions are not fully covered in local data.\"}]",
+      "latest_signal": "Inflation compensation is elevated/rising (T10YIE 2.47%, T5YIE 2.67%) and the front end is firmer, while CY2026 EPS growth around 21.0% is an offset; net signal is mildly bearish but not a hard-landing trigger.",
+      "score": 0.5,
+      "weighted_contribution": 0.075,
+      "confidence": "medium",
+      "trigger_status": "watch",
+      "evidence": "Strong earnings expectations offset some macro risk; inflation compensation and tariff/oil gaps keep the regime from low-risk. Prior collected-card evidence: 10Y breakeven inflation rose over three months. (2.47%, +0.20pp/3m) [https://fred.stlouisfed.org/series/T10YIE]; 5Y breakeven inflation also rose over three months. (2.67%, +0.25pp/3m) [https://fred.stlouisfed.org/series/T5YIE]; Front-end Treasury pricing is firmer. (2Y yield 3.98%, +0.51pp/3m) [https://fred.stlouisfed.org/series/DGS2]; Consensus earnings growth is still positive and offsets part of the macro risk. (CY2026 EPS growth 21.0%) [/Users/weichy/code/finance_woshi/data/generated/agent_card_inputs/F2_macro_growth_inflation.json]",
+      "what_would_change_this_score": "Raise to +1 on hot CPI/PCE plus labor deterioration, ISM weakness, or broad EPS downgrades; lower to 0 on clean disinflation with stable labor and intact earnings breadth."
+    },
+    {
+      "factor_id": "F3_equity_valuation_market_structure",
+      "factor": "Equity Valuation & Market Structure",
+      "weight": 15,
+      "raw_indicators": "[{\"id\": \"DFII10_level\", \"indicator\": \"10-Year Treasury Inflation-Indexed Security latest level\", \"latest_value\": 1.99, \"unit\": \"percent\", \"date\": \"2026-05-13\", \"change_1m\": 0.07, \"change_3m\": 0.19, \"direction_for_drawdown_risk\": \"high real yields make elevated equity multiples more fragile\", \"source\": \"FRED / Board of Governors H.15\", \"source_url\": \"https://fred.stlouisfed.org/series/DFII10\", \"caveat\": \"Real-yield anchor; starts in 2003.\"}, {\"id\": \"equal_weight_vs_cap_weight_proxy\", \"indicator\": \"RSP / SPY\", \"latest_value\": 0.272211, \"unit\": \"ratio\", \"date\": \"2026-05-15\", \"change_20_obs_pct\": -5.319265, \"direction_for_drawdown_risk\": \"underperformance signals weak breadth\", \"source\": \"Wind paid database\", \"source_codes\": \"RSP.P,SPY.P\", \"caveat\": \"Derived locally from Wind close series; not a resolution source.\"}, {\"id\": \"growth_vs_sp500_proxy\", \"indicator\": \"QQQ / SPY\", \"latest_value\": 0.962067, \"unit\": \"ratio\", \"date\": \"2026-05-15\", \"change_20_obs_pct\": 6.286567, \"direction_for_drawdown_risk\": \"growth outperformance signals narrow leadership\", \"source\": \"Wind paid database\", \"source_codes\": \"QQQ.O,SPY.P\", \"caveat\": \"Derived locally from Wind close series; not a resolution source.\"}, {\"id\": \"top_10_weight_pct\", \"indicator\": \"top_10_weight_pct\", \"latest_value\": 39.665085, \"unit\": \"percent\", \"date\": \"2026-05-14\", \"components\": \"NVDA,AAPL,MSFT,AMZN,GOOGL,AVGO,GOOG,META,TSLA,BRK.B\", \"direction_for_drawdown_risk\": \"higher top-10 weight raises concentration risk\", \"source\": \"State Street SPDR SPY daily holdings\", \"source_url\": \"https://www.ssga.com/us/en/intermediary/etfs/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx\", \"caveat\": \"Derived from public SPY holdings weights.\"}, {\"id\": \"mag7_weight_pct\", \"indicator\": \"mag7_weight_pct\", \"latest_value\": 35.045032, \"unit\": \"percent\", \"date\": \"2026-05-14\", \"components\": \"NVDA,AAPL,MSFT,AMZN,GOOGL,GOOG,META,TSLA\", \"direction_for_drawdown_risk\": \"higher Mag7 weight raises concentration risk\", \"source\": \"State Street SPDR SPY daily holdings\", \"source_url\": \"https://www.ssga.com/us/en/intermediary/etfs/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx\", \"caveat\": \"Derived from public SPY holdings weights; treats GOOGL and GOOG as Alphabet share classes.\"}, {\"id\": \"forward_12m_pe\", \"indicator\": \"S&P 500 forward 12m P/E\", \"latest_value\": 21.0, \"unit\": \"x\", \"date\": \"2026-05-08\", \"comparators\": {\"5y_avg\": 19.9, \"10y_avg\": 18.9}, \"direction_for_drawdown_risk\": \"higher multiple versus history raises drawdown risk\", \"source\": \"FactSet Earnings Insight\"}]",
+      "latest_signal": "Valuation/structure remains the clearest bearish local factor: forward P/E is 21.0x versus 19.9x 5y and 18.9x 10y averages, RSP/SPY is down 5.319265% over 20 observations, QQQ/SPY is up 6.286567%, and SPY top-10 concentration is 39.665085% with Mag7 at 35.045032%.",
+      "score": 2.0,
+      "weighted_contribution": 0.3,
+      "confidence": "high",
+      "trigger_status": "watch",
+      "evidence": "Valuation is above recent norms, breadth is weak, and public SPY holdings show high top-10 concentration. Prior collected-card evidence: Forward multiple remains above recent history. (21.0x vs 19.9x 5y avg and 18.9x 10y avg) [/Users/weichy/code/finance_woshi/data/generated/agent_card_inputs/F3_equity_valuation_market_structure.json]; Equal-weight breadth lagged cap-weight market. (RSP/SPY -5.319265% over 20 obs) [/Users/weichy/code/finance_woshi/data/generated/agent_card_inputs/F3_equity_valuation_market_structure.json]; Growth leadership stayed narrow. (QQQ/SPY +6.286567% over 20 obs) [/Users/weichy/code/finance_woshi/data/generated/agent_card_inputs/F3_equity_valuation_market_structure.json]; SPY concentration remains extreme. (top-10 39.665085%, Mag7 35.045032%) [https://www.ssga.com/us/en/intermediary/etfs/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx]",
+      "what_would_change_this_score": "Lower if breadth broadens materially and multiples compress via earnings growth or lower real yields; raise or keep at the ceiling if real yields rise further while mega-cap concentration increases again."
+    },
+    {
+      "factor_id": "F4_ai_bubble_productivity",
+      "factor": "AI Bubble / Productivity",
+      "weight": 12,
+      "raw_indicators": "[{\"id\": \"growth_vs_sp500_proxy\", \"indicator\": \"QQQ / SPY\", \"latest_value\": 0.962067, \"unit\": \"ratio\", \"date\": \"2026-05-15\", \"change_20_obs_pct\": 6.286567, \"direction_for_drawdown_risk\": \"AI/growth outperformance can signal crowding\", \"source\": \"Wind paid database\", \"source_codes\": \"QQQ.O,SPY.P\", \"caveat\": \"Derived locally from Wind close series; not a resolution source.\"}, {\"id\": \"technology_sector_vs_sp500_proxy\", \"indicator\": \"XLK / SPY\", \"latest_value\": 0.239919, \"unit\": \"ratio\", \"date\": \"2026-05-15\", \"change_20_obs_pct\": 12.622661, \"direction_for_drawdown_risk\": \"tech outperformance can signal AI-led concentration\", \"source\": \"Wind paid database\", \"source_codes\": \"XLK.P,SPY.P\", \"caveat\": \"Derived locally from Wind close series; not a resolution source.\"}, {\"id\": \"equal_weight_vs_cap_weight_proxy\", \"indicator\": \"RSP / SPY\", \"latest_value\": 0.272211, \"unit\": \"ratio\", \"date\": \"2026-05-15\", \"change_20_obs_pct\": -5.319265, \"direction_for_drawdown_risk\": \"weak equal-weight confirms narrow AI/mega-cap leadership\", \"source\": \"Wind paid database\", \"source_codes\": \"RSP.P,SPY.P\", \"caveat\": \"Derived locally from Wind close series; not a resolution source.\"}, {\"id\": \"mag7_weight_pct\", \"indicator\": \"mag7_weight_pct\", \"latest_value\": 35.045032, \"unit\": \"percent\", \"date\": \"14-May-2026\", \"components\": \"NVDA,AAPL,MSFT,AMZN,GOOGL,GOOG,META,TSLA\", \"direction_for_drawdown_risk\": \"higher Mag7 weight raises AI concentration risk\", \"source\": \"State Street SPDR SPY daily holdings\", \"source_url\": \"https://www.ssga.com/us/en/intermediary/etfs/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx\", \"caveat\": \"Derived from public SPY holdings weights; treats GOOGL and GOOG as Alphabet share classes.\"}, {\"id\": \"MSFT_capex_to_ocf\", \"indicator\": \"MSFT capex / operating cash flow\", \"latest_value\": 0.661454, \"unit\": \"ratio\", \"date\": \"2026-03-31\", \"filed\": \"2026-04-29\", \"direction_for_drawdown_risk\": \"higher capex/OCF raises AI payback risk if revenue evidence lags\", \"source\": \"SEC companyfacts API / derived locally\", \"source_url\": \"https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json\", \"caveat\": \"abs(capex) divided by operating cash flow using latest quarterly SEC frames.\"}, {\"id\": \"META_capex_to_ocf\", \"indicator\": \"META capex / operating cash flow\", \"latest_value\": 0.589493, \"unit\": \"ratio\", \"date\": \"2026-03-31\", \"filed\": \"2026-04-30\", \"direction_for_drawdown_risk\": \"higher capex/OCF raises AI payback risk if revenue evidence lags\", \"source\": \"SEC companyfacts API / derived locally\", \"source_url\": \"https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json\", \"caveat\": \"abs(capex) divided by operating cash flow using latest quarterly SEC frames.\"}, {\"id\": \"GOOGL_capex_to_ocf\", \"indicator\": \"GOOGL capex / operating cash flow\", \"latest_value\": 0.779078, \"unit\": \"ratio\", \"date\": \"2026-03-31\", \"filed\": \"2026-04-30\", \"direction_for_drawdown_risk\": \"higher capex/OCF raises AI payback risk if revenue evidence lags\", \"source\": \"SEC companyfacts API / derived locally\", \"source_url\": \"https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json\", \"caveat\": \"abs(capex) divided by operating cash flow using latest quarterly SEC frames.\"}]",
+      "latest_signal": "AI/mega-cap leadership remains strong and narrow: QQQ/SPY 6.286567%, XLK/SPY 12.622661%, RSP/SPY -5.319265%, SPY Mag7 35.045032%; SEC capex/OCF ratios: MSFT 0.661454x, META 0.589493x, GOOGL 0.779078x.",
+      "score": 1.5,
+      "weighted_contribution": 0.18,
+      "confidence": "medium",
+      "trigger_status": "watch",
+      "evidence": "AI leadership is powerful and narrow; SEC companyfacts now gives a reproducible capex/OCF table for companies whose primary tags are available. Prior collected-card evidence: Growth and technology leadership outperformed over 20 observations. (QQQ/SPY 6.286567%, XLK/SPY 12.622661%) [Wind paid database]; Equal-weight proxy underperformed, indicating narrow leadership. (RSP/SPY -5.319265%) [Wind paid database]; SPY Mag7 weight remained elevated, reinforcing concentration risk. (35.045032%) [State Street SPDR SPY daily holdings]; Hyperscaler capex/OCF ratios were high for major AI spenders. (MSFT 0.661454x, META 0.589493x, GOOGL 0.779078x) [SEC companyfacts API / derived locally]",
+      "what_would_change_this_score": "Raise if AI revenue/payback evidence disappoints or semiconductor EPS revisions roll over; lower if capex is matched by broad free-cash-flow and productivity evidence across hyperscalers and customers."
+    },
+    {
+      "factor_id": "F5_warsh_policy_reaction",
+      "factor": "Warsh Policy Reaction Function",
+      "weight": 12,
+      "raw_indicators": "[{\"id\": \"warsh_official_status\", \"indicator\": \"Official Warsh T0/status ledger\", \"latest_value\": \"unresolved_no_official_t0\", \"current_official_chair\": \"Jerome H. Powell\", \"source_count\": 3, \"date\": \"2026-05-15T18:21:34Z\", \"direction_for_drawdown_risk\": \"unresolved official T0 keeps event-study evidence unavailable\", \"source\": \"data/normalized/events/warsh_official_status_ledger.csv\"}]",
+      "latest_signal": "Warsh reaction-function risk is conditional rather than active: official-status ledger is unresolved_no_official_t0; current official chair page shows Jerome H. Powell; T0/P0 remain dynamic.",
+      "score": 0.5,
+      "weighted_contribution": 0.06,
+      "confidence": "medium",
+      "trigger_status": "watch",
+      "evidence": "Use official-status ledger plus reaction-function/market-expectation gap, not biography or news conflict. T0 is unresolved unless official evidence flips. Prior collected-card evidence: Official-status ledger has not resolved a Warsh T0 as of the cutoff. (unresolved_no_official_t0) [data/normalized/events/warsh_official_status_ledger.csv]; The local official-source ledger still points to Jerome H. Powell as current chair, indicating no confirmed handoff in the official record used here. (Jerome H. Powell) [data/normalized/events/warsh_official_status_ledger.csv]",
+      "what_would_change_this_score": "Raise if official T0 resolves and first communications steepen long yields or weaken Fed-independence credibility; lower if communications anchor inflation and market expectations."
+    },
+    {
+      "factor_id": "F6_credit_financial_stability",
+      "factor": "Credit & Financial Stability",
+      "weight": 10,
+      "raw_indicators": "[{\"id\": \"BAMLH0A0HYM2_level\", \"indicator\": \"ICE BofA US High Yield Index Option-Adjusted Spread latest level\", \"latest_value\": 2.76, \"unit\": \"percent\", \"date\": \"2026-05-14\", \"change_1m\": -0.08, \"change_3m\": -0.19, \"direction_for_drawdown_risk\": \"wider HY spreads raise credit drawdown risk\", \"source\": \"FRED / ICE Data Indices, LLC\", \"source_url\": \"https://fred.stlouisfed.org/series/BAMLH0A0HYM2\", \"caveat\": \"High-yield credit stress proxy. FRED public history may be license-limited.\"}, {\"id\": \"BAMLC0A0CM_level\", \"indicator\": \"ICE BofA US Corporate Index Option-Adjusted Spread latest level\", \"latest_value\": 0.76, \"unit\": \"percent\", \"date\": \"2026-05-14\", \"change_1m\": -0.05, \"change_3m\": -0.03, \"direction_for_drawdown_risk\": \"wider IG spreads raise credit drawdown risk\", \"source\": \"FRED / ICE Data Indices, LLC\", \"source_url\": \"https://fred.stlouisfed.org/series/BAMLC0A0CM\", \"caveat\": \"Investment-grade credit spread proxy. FRED public history may be license-limited.\"}, {\"id\": \"NFCI_level\", \"indicator\": \"Chicago Fed National Financial Conditions Index latest level\", \"latest_value\": -0.524, \"unit\": \"index\", \"date\": \"2026-05-08\", \"change_1m\": -0.07, \"change_3m\": 0.027, \"direction_for_drawdown_risk\": \"higher NFCI means tighter financial conditions\", \"source\": \"FRED / Federal Reserve Bank of Chicago\", \"source_url\": \"https://fred.stlouisfed.org/series/NFCI\", \"caveat\": \"Broad financial-conditions context; weekly.\"}, {\"id\": \"hy_credit_vs_ig_credit_proxy\", \"indicator\": \"HYG / LQD\", \"latest_value\": 0.735606, \"unit\": \"ratio\", \"date\": \"2026-05-15\", \"change_20_obs_pct\": 0.499275, \"direction_for_drawdown_risk\": \"higher HYG/LQD indicates credit risk appetite versus IG\", \"source\": \"Wind paid database\", \"source_codes\": \"HYG.P,LQD.P\", \"caveat\": \"Derived locally from Wind close series; not a resolution source.\"}]",
+      "latest_signal": "Credit/financial conditions remain an offset to left-tail risk: HY OAS is 2.76% and tightening, IG OAS is 0.76%, NFCI is -0.524, and HYG/LQD has improved over the past 20 observations.",
+      "score": -1.0,
+      "weighted_contribution": -0.1,
+      "confidence": "high",
+      "trigger_status": "inactive",
+      "evidence": "Credit spreads and broad financial conditions are benign; this argues against immediate deleveraging tail. Prior collected-card evidence: HY spreads are low/tightening rather than stress-widening. (2.76%, -0.08pp/1m) [FRED / ICE Data Indices, LLC]; IG spreads are also tight. (0.76%, -0.05pp/1m) [FRED / ICE Data Indices, LLC]; NFCI is negative, consistent with loose financial conditions. (-0.524) [FRED / Federal Reserve Bank of Chicago]",
+      "what_would_change_this_score": "Raise sharply if HY OAS widens toward/above 500bp, NFCI rises above zero, or repo/bank/CRE stress appears."
+    },
+    {
+      "factor_id": "F7_positioning_options_technicals",
+      "factor": "Positioning / Options / Technicals",
+      "weight": 8,
+      "raw_indicators": "[{\"id\": \"VIXCLS_level\", \"indicator\": \"CBOE Volatility Index: VIX latest level\", \"latest_value\": 17.26, \"unit\": \"index\", \"date\": \"2026-05-14\", \"change_1m\": -1.1, \"change_3m\": -3.34, \"direction_for_drawdown_risk\": \"lower VIX can indicate complacency, but is not bearish alone\", \"source\": \"FRED / CBOE\", \"source_url\": \"https://fred.stlouisfed.org/series/VIXCLS\", \"caveat\": \"Options-implied volatility proxy; daily close.\"}, {\"id\": \"VIXCLS_minus_VXVCLS\", \"indicator\": \"VIX minus 3M VIX proxy\", \"latest_value\": -3.59, \"unit\": \"index\", \"date\": \"2026-05-14\", \"change_1m\": \"NA\", \"change_3m\": \"NA\", \"direction_for_drawdown_risk\": \"negative VIX-VXV indicates contango rather than spot panic\", \"source\": \"FRED / derived locally\", \"source_url\": \"https://fred.stlouisfed.org/series/VIXCLS ; https://fred.stlouisfed.org/series/VXVCLS\", \"caveat\": \"Derived from FRED component series; use component metadata for source caveats.\"}, {\"id\": \"equal_weight_vs_cap_weight_proxy\", \"indicator\": \"RSP / SPY\", \"latest_value\": 0.272211, \"unit\": \"ratio\", \"date\": \"2026-05-15\", \"change_20_obs_pct\": -5.319265, \"direction_for_drawdown_risk\": \"weak breadth is a bearish technical divergence\", \"source\": \"Wind paid database\", \"source_codes\": \"RSP.P,SPY.P\", \"caveat\": \"Derived locally from Wind close series; not a resolution source.\"}, {\"id\": \"growth_vs_sp500_proxy\", \"indicator\": \"QQQ / SPY\", \"latest_value\": 0.962067, \"unit\": \"ratio\", \"date\": \"2026-05-15\", \"change_20_obs_pct\": 6.286567, \"direction_for_drawdown_risk\": \"growth outperformance can indicate crowded leadership\", \"source\": \"Wind paid database\", \"source_codes\": \"QQQ.O,SPY.P\", \"caveat\": \"Derived locally from Wind close series; not a resolution source.\"}]",
+      "latest_signal": "Positioning/technicals remain mildly bearish overall: calm vol pricing (VIX 17.26, VIX-VXV -3.59) argues against an active stress regime, but breadth is weak and leadership is increasingly narrow via RSP/SPY -5.319265% and QQQ/SPY +6.286567% over 20 observations.",
+      "score": 0.5,
+      "weighted_contribution": 0.04,
+      "confidence": "medium",
+      "trigger_status": "watch",
+      "evidence": "Spot vol is not stressed, but low-ish VIX with weak breadth and missing 6M option surface limits comfort. Prior collected-card evidence: VIX is below stress levels and down over 3m. (17.26 index; -3.34 over 3m) [https://fred.stlouisfed.org/series/VIXCLS]; VIX-VXV is negative, consistent with contango rather than backwardation. (-3.59 index points) [https://fred.stlouisfed.org/series/VIXCLS ; https://fred.stlouisfed.org/series/VXVCLS]; Equal-weight underperformance remains a bearish breadth divergence. (RSP/SPY change over 20 obs: -5.319265%) [/Users/weichy/code/finance_woshi/data/generated/agent_card_inputs/F7_positioning_options_technicals.json]; Growth leadership continues to outperform, signaling crowding in large-cap growth. (QQQ/SPY change over 20 obs: +6.286567%) [/Users/weichy/code/finance_woshi/data/generated/agent_card_inputs/F7_positioning_options_technicals.json]",
+      "what_would_change_this_score": "Raise to +1 or above if named gaps show materially expensive downside protection, negative dealer gamma / forced systematic selling risk, or VIX term-structure inversion; lower to 0 if breadth improves materially while vol remains orderly."
+    },
+    {
+      "factor_id": "F8_fiscal_geo_structural_regime",
+      "factor": "Fiscal / Geopolitical / U.S. Structural Regime",
+      "weight": 10,
+      "raw_indicators": "[{\"id\": \"DGS10_level\", \"indicator\": \"10-Year Treasury Constant Maturity Rate latest level\", \"latest_value\": 4.46, \"unit\": \"percent\", \"date\": \"2026-05-13\", \"change_1m\": 0.16, \"change_3m\": 0.37, \"direction_for_drawdown_risk\": \"higher long rates may reflect term-premium/fiscal pressure, but this is primarily scored in F1\", \"source\": \"FRED / Board of Governors H.15\", \"source_url\": \"https://fred.stlouisfed.org/series/DGS10\", \"caveat\": \"Nominal long-rate anchor for duration and term-premium risk.\"}, {\"id\": \"T10Y2Y_level\", \"indicator\": \"10-Year Treasury Minus 2-Year Treasury Spread latest level\", \"latest_value\": 0.47, \"unit\": \"percent\", \"date\": \"2026-05-14\", \"change_1m\": -0.03, \"change_3m\": -0.17, \"direction_for_drawdown_risk\": \"curve shape is a weak proxy for fiscal/term-premium regime\", \"source\": \"FRED / Board of Governors H.15\", \"source_url\": \"https://fred.stlouisfed.org/series/T10Y2Y\", \"caveat\": \"Yield-curve slope proxy; complements locally computed DGS10-DGS2.\"}]",
+      "latest_signal": "Structural-regime risk remains a small watch item rather than an active left-tail trigger: local evidence shows elevated long-rate and curve proxies, but the direct auction, oil/DXY, and geopolitical shock ledgers needed to confirm broader fiscal/geopolitical stress are still missing.",
+      "score": 0.5,
+      "weighted_contribution": 0.05,
+      "confidence": "low",
+      "trigger_status": "watch",
+      "evidence": "Structural regime risk matters because it can weaken the normal Fed rescue channel, but current local data do not prove a live dollar/funding shock. Prior collected-card evidence: Local pack has long-rate and curve proxies but not a direct fiscal/geopolitical shock ledger. (DGS10 4.46%, T10Y2Y 0.47pp) [FRED / Board of Governors H.15]; Embedded seed baseline recommends a watch score because structural evidence coverage is incomplete. (seed candidate factor_score 0.5, confidence low, trigger_status watch) [EMBEDDED_SEED_SUMMARY_JSON / INLINE_FACTOR_CARD_SEED_JSON]",
+      "what_would_change_this_score": "Raise on concrete auction stress, sustained oil/DXY surge, tariff/geopolitical/funding shock evidence, or Fed-independence pressure; lower to 0 if updated source-dated evidence shows no active structural stress and stable funding conditions."
+    }
+  ],
+  "component_distributions": {
+    "historical_prior": {
+      "weight": 0.25,
+      "DD_entry_6m_quantiles": {
+        "q05": -23.031,
+        "q10": -17.72,
+        "q25": -8.608,
+        "q50": -3.442,
+        "q75": -0.99,
+        "q90": 0.0,
+        "q95": 0.0
+      },
+      "threshold_probabilities_DD_entry": {
+        "P_le_neg5": 0.3815,
+        "P_le_neg10": 0.2312,
+        "P_le_neg15": 0.1612,
+        "P_le_neg20": 0.0637,
+        "P_le_neg30": 0.0184
+      }
+    },
+    "factor_weighted_conditional": {
+      "weight": 0.55,
+      "DD_entry_6m_quantiles": {
+        "q05": -26.409,
+        "q10": -20.68,
+        "q25": -10.963,
+        "q50": -5.797,
+        "q75": -3.345,
+        "q90": -2.355,
+        "q95": -2.355
+      },
+      "threshold_probabilities_DD_entry": {
+        "P_le_neg5": 0.5611,
+        "P_le_neg10": 0.2722,
+        "P_le_neg15": 0.206,
+        "P_le_neg20": 0.1147,
+        "P_le_neg30": 0.0348
+      }
+    },
+    "market_implied": {
+      "weight": 0.2,
+      "DD_entry_6m_quantiles": {
+        "q05": -22.911,
+        "q10": -17.734,
+        "q25": -8.954,
+        "q50": -4.001,
+        "q75": -1.649,
+        "q90": -0.7,
+        "q95": -0.7
+      },
+      "threshold_probabilities_DD_entry": {
+        "P_le_neg5": 0.415,
+        "P_le_neg10": 0.2349,
+        "P_le_neg15": 0.1625,
+        "P_le_neg20": 0.0637,
+        "P_le_neg30": 0.018
+      }
+    }
+  },
+  "forecast_distribution": {
+    "primary_metric": "DD_entry_6m",
+    "DD_entry_6m_quantiles": {
+      "q05": -24.674,
+      "q10": -19.564,
+      "q25": -10.191,
+      "q50": -4.842,
+      "q75": -2.522,
+      "q90": -1.096,
+      "q95": -0.647
+    },
+    "MDD_path_6m_quantiles": {
+      "q05": -28.26,
+      "q10": -21.956,
+      "q25": -14.566,
+      "q50": -9.604,
+      "q75": -6.583,
+      "q90": -4.754,
+      "q95": -4.006
+    },
+    "threshold_probabilities_DD_entry": {
+      "P_le_neg5": 0.487,
+      "P_le_neg10": 0.2545,
+      "P_le_neg15": 0.1861,
+      "P_le_neg20": 0.0918,
+      "P_le_neg30": 0.0273
+    },
+    "mean_DD_entry_6m": -7.885
+  },
+  "scenario_table": [
+    {
+      "scenario": "Soft landing + AI productivity",
+      "expected_DD_entry_6m": -4.0,
+      "expected_MDD_path_6m": -8.0,
+      "NDX_DD_6m": -6.0,
+      "key_assumptions": "inflation cools, earnings broaden, AI revenue validates capex",
+      "rates_move": "2Y/10Y stable to lower",
+      "credit_move": "HY OAS stable/tighter",
+      "trigger": "core inflation and labor cool without EPS downgrades",
+      "early_warning_indicator": "RSP/SPY stabilizes; HY OAS remains below 350bp",
+      "probability": 0.1854
+    },
+    {
+      "scenario": "Sticky inflation / higher for longer",
+      "expected_DD_entry_6m": -11.0,
+      "expected_MDD_path_6m": -15.0,
+      "NDX_DD_6m": -14.0,
+      "key_assumptions": "front-end reprices fewer cuts while long real yields stay high",
+      "rates_move": "2Y and real yields rise",
+      "credit_move": "credit still orderly",
+      "trigger": "CPI/PCE surprise higher or Fed path reprices hawkish",
+      "early_warning_indicator": "DFII10 > 2.25% or DGS2 +50bp in one month",
+      "probability": 0.1911
+    },
+    {
+      "scenario": "Bond-market tightening / fiscal dominance",
+      "expected_DD_entry_6m": -15.0,
+      "expected_MDD_path_6m": -20.0,
+      "NDX_DD_6m": -18.0,
+      "key_assumptions": "Treasury supply/term premium pushes 10Y/30Y higher despite policy easing hopes",
+      "rates_move": "bear steepening; 10Y/30Y up",
+      "credit_move": "IG/HY widen modestly",
+      "trigger": "poor auctions, term-premium shock, TGA/reserve drain",
+      "early_warning_indicator": "DGS10 +50bp with SPX multiple compression",
+      "probability": 0.1693
+    },
+    {
+      "scenario": "AI bubble deflation",
+      "expected_DD_entry_6m": -18.0,
+      "expected_MDD_path_6m": -24.0,
+      "NDX_DD_6m": -28.0,
+      "key_assumptions": "AI capex payback questioned; breadth remains weak; mega-cap leadership rolls over",
+      "rates_move": "rates may fall after equity stress",
+      "credit_move": "credit initially contained, then widens if capex financing stress appears",
+      "trigger": "hyperscaler capex/OCF deterioration or semis EPS revision break",
+      "early_warning_indicator": "QQQ/SPY turns down while RSP/SPY stays weak",
+      "probability": 0.1942
+    },
+    {
+      "scenario": "Fed credibility / independence shock",
+      "expected_DD_entry_6m": -14.0,
+      "expected_MDD_path_6m": -19.0,
+      "NDX_DD_6m": -16.0,
+      "key_assumptions": "Warsh communication or political coordination raises term-premium / independence concerns",
+      "rates_move": "long-end up; breakevens/gold/USD signals mixed",
+      "credit_move": "risk premia widen",
+      "trigger": "market questions Fed reaction function or Fed put",
+      "early_warning_indicator": "long yields rise on dovish policy headlines",
+      "probability": 0.1105
+    },
+    {
+      "scenario": "Growth shock / credit event",
+      "expected_DD_entry_6m": -24.0,
+      "expected_MDD_path_6m": -30.0,
+      "NDX_DD_6m": -30.0,
+      "key_assumptions": "earnings and credit reprice together; Fed easing arrives after risk assets fall",
+      "rates_move": "2Y lower; curve bull steepens",
+      "credit_move": "HY OAS > 500bp; bank/CRE stress",
+      "trigger": "payroll/claims deterioration plus HY OAS widening",
+      "early_warning_indicator": "HY OAS +75bp in 30d or NFCI above zero",
+      "probability": 0.1495
+    }
+  ],
+  "monitoring_dashboard": [
+    {
+      "indicator": "Fed funds target / effective rate",
+      "current_value": "DFF 3.63%",
+      "bullish_threshold": "benign cuts with 10Y stable",
+      "bearish_threshold": "cuts priced while 10Y rises",
+      "update_frequency": "daily/FOMC",
+      "source": "FRED/Fed",
+      "forecast_implication": "separates easing from term-premium stress"
+    },
+    {
+      "indicator": "10Y real yield",
+      "current_value": "DFII10 1.99%",
+      "bullish_threshold": "<1.75% and falling",
+      "bearish_threshold": ">2.25% or +40bp/3m",
+      "update_frequency": "daily",
+      "source": "FRED",
+      "forecast_implication": "duration-equity valuation pressure"
+    },
+    {
+      "indicator": "HY OAS",
+      "current_value": "2.76%",
+      "bullish_threshold": "<3.5%",
+      "bearish_threshold": ">5% or +75bp/30d",
+      "update_frequency": "daily",
+      "source": "FRED ICE BofA",
+      "forecast_implication": "distinguishes valuation pullback from credit event"
+    },
+    {
+      "indicator": "VIX / VIX curve",
+      "current_value": "VIX 17.26; VIX-VXV -3.59",
+      "bullish_threshold": "moderate VIX after deleveraging",
+      "bearish_threshold": "backwardation or VIX >25",
+      "update_frequency": "daily",
+      "source": "FRED CBOE",
+      "forecast_implication": "market-implied tail calibration"
+    },
+    {
+      "indicator": "RSP/SPY breadth",
+      "current_value": "20 obs -5.3%",
+      "bullish_threshold": ">0%",
+      "bearish_threshold": "<-8%",
+      "update_frequency": "daily",
+      "source": "Wind paid",
+      "forecast_implication": "breadth and concentration fragility"
+    },
+    {
+      "indicator": "AI capex/OCF",
+      "current_value": "3 SEC ratios; SPY Mag7 35.0%",
+      "bullish_threshold": "capex covered by FCF and revenue acceleration",
+      "bearish_threshold": "capex/OCF rises while cloud revenue slows",
+      "update_frequency": "quarterly",
+      "source": "SEC companyfacts / SSGA",
+      "forecast_implication": "AI tail amplifier"
+    },
+    {
+      "indicator": "Oil / tariffs / geopolitics",
+      "current_value": "NA local oil/DXY ledger",
+      "bullish_threshold": "oil lower, tariff risk contained",
+      "bearish_threshold": "oil shock or tariff escalation",
+      "update_frequency": "daily/news",
+      "source": "FRED/EIA/Reuters",
+      "forecast_implication": "stagflation and fiscal/geo tail overlay"
+    },
+    {
+      "indicator": "Warsh communications",
+      "current_value": "T0 dynamic; corpus incomplete",
+      "bullish_threshold": "stable independence and reaction-function signals",
+      "bearish_threshold": "long-end rises on dovish or political headlines",
+      "update_frequency": "event-driven",
+      "source": "Fed/White House/primary corpus",
+      "forecast_implication": "Fed credibility / independence scenario"
+    }
+  ],
+  "top_bearish_drivers": [
+    "Equity Valuation & Market Structure: Valuation/structure remains the clearest bearish local factor: forward P/E is 21.0x versus 19.9x 5y and 18.9x 10y averages, RSP/SPY is down 5.319265% over 20 observations, QQQ/SPY is up 6.286567%, and SPY top-10 concentration is 39.665085% with Mag7 at 35.045032%.",
+    "Rates & Liquidity: Restrictive rates are a clear risk input: DGS10 4.46% (0.37pp/3m) and DFII10 1.99% (0.19pp/3m). Liquidity is not in acute drain mode because WRESBAL is 3102810.0mm with 163253.0mm 3m change.",
+    "AI Bubble / Productivity: AI/mega-cap leadership remains strong and narrow: QQQ/SPY 6.286567%, XLK/SPY 12.622661%, RSP/SPY -5.319265%, SPY Mag7 35.045032%; SEC capex/OCF ratios: MSFT 0.661454x, META 0.589493x, GOOGL 0.779078x."
+  ],
+  "top_bullish_drivers": [
+    "Credit & Financial Stability: Credit/financial conditions remain an offset to left-tail risk: HY OAS is 2.76% and tightening, IG OAS is 0.76%, NFCI is -0.524, and HYG/LQD has improved over the past 20 observations."
+  ],
+  "missing_data": [
+    "SPX 6M option surface, downside skew, put-cost and dealer-gamma table.",
+    "OIS / fed-funds futures path through the 126-observation horizon.",
+    "AI revenue, cloud revenue, semis EPS revision, and company-specific capex tags where SEC primary tags are unavailable.",
+    "Official Warsh T0, if any; current official ledger leaves T0 unresolved.",
+    "True SPX 6M option surface, dealer-gamma, CTA/HF positioning, and exact put-cost ledger."
+  ],
+  "caveats": [
+    "This is an MVP forecast: auditable and reproducible, but not rolling-backtest calibrated.",
+    "FRED SP500 is the price-index resolution source; extended SPX is an alternate calibration layer only.",
+    "Official Warsh T0 remains unresolved; the forecast stays conditional until an official Federal Reserve or White House source establishes T0.",
+    "SPX 6M option surface, skew, put-cost, dealer gamma, OIS/fed-funds futures strip, AI revenue/cloud revenue, and semis EPS revisions remain incomplete."
+  ]
+}

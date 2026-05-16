@@ -1,0 +1,407 @@
+{
+  "schema_version": "woshi_capital_flow_source_ledger_v1",
+  "module": "capital_flow_treasury_demand",
+  "as_of": "2026-05-15 Asia/Shanghai",
+  "scout_type": "Treasury/refunding/foreign-demand capital-flow ledger",
+  "handoff_to_factor_cards": [
+    "F1_rates_liquidity",
+    "F6_credit_financial_stability",
+    "F8_fiscal_geo_structural_regime"
+  ],
+  "source_ledger": [
+    {
+      "ledger_id": "L1",
+      "source_name": "Most Recent Quarterly Refunding Documents (2026 Q2 hub)",
+      "source_url_or_path": "https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding/most-recent-quarterly-refunding-documents",
+      "url_or_doc": "https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding/most-recent-quarterly-refunding-documents",
+      "publisher": "U.S. Department of the Treasury",
+      "publication_date": "2026-05-06",
+      "observation_date": "2026 Q2 refunding document set",
+      "source_type": "official document hub webpage",
+      "source_priority": "primary",
+      "metric_family": "Treasury refunding/coupon sizes",
+      "metric_name": "Official May 2026 refunding package availability",
+      "numeric_value": null,
+      "unit": null,
+      "value_or_claim": "Official Treasury hub posted the 2026 Q2 refunding package, including policy statement, TBAC report, minutes, auction schedule, and buyback schedule.",
+      "capital_flow_axis": "flow_quantity",
+      "linked_factor_ids": [
+        "F1_rates_liquidity",
+        "F8_fiscal_geo_structural_regime"
+      ],
+      "direction_for_drawdown_risk": "mixed",
+      "why_relevant": "Anchors the authoritative May 2026 debt-supply package and release timing.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "Hub confirms the official package but does not itself provide the tenor-by-tenor numeric coupon table in the extracted text."
+    },
+    {
+      "ledger_id": "L2",
+      "source_name": "Fiscal Year 2026 Q2 Report - Treasury Presentation to TBAC",
+      "source_url_or_path": "https://home.treasury.gov/system/files/221/CombinedChargesforArchivesQ22026.pdf",
+      "url_or_doc": "https://home.treasury.gov/system/files/221/CombinedChargesforArchivesQ22026.pdf",
+      "publisher": "U.S. Department of the Treasury",
+      "publication_date": "2026-05-06",
+      "observation_date": "FY2026 Q3 borrowing estimate",
+      "source_type": "official PDF presentation",
+      "source_priority": "primary",
+      "metric_family": "Treasury refunding/coupon sizes",
+      "metric_name": "Privately held net marketable borrowing estimate, FY2026 Q3",
+      "numeric_value": 189.0,
+      "unit": "USD billions",
+      "value_or_claim": "Treasury OFP projected $189B of privately held net marketable borrowing in Q3 FY2026, assuming a $900B end-June cash balance.",
+      "capital_flow_axis": "flow_quantity",
+      "linked_factor_ids": [
+        "F1_rates_liquidity",
+        "F8_fiscal_geo_structural_regime"
+      ],
+      "direction_for_drawdown_risk": "up",
+      "why_relevant": "Shows ongoing debt supply that must be absorbed by private and foreign balance sheets.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "Borrowing estimate is assumption-sensitive to the stated cash-balance path."
+    },
+    {
+      "ledger_id": "L3",
+      "source_name": "Fiscal Year 2026 Q2 Report - Treasury Presentation to TBAC",
+      "source_url_or_path": "https://home.treasury.gov/system/files/221/CombinedChargesforArchivesQ22026.pdf",
+      "url_or_doc": "https://home.treasury.gov/system/files/221/CombinedChargesforArchivesQ22026.pdf",
+      "publisher": "U.S. Department of the Treasury",
+      "publication_date": "2026-05-06",
+      "observation_date": "FY2026 Q4 borrowing estimate",
+      "source_type": "official PDF presentation",
+      "source_priority": "primary",
+      "metric_family": "Treasury refunding/coupon sizes",
+      "metric_name": "Privately held net marketable borrowing estimate, FY2026 Q4",
+      "numeric_value": 671.0,
+      "unit": "USD billions",
+      "value_or_claim": "Treasury OFP projected $671B of privately held net marketable borrowing in Q4 FY2026, assuming a $950B end-September cash balance.",
+      "capital_flow_axis": "flow_quantity",
+      "linked_factor_ids": [
+        "F1_rates_liquidity",
+        "F8_fiscal_geo_structural_regime"
+      ],
+      "direction_for_drawdown_risk": "up",
+      "why_relevant": "Large projected issuance later in FY2026 implies continued duration-absorption pressure even if May coupon sizes were held steady.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "Borrowing estimate is assumption-sensitive to the stated cash-balance path."
+    },
+    {
+      "ledger_id": "L4",
+      "source_name": "Fiscal Year 2026 Q2 Report - Treasury Presentation to TBAC",
+      "source_url_or_path": "https://home.treasury.gov/system/files/221/CombinedChargesforArchivesQ22026.pdf",
+      "url_or_doc": "https://home.treasury.gov/system/files/221/CombinedChargesforArchivesQ22026.pdf",
+      "publisher": "U.S. Department of the Treasury",
+      "publication_date": "2026-05-06",
+      "observation_date": "May 2026 refunding expectation",
+      "source_type": "official PDF presentation",
+      "source_priority": "primary",
+      "metric_family": "Treasury refunding/coupon sizes",
+      "metric_name": "Primary dealer expectation for May 2026 coupon-size changes",
+      "numeric_value": 0.0,
+      "unit": "expected change count",
+      "value_or_claim": "All primary dealers expected no changes at the May refunding to nominal coupon, TIPS, or FRN issuance sizes.",
+      "capital_flow_axis": "flow_quantity",
+      "linked_factor_ids": [
+        "F1_rates_liquidity",
+        "F8_fiscal_geo_structural_regime"
+      ],
+      "direction_for_drawdown_risk": "mixed",
+      "why_relevant": "Suggests Treasury did not add a fresh coupon-size shock at the May refunding despite large financing needs.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "This is the dealer expectation captured in Treasury materials; the exact policy-statement size table was not transcribed separately in this run."
+    },
+    {
+      "ledger_id": "L5",
+      "source_name": "Treasury International Capital Data for January 2026",
+      "source_url_or_path": "https://home.treasury.gov/system/files/136/Press-notice-TIC-for-Mar-2026.pdf",
+      "url_or_doc": "https://home.treasury.gov/system/files/136/Press-notice-TIC-for-Mar-2026.pdf",
+      "publisher": "U.S. Department of the Treasury",
+      "publication_date": "2026-03-18",
+      "observation_date": "2026-01",
+      "source_type": "official press release PDF",
+      "source_priority": "primary",
+      "metric_family": "foreign official/private Treasury demand and TIC flows",
+      "metric_name": "Net TIC flows",
+      "numeric_value": -25.0,
+      "unit": "USD billions",
+      "value_or_claim": "January 2026 total net foreign acquisitions of long-term securities, short-term U.S. securities, and banking flows produced a net TIC outflow of $25.0B.",
+      "capital_flow_axis": "flow_direction",
+      "linked_factor_ids": [
+        "F1_rates_liquidity",
+        "F6_credit_financial_stability",
+        "F8_fiscal_geo_structural_regime"
+      ],
+      "direction_for_drawdown_risk": "up",
+      "why_relevant": "Net outflows signal less aggregate foreign balance-sheet support for U.S. funding conditions.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "TIC is monthly and lagged; January data may not represent conditions by the May 15, 2026 cutoff."
+    },
+    {
+      "ledger_id": "L6",
+      "source_name": "Treasury International Capital Data for January 2026",
+      "source_url_or_path": "https://home.treasury.gov/system/files/136/Press-notice-TIC-for-Mar-2026.pdf",
+      "url_or_doc": "https://home.treasury.gov/system/files/136/Press-notice-TIC-for-Mar-2026.pdf",
+      "publisher": "U.S. Department of the Treasury",
+      "publication_date": "2026-03-18",
+      "observation_date": "2026-01",
+      "source_type": "official press release PDF",
+      "source_priority": "primary",
+      "metric_family": "foreign official/private Treasury demand and TIC flows",
+      "metric_name": "Private versus official TIC split",
+      "numeric_value": null,
+      "unit": null,
+      "value_or_claim": "The January 2026 net TIC flow consisted of net private foreign outflows of $76.1B and net official foreign inflows of $51.1B.",
+      "capital_flow_axis": "flow_direction",
+      "linked_factor_ids": [
+        "F1_rates_liquidity",
+        "F6_credit_financial_stability",
+        "F8_fiscal_geo_structural_regime"
+      ],
+      "direction_for_drawdown_risk": "mixed",
+      "why_relevant": "Shows official-sector support partially offsetting private-sector withdrawal, important for judging durability of foreign duration demand.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "Mixed composition means aggregate support was uneven across investor types."
+    },
+    {
+      "ledger_id": "L7",
+      "source_name": "Treasury International Capital Data for January 2026",
+      "source_url_or_path": "https://home.treasury.gov/system/files/136/Press-notice-TIC-for-Mar-2026.pdf",
+      "url_or_doc": "https://home.treasury.gov/system/files/136/Press-notice-TIC-for-Mar-2026.pdf",
+      "publisher": "U.S. Department of the Treasury",
+      "publication_date": "2026-03-18",
+      "observation_date": "2026-01",
+      "source_type": "official press release PDF",
+      "source_priority": "primary",
+      "metric_family": "foreign official/private Treasury demand and TIC flows",
+      "metric_name": "Net foreign purchases of long-term U.S. securities",
+      "numeric_value": 63.5,
+      "unit": "USD billions",
+      "value_or_claim": "Foreign residents increased holdings of long-term U.S. securities with net purchases of $63.5B, including $42.0B from private investors and $21.4B from official institutions.",
+      "capital_flow_axis": "flow_quantity",
+      "linked_factor_ids": [
+        "F1_rates_liquidity",
+        "F6_credit_financial_stability",
+        "F8_fiscal_geo_structural_regime"
+      ],
+      "direction_for_drawdown_risk": "down",
+      "why_relevant": "Indicates continuing foreign support for U.S. duration broadly, even if Treasury-specific sponsorship was weaker.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "This aggregate includes securities beyond Treasury notes and bonds."
+    },
+    {
+      "ledger_id": "L8",
+      "source_name": "Treasury International Capital Data for January 2026",
+      "source_url_or_path": "https://home.treasury.gov/system/files/136/Press-notice-TIC-for-Mar-2026.pdf",
+      "url_or_doc": "https://home.treasury.gov/system/files/136/Press-notice-TIC-for-Mar-2026.pdf",
+      "publisher": "U.S. Department of the Treasury",
+      "publication_date": "2026-03-18",
+      "observation_date": "2026-01",
+      "source_type": "official press release PDF",
+      "source_priority": "primary",
+      "metric_family": "foreign official/private Treasury demand and TIC flows",
+      "metric_name": "Net foreign purchases of Treasury bonds and notes",
+      "numeric_value": -0.7,
+      "unit": "USD billions",
+      "value_or_claim": "Within January 2026 long-term U.S. securities flows, net foreign purchases of Treasury bonds and notes were -$0.7B overall.",
+      "capital_flow_axis": "flow_direction",
+      "linked_factor_ids": [
+        "F1_rates_liquidity",
+        "F6_credit_financial_stability",
+        "F8_fiscal_geo_structural_regime"
+      ],
+      "direction_for_drawdown_risk": "up",
+      "why_relevant": "Treasury-specific foreign demand is the key channel for duration absorption; a negative print weakens the support signal.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "One monthly print can be noisy and may not capture auction-date participation."
+    },
+    {
+      "ledger_id": "L9",
+      "source_name": "TREASURY AUCTION RESULTS (10-Year Note)",
+      "source_url_or_path": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20260513_2.pdf",
+      "url_or_doc": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20260513_2.pdf",
+      "publisher": "TreasuryDirect",
+      "publication_date": "2026-05-13",
+      "observation_date": "2026-05-13",
+      "source_type": "official auction result PDF",
+      "source_priority": "primary",
+      "metric_family": "auction tails, bid-to-cover, direct/indirect/dealer demand",
+      "metric_name": "10-year note bid-to-cover ratio",
+      "numeric_value": 2.3,
+      "unit": "ratio",
+      "value_or_claim": "The May 13, 2026 10-year note auction result showed total tenders of $57.567B against $25.000B accepted competitive amount, for a bid-to-cover ratio of 2.30.",
+      "capital_flow_axis": "flow_velocity",
+      "linked_factor_ids": [
+        "F1_rates_liquidity",
+        "F6_credit_financial_stability"
+      ],
+      "direction_for_drawdown_risk": "mixed",
+      "why_relevant": "Intermediate/long-duration auction quality is a direct test of whether Treasury supply is being absorbed without pushing term premium higher.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "Bidder-class allotments and the auction tail versus when-issued level were not extracted from the PDF text in this run."
+    },
+    {
+      "ledger_id": "L10",
+      "source_name": "TREASURY AUCTION RESULTS (2026-05-12 $80B nominal note auction)",
+      "source_url_or_path": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20260512_2.pdf",
+      "url_or_doc": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20260512_2.pdf",
+      "publisher": "TreasuryDirect",
+      "publication_date": "2026-05-12",
+      "observation_date": "2026-05-12",
+      "source_type": "official auction result PDF",
+      "source_priority": "primary",
+      "metric_family": "auction tails, bid-to-cover, direct/indirect/dealer demand",
+      "metric_name": "Bid-to-cover ratio for the 2026-05-12 $80B nominal note auction",
+      "numeric_value": 2.8,
+      "unit": "ratio",
+      "value_or_claim": "The May 12, 2026 auction-result PDF showed total tenders of $224.179B against $80.001B accepted competitive amount, for a bid-to-cover ratio of 2.80.",
+      "capital_flow_axis": "flow_velocity",
+      "linked_factor_ids": [
+        "F1_rates_liquidity",
+        "F6_credit_financial_stability"
+      ],
+      "direction_for_drawdown_risk": "down",
+      "why_relevant": "Provides a front-end auction-demand comparison against the softer 10-year result, helping assess whether absorption pressure is concentrated in longer duration.",
+      "access_status": "accessed_primary",
+      "confidence": "med",
+      "caveat": "The extracted snippet did not preserve the term label; this row relies on the accessed PDF and amount/date rather than a separately transcribed tenor field."
+    },
+    {
+      "ledger_id": "L11",
+      "source_name": "Primary Dealers",
+      "source_url_or_path": "https://www.newyorkfed.org/markets/primarydealers",
+      "url_or_doc": "https://www.newyorkfed.org/markets/primarydealers",
+      "publisher": "Federal Reserve Bank of New York",
+      "publication_date": null,
+      "observation_date": null,
+      "source_type": "official institutional webpage",
+      "source_priority": "primary",
+      "metric_family": "term-premium narratives and duration absorption",
+      "metric_name": "Primary dealer auction participation obligation",
+      "numeric_value": null,
+      "unit": null,
+      "value_or_claim": "The New York Fed states primary dealers are expected to bid on a pro-rata basis in all Treasury auctions at reasonably competitive prices and to participate consistently in Treasury outright operations.",
+      "capital_flow_axis": "flow_velocity",
+      "linked_factor_ids": [
+        "F1_rates_liquidity",
+        "F6_credit_financial_stability"
+      ],
+      "direction_for_drawdown_risk": "mixed",
+      "why_relevant": "Establishes the dealer backstop channel: weak end-user demand can be warehoused temporarily by dealers, with possible balance-sheet and term-premium consequences.",
+      "access_status": "accessed_primary",
+      "confidence": "high",
+      "caveat": "This is institutional guidance, not a real-time measure of dealer capacity or actual auction allotments."
+    },
+    {
+      "ledger_id": "L12",
+      "source_name": "Report to the Secretary of the Treasury from the Treasury Borrowing Advisory Committee",
+      "source_url_or_path": "https://home.treasury.gov/news/press-releases/sb0490",
+      "url_or_doc": "https://home.treasury.gov/news/press-releases/sb0490",
+      "publisher": "U.S. Department of the Treasury",
+      "publication_date": "2026-05-06",
+      "observation_date": "2026-05-05/06",
+      "source_type": "official report webpage",
+      "source_priority": "primary",
+      "metric_family": "term-premium narratives and duration absorption",
+      "metric_name": "Cross-market duration absorption narrative",
+      "numeric_value": null,
+      "unit": null,
+      "value_or_claim": "TBAC market discussion said Treasuries were the best-performing G10 bond index in 2026 and 10-year Treasury yields remained below cycle highs despite the oil/inflation shock, implying duration absorption remained comparatively resilient into early May.",
+      "capital_flow_axis": "flow_velocity",
+      "linked_factor_ids": [
+        "F1_rates_liquidity",
+        "F6_credit_financial_stability",
+        "F8_fiscal_geo_structural_regime"
+      ],
+      "direction_for_drawdown_risk": "down",
+      "why_relevant": "Provides contemporaneous official narrative that the U.S. duration market was still absorbing macro shocks better than peers, relevant to term-premium transmission into equities.",
+      "access_status": "accessed_primary",
+      "confidence": "med",
+      "caveat": "Narrative extraction from the webpage was partial and is not a substitute for a direct model-based term-premium series."
+    }
+  ],
+  "extraction_plan": [
+    {
+      "step": "refundingsupply",
+      "metric_family": "Treasury refunding/coupon sizes",
+      "primary_sources_used": [
+        "Most Recent Quarterly Refunding Documents hub",
+        "FY2026 Q2 Treasury Presentation to TBAC"
+      ],
+      "status": "done",
+      "notes": "Used accessed Treasury sources to anchor May 2026 refunding package timing, borrowing estimates, and dealer expectation of no coupon-size changes."
+    },
+    {
+      "step": "auctionquality",
+      "metric_family": "auction tails, bid-to-cover, direct/indirect/dealer demand",
+      "primary_sources_used": [
+        "TreasuryDirect auction result PDF dated 2026-05-12",
+        "TreasuryDirect auction result PDF dated 2026-05-13"
+      ],
+      "status": "partial",
+      "notes": "Bid-to-cover figures were extracted; bidder-class allotments and auction tails were not recovered within tool budget."
+    },
+    {
+      "step": "foreigndemand",
+      "metric_family": "foreign official/private Treasury demand and TIC flows",
+      "primary_sources_used": [
+        "Treasury International Capital Data for January 2026 press release PDF"
+      ],
+      "status": "done_with_lag",
+      "notes": "Captured latest directly accessed TIC release in hand, including aggregate, private, official, long-term, and Treasury-specific flows."
+    },
+    {
+      "step": "durationabsorption",
+      "metric_family": "term-premium narratives and duration absorption",
+      "primary_sources_used": [
+        "New York Fed Primary Dealers page",
+        "TBAC report to Treasury"
+      ],
+      "status": "partial",
+      "notes": "Captured official narrative and dealer-intermediation mechanism, but not a separate quantitative term-premium series."
+    }
+  ],
+  "credibility_rules": [
+    "Prefer accessed primary Treasury, TreasuryDirect, TIC, and Federal Reserve documents over search summaries or commentary.",
+    "Treat search summaries only as leads unless explicitly labeled search_summary_only; do not use them as numeric source of truth.",
+    "Separate publication_date from observation_date whenever the release date and economic period differ.",
+    "When an extracted page is partial or narrative, keep the claim qualitative and lower confidence instead of inferring missing numbers.",
+    "Flag unresolved gaps explicitly when bidder-class splits, auction tails, or later TIC months were not directly extracted before the as-of cutoff."
+  ],
+  "implication_for_capital_flows": {
+    "summary": "Accessed primary sources show heavy U.S. financing needs but no fresh May 2026 coupon-size escalation, mixed auction quality across duration buckets, and foreign support that remains present in official aggregates but is not cleanly Treasury-specific in the latest accessed TIC month.",
+    "supply_signal": "Treasury's Q2 FY2026 materials point to $189B of privately held net marketable borrowing in Q3 FY2026 and $671B in Q4 FY2026, while dealers expected no May refunding size changes. Supply pressure therefore remains large in level terms even though May itself was a hold-steady refunding.",
+    "auction_signal": "The accessed auction PDFs show a 2.30 bid-to-cover on the May 13 10-year note versus 2.80 on the May 12 $80B nominal note auction, suggesting longer duration is more sensitive to absorption than the front end. Because tails and bidder-class splits were not extracted, the balance between end-user demand and dealer warehousing is still unresolved.",
+    "foreign_demand_signal": "January 2026 TIC showed +$63.5B of net foreign purchases of long-term U.S. securities and +$51.1B of official inflows, but Treasury bonds and notes were -$0.7B overall that month. That means foreign support for U.S. duration broadly persisted, but Treasury-specific sponsorship was not clearly strong in the latest accessed month.",
+    "transmission_channel": "The New York Fed primary dealer framework shows auctions can clear through dealer intermediation even if end-user demand softens; if dealers must absorb more duration, balance-sheet costs can feed through into higher term premium and eventually tighter equity multiples.",
+    "evidence_quality_note": "Evidence quality is medium: the ledger relies mostly on directly accessed primary Treasury, TreasuryDirect, TIC, and New York Fed sources, but auction tails, bidder allocations, and a newer TIC month were not directly extracted before finalization. The May 2026 refunding size stance is well anchored; the foreign-demand and transmission details are directionally informative but incomplete."
+  },
+  "missing_data": [
+    "Exact tenor-by-tenor coupon sizes from the May 2026 Quarterly Refunding Policy Statement or auction-schedule PDF were not directly transcribed from source.",
+    "Auction tails versus when-issued levels and direct/indirect/dealer allotment shares for the accessed May 2026 auctions were not extracted from the result PDFs.",
+    "No directly accessed TIC release later than the January 2026 data (published March 18, 2026) was added before the 2026-05-15 cutoff.",
+    "No separate quantitative term-premium series (for example ACM or Kim-Wright style estimates) was directly accessed within tool budget."
+  ],
+  "do_not_use": [
+    "Social-media screenshots, desk chatter, or unsourced screenshots as source of truth.",
+    "Post-2026-05-15 commentary as contemporaneous evidence for this ledger.",
+    "Search-result snippets as numeric evidence unless explicitly marked search_summary_only.",
+    "TreasuryDirect 404 shells or redesigned-site placeholder pages as evidence of auction outcomes.",
+    "Secondary macro commentary that is not tied back to primary Treasury, TIC, TreasuryDirect, or Federal Reserve documents."
+  ],
+  "source_module": "woshi_capital_flow_treasury_refunding_foreign_demand",
+  "_collector": {
+    "collected_at": "2026-05-15T20:59:46Z",
+    "source": "main_agent_finalize",
+    "task_id": "woshi-capital-flow-treasury-demand-2026-05-15-v2",
+    "main_agent_path": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_capital_flow_source_scout_codex_sub2api_haoxiang_subagents_044411/woshi-capital-flow-treasury-demand-2026-05-15-v2/main_agent.jsonl",
+    "warnings": []
+  }
+}

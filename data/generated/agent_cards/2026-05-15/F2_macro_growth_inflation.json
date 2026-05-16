@@ -1,0 +1,167 @@
+{
+  "module": "F2_macro_growth_inflation",
+  "as_of": "2026-05-15 Asia/Shanghai",
+  "factor": "F2_macro_growth_inflation",
+  "weight": 15,
+  "factor_score": 0.5,
+  "weighted_contribution": 0.075,
+  "confidence": "medium",
+  "raw_indicators": [
+    {
+      "id": "T10YIE_level",
+      "indicator": "10-Year Breakeven Inflation Rate latest level",
+      "latest_value": 2.47,
+      "unit": "percent",
+      "date": "2026-05-14",
+      "change_1m": 0.1,
+      "change_3m": 0.2,
+      "direction_for_drawdown_risk": "higher long breakevens raise inflation-risk pressure",
+      "source": "FRED / Federal Reserve Bank of St. Louis",
+      "source_url": "https://fred.stlouisfed.org/series/T10YIE",
+      "caveat": "Market-implied long-horizon inflation compensation proxy."
+    },
+    {
+      "id": "T5YIE_level",
+      "indicator": "5-Year Breakeven Inflation Rate latest level",
+      "latest_value": 2.67,
+      "unit": "percent",
+      "date": "2026-05-14",
+      "change_1m": 0.08,
+      "change_3m": 0.25,
+      "direction_for_drawdown_risk": "higher 5Y breakevens raise near/intermediate inflation-risk pressure",
+      "source": "FRED / Federal Reserve Bank of St. Louis",
+      "source_url": "https://fred.stlouisfed.org/series/T5YIE",
+      "caveat": "Market-implied medium-horizon inflation compensation proxy."
+    },
+    {
+      "id": "DGS2_level",
+      "indicator": "2-Year Treasury Constant Maturity Rate latest level",
+      "latest_value": 3.98,
+      "unit": "percent",
+      "date": "2026-05-13",
+      "change_1m": 0.2,
+      "change_3m": 0.51,
+      "direction_for_drawdown_risk": "higher front-end yield can reflect sticky inflation or tighter expected policy",
+      "source": "FRED / Board of Governors H.15",
+      "source_url": "https://fred.stlouisfed.org/series/DGS2",
+      "caveat": "Front-end Treasury-rate anchor for policy-path repricing."
+    },
+    {
+      "id": "cy2026_eps_growth_pct",
+      "indicator": "CY2026 EPS growth estimate",
+      "latest_value": 21.0,
+      "unit": "percent",
+      "date": "2026-05-08",
+      "direction_for_drawdown_risk": "strong EPS growth offsets macro drawdown risk",
+      "source": "FactSet Earnings Insight",
+      "caveat": "Earnings breadth/revisions are not fully covered in local data."
+    }
+  ],
+  "latest_signal": "Inflation compensation is elevated/rising (T10YIE 2.47%, T5YIE 2.67%) and the front end is firmer, while CY2026 EPS growth around 21.0% is an offset; net signal is mildly bearish but not a hard-landing trigger.",
+  "evidence": [
+    {
+      "claim": "10Y breakeven inflation rose over three months.",
+      "value": "2.47%, +0.20pp/3m",
+      "source": "https://fred.stlouisfed.org/series/T10YIE",
+      "date": "2026-05-14",
+      "direction": "+",
+      "caveat": "Market-implied inflation compensation proxy, not a direct CPI print.",
+      "source_name": "FRED T10YIE",
+      "publisher": "Federal Reserve Bank of St. Louis",
+      "observation_date": "2026-05-14",
+      "unit": "percent"
+    },
+    {
+      "claim": "5Y breakeven inflation also rose over three months.",
+      "value": "2.67%, +0.25pp/3m",
+      "source": "https://fred.stlouisfed.org/series/T5YIE",
+      "date": "2026-05-14",
+      "direction": "+",
+      "caveat": "Medium-horizon inflation compensation is rising, but market pricing can also reflect risk premia.",
+      "source_name": "FRED T5YIE",
+      "publisher": "Federal Reserve Bank of St. Louis",
+      "observation_date": "2026-05-14",
+      "unit": "percent"
+    },
+    {
+      "claim": "Front-end Treasury pricing is firmer.",
+      "value": "2Y yield 3.98%, +0.51pp/3m",
+      "source": "https://fred.stlouisfed.org/series/DGS2",
+      "date": "2026-05-13",
+      "direction": "+",
+      "caveat": "Higher 2Y yields can reflect both sticky inflation and expected policy restraint rather than realized growth damage alone.",
+      "source_name": "FRED DGS2",
+      "publisher": "Board of Governors H.15 via FRED",
+      "observation_date": "2026-05-13",
+      "unit": "percent"
+    },
+    {
+      "claim": "Consensus earnings growth is still positive and offsets part of the macro risk.",
+      "value": "CY2026 EPS growth 21.0%",
+      "source": "/Users/weichy/code/finance_woshi/data/generated/agent_card_inputs/F2_macro_growth_inflation.json",
+      "date": "2026-05-08",
+      "direction": "-",
+      "caveat": "Embedded local snapshot carries the FactSet value, but revision breadth is not fully covered.",
+      "source_name": "FactSet Earnings Insight snapshot in embedded seed",
+      "publisher": "FactSet",
+      "observation_date": "2026-05-08",
+      "unit": "percent"
+    }
+  ],
+  "trigger_status": "watch",
+  "what_would_change_this_score": "Raise to +1 on hot CPI/PCE plus labor deterioration, ISM weakness, or broad EPS downgrades; lower to 0 on clean disinflation with stable labor and intact earnings breadth.",
+  "double_counting_guardrail": "Score real-economy growth/inflation mix here; financial contagion belongs in F6 and structural oil/tariff/geopolitical regime belongs in F8.",
+  "missing_data": [
+    "latest CPI/PCE and labor surprise data",
+    "ISM/retail sales/GDP nowcast if needed",
+    "earnings revision breadth beyond current FactSet snapshot"
+  ],
+  "schema_version": "woshi_factor_card_v2",
+  "source_ledger_dependencies": [
+    {
+      "module": "capital_flow_global_shock",
+      "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_global_shock.json",
+      "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_global_shock.json",
+      "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_global_shock*.json",
+      "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+      "exists": true,
+      "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+    },
+    {
+      "module": "capital_flow_ai_payback",
+      "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_ai_payback.json",
+      "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_ai_payback.json",
+      "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_ai_payback*.json",
+      "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+      "exists": true,
+      "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+    }
+  ],
+  "source_ledger_refs": [],
+  "capital_flow_axis_impacts": [
+    {
+      "axis": "flow_quantity",
+      "direction": "bearish",
+      "rationale": "Higher breakevens and firmer front-end rates imply stickier inflation/policy restraint, which can cap the amount of risk capital willing to add to broad equities."
+    },
+    {
+      "axis": "flow_direction",
+      "direction": "mixed",
+      "rationale": "Sticky inflation tilts flows away from broad cyclicals toward defensives/value, but still-positive EPS growth prevents a fully risk-off directional call."
+    },
+    {
+      "axis": "flow_velocity",
+      "direction": "mixed",
+      "rationale": "Macro repricing risk is elevated enough for faster rotations on data surprises, but current evidence supports watch rather than an active shock regime."
+    }
+  ],
+  "aggregation_notes": "Anchored on the embedded seed recommended_card with no named gap fill strong enough to overturn it. Use as bounded macro growth/inflation evidence only; do not infer financial contagion or geopolitical shock from this module.",
+  "contrary_evidence": [],
+  "_collector": {
+    "collected_at": "2026-05-15T21:04:59Z",
+    "source": "task_summary",
+    "task_id": "woshi-factor-F2-macro-growth-inflation-2026-05-15-v2",
+    "main_agent_path": "",
+    "original_module": "F2_macro_growth_inflation"
+  }
+}

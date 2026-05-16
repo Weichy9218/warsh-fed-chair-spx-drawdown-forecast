@@ -1,0 +1,152 @@
+{
+  "module": "F7_positioning_options_technicals",
+  "as_of": "2026-05-15 Asia/Shanghai",
+  "factor": "F7_positioning_options_technicals",
+  "weight": 8,
+  "factor_score": 0.5,
+  "weighted_contribution": 0.04,
+  "confidence": "medium",
+  "raw_indicators": [
+    {
+      "id": "VIXCLS_level",
+      "indicator": "CBOE Volatility Index: VIX latest level",
+      "latest_value": 17.26,
+      "unit": "index",
+      "date": "2026-05-14",
+      "change_1m": -1.1,
+      "change_3m": -3.34,
+      "direction_for_drawdown_risk": "lower VIX can indicate complacency, but is not bearish alone",
+      "source": "FRED / CBOE",
+      "source_url": "https://fred.stlouisfed.org/series/VIXCLS",
+      "caveat": "Options-implied volatility proxy; daily close."
+    },
+    {
+      "id": "VIXCLS_minus_VXVCLS",
+      "indicator": "VIX minus 3M VIX proxy",
+      "latest_value": -3.59,
+      "unit": "index",
+      "date": "2026-05-14",
+      "change_1m": "NA",
+      "change_3m": "NA",
+      "direction_for_drawdown_risk": "negative VIX-VXV indicates contango rather than spot panic",
+      "source": "FRED / derived locally",
+      "source_url": "https://fred.stlouisfed.org/series/VIXCLS ; https://fred.stlouisfed.org/series/VXVCLS",
+      "caveat": "Derived from FRED component series; use component metadata for source caveats."
+    },
+    {
+      "id": "equal_weight_vs_cap_weight_proxy",
+      "indicator": "RSP / SPY",
+      "latest_value": 0.272211,
+      "unit": "ratio",
+      "date": "2026-05-15",
+      "change_20_obs_pct": -5.319265,
+      "direction_for_drawdown_risk": "weak breadth is a bearish technical divergence",
+      "source": "Wind paid database",
+      "source_codes": "RSP.P,SPY.P",
+      "caveat": "Derived locally from Wind close series; not a resolution source."
+    },
+    {
+      "id": "growth_vs_sp500_proxy",
+      "indicator": "QQQ / SPY",
+      "latest_value": 0.962067,
+      "unit": "ratio",
+      "date": "2026-05-15",
+      "change_20_obs_pct": 6.286567,
+      "direction_for_drawdown_risk": "growth outperformance can indicate crowded leadership",
+      "source": "Wind paid database",
+      "source_codes": "QQQ.O,SPY.P",
+      "caveat": "Derived locally from Wind close series; not a resolution source."
+    }
+  ],
+  "latest_signal": "Positioning/technicals remain mildly bearish overall: calm vol pricing (VIX 17.26, VIX-VXV -3.59) argues against an active stress regime, but breadth is weak and leadership is increasingly narrow via RSP/SPY -5.319265% and QQQ/SPY +6.286567% over 20 observations.",
+  "evidence": [
+    {
+      "claim": "VIX is below stress levels and down over 3m.",
+      "value": "17.26 index; -3.34 over 3m",
+      "source": "https://fred.stlouisfed.org/series/VIXCLS",
+      "date": "2026-05-14",
+      "direction": "0",
+      "caveat": "Low VIX can reflect complacency but is not bearish by itself."
+    },
+    {
+      "claim": "VIX-VXV is negative, consistent with contango rather than backwardation.",
+      "value": "-3.59 index points",
+      "source": "https://fred.stlouisfed.org/series/VIXCLS ; https://fred.stlouisfed.org/series/VXVCLS",
+      "date": "2026-05-14",
+      "direction": "-",
+      "caveat": "Term structure is calm; no acute vol-stress trigger is firing."
+    },
+    {
+      "claim": "Equal-weight underperformance remains a bearish breadth divergence.",
+      "value": "RSP/SPY change over 20 obs: -5.319265%",
+      "source": "/Users/weichy/code/finance_woshi/data/generated/agent_card_inputs/F7_positioning_options_technicals.json",
+      "date": "2026-05-15",
+      "direction": "+",
+      "caveat": "Derived locally from Wind RSP.P and SPY.P closes; proxy breadth measure, not a resolution source."
+    },
+    {
+      "claim": "Growth leadership continues to outperform, signaling crowding in large-cap growth.",
+      "value": "QQQ/SPY change over 20 obs: +6.286567%",
+      "source": "/Users/weichy/code/finance_woshi/data/generated/agent_card_inputs/F7_positioning_options_technicals.json",
+      "date": "2026-05-15",
+      "direction": "+",
+      "caveat": "Derived locally from Wind QQQ.O and SPY.P closes; crowding signal is indirect."
+    }
+  ],
+  "trigger_status": "watch",
+  "what_would_change_this_score": "Raise to +1 or above if named gaps show materially expensive downside protection, negative dealer gamma / forced systematic selling risk, or VIX term-structure inversion; lower to 0 if breadth improves materially while vol remains orderly.",
+  "double_counting_guardrail": "Score positioning and market pricing here; do not treat low VIX as fundamental risk by itself.",
+  "missing_data": [
+    "SPX 6M IV/skew and put-cost",
+    "dealer gamma / CTA / HF positioning",
+    "put-call and ETF-flow evidence"
+  ],
+  "schema_version": "woshi_factor_card_v2",
+  "source_ledger_dependencies": [
+    {
+      "module": "capital_flow_policy_path",
+      "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_policy_path.json",
+      "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_policy_path.json",
+      "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_policy_path*.json",
+      "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+      "exists": true,
+      "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+    },
+    {
+      "module": "capital_flow_options_positioning",
+      "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_options_positioning.json",
+      "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_options_positioning.json",
+      "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_options_positioning*.json",
+      "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+      "exists": true,
+      "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+    }
+  ],
+  "source_ledger_refs": [],
+  "capital_flow_axis_impacts": [
+    {
+      "axis": "flow_quantity",
+      "direction": "mixed",
+      "rationale": "Orderly vol and contango imply no current options-driven contraction in aggregate risk capacity, but they do not negate crowding risk."
+    },
+    {
+      "axis": "flow_direction",
+      "direction": "bearish",
+      "rationale": "RSP/SPY weakness and QQQ/SPY strength imply flows are concentrated into narrow leadership rather than broad participation."
+    },
+    {
+      "axis": "flow_velocity",
+      "direction": "offset",
+      "rationale": "Negative VIX-VXV suggests no near-term forced deleveraging impulse from options markets yet; velocity risk is watch, not active."
+    }
+  ],
+  "aggregation_notes": "Embedded recommended_card retained as baseline because no named web-fillable gap was closed with contradictory source-dated evidence. Mildly positive score reflects narrow breadth/crowding, while low VIX and contango only offset and do not constitute standalone bearish fundamentals.",
+  "contrary_evidence": [],
+  "_collector": {
+    "collected_at": "2026-05-15T21:04:59Z",
+    "source": "task_summary",
+    "task_id": "woshi-factor-F7-positioning-options-technicals-2026-05-15-v2",
+    "main_agent_path": "",
+    "original_module": "F7_positioning_options_technicals"
+  }
+}

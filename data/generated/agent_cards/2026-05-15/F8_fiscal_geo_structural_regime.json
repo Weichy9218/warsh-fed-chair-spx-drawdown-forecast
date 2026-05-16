@@ -1,0 +1,112 @@
+{
+  "module": "F8_fiscal_geo_structural_regime",
+  "as_of": "2026-05-15 Asia/Shanghai",
+  "factor": "F8_fiscal_geo_structural_regime",
+  "weight": 10,
+  "factor_score": 0.5,
+  "weighted_contribution": 0.05,
+  "confidence": "low",
+  "raw_indicators": [
+    {
+      "id": "DGS10_level",
+      "indicator": "10-Year Treasury Constant Maturity Rate latest level",
+      "latest_value": 4.46,
+      "unit": "percent",
+      "date": "2026-05-13",
+      "change_1m": 0.16,
+      "change_3m": 0.37,
+      "direction_for_drawdown_risk": "higher long rates may reflect term-premium/fiscal pressure, but this is primarily scored in F1",
+      "source": "FRED / Board of Governors H.15",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10",
+      "caveat": "Nominal long-rate anchor for duration and term-premium risk."
+    },
+    {
+      "id": "T10Y2Y_level",
+      "indicator": "10-Year Treasury Minus 2-Year Treasury Spread latest level",
+      "latest_value": 0.47,
+      "unit": "percent",
+      "date": "2026-05-14",
+      "change_1m": -0.03,
+      "change_3m": -0.17,
+      "direction_for_drawdown_risk": "curve shape is a weak proxy for fiscal/term-premium regime",
+      "source": "FRED / Board of Governors H.15",
+      "source_url": "https://fred.stlouisfed.org/series/T10Y2Y",
+      "caveat": "Yield-curve slope proxy; complements locally computed DGS10-DGS2."
+    }
+  ],
+  "latest_signal": "Structural-regime risk remains a small watch item rather than an active left-tail trigger: local evidence shows elevated long-rate and curve proxies, but the direct auction, oil/DXY, and geopolitical shock ledgers needed to confirm broader fiscal/geopolitical stress are still missing.",
+  "evidence": [
+    {
+      "claim": "Local pack has long-rate and curve proxies but not a direct fiscal/geopolitical shock ledger.",
+      "value": "DGS10 4.46%, T10Y2Y 0.47pp",
+      "source": "FRED / Board of Governors H.15",
+      "date": "2026-05-13",
+      "direction": "0",
+      "caveat": "Useful context for regime pressure, but direct long-rate pricing belongs primarily in F1."
+    },
+    {
+      "claim": "Embedded seed baseline recommends a watch score because structural evidence coverage is incomplete.",
+      "value": "seed candidate factor_score 0.5, confidence low, trigger_status watch",
+      "source": "EMBEDDED_SEED_SUMMARY_JSON / INLINE_FACTOR_CARD_SEED_JSON",
+      "date": "2026-05-15",
+      "direction": "+",
+      "caveat": "This is the authoritative local evidence ledger for this bounded factor card."
+    }
+  ],
+  "trigger_status": "watch",
+  "what_would_change_this_score": "Raise on concrete auction stress, sustained oil/DXY surge, tariff/geopolitical/funding shock evidence, or Fed-independence pressure; lower to 0 if updated source-dated evidence shows no active structural stress and stable funding conditions.",
+  "double_counting_guardrail": "Score structural fiscal/geopolitical regime here; already-priced long-rate moves belong in F1.",
+  "missing_data": [
+    "Treasury auction / issuance stress",
+    "oil and DXY level plus 1M/3M changes",
+    "tariff/geopolitical/funding shock ledger"
+  ],
+  "schema_version": "woshi_factor_card_v2",
+  "source_ledger_dependencies": [
+    {
+      "module": "capital_flow_treasury_demand",
+      "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_treasury_demand.json",
+      "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_treasury_demand.json",
+      "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_treasury_demand*.json",
+      "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+      "exists": true,
+      "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+    },
+    {
+      "module": "capital_flow_global_shock",
+      "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_global_shock.json",
+      "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_global_shock.json",
+      "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_global_shock*.json",
+      "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+      "exists": true,
+      "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+    }
+  ],
+  "source_ledger_refs": [],
+  "capital_flow_axis_impacts": [
+    {
+      "axis": "flow_quantity",
+      "direction": "mixed",
+      "rationale": "Potential fiscal supply pressure could absorb balance-sheet capacity, but the local pack does not confirm active auction stress."
+    },
+    {
+      "axis": "flow_direction",
+      "direction": "mixed",
+      "rationale": "Geopolitical or tariff shocks could redirect capital toward safe havens and away from equities, but no direct shock ledger is confirmed in the local evidence."
+    },
+    {
+      "axis": "flow_velocity",
+      "direction": "mixed",
+      "rationale": "Structural headlines can accelerate reallocations when stress is active, yet current evidence supports only a watch status rather than an active trigger."
+    }
+  ],
+  "aggregation_notes": "Retain the embedded seed baseline. F8 captures structural fiscal/geopolitical regime risk as a bounded watch signal; do not double-count long-rate repricing already handled in F1.",
+  "contrary_evidence": [],
+  "_collector": {
+    "collected_at": "2026-05-15T21:04:59Z",
+    "source": "task_summary",
+    "task_id": "woshi-factor-F8-fiscal-geo-structural-regime-2026-05-15-v2",
+    "main_agent_path": "",
+    "original_module": "F8_fiscal_geo_structural_regime"
+  }
+}

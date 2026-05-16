@@ -1,0 +1,24 @@
+{
+  "report_path": "reports/woshi_2026-05-15/warsh_spx_report.md",
+  "figures": {
+    "distribution": "reports/woshi_2026-05-15/figures/drawdown_distribution.png",
+    "thresholds": "reports/woshi_2026-05-15/figures/threshold_probabilities.png",
+    "factors": "reports/woshi_2026-05-15/figures/factor_contributions.png",
+    "factor_radar": "reports/woshi_2026-05-15/figures/factor_radar.png",
+    "credit_offset": "reports/woshi_2026-05-15/figures/credit_offset_f6.png",
+    "scenarios": "reports/woshi_2026-05-15/figures/scenario_expected_drawdowns.png",
+    "market_breadth": "reports/woshi_2026-05-15/figures/market_breadth_lines.png",
+    "rates_credit_vol": "reports/woshi_2026-05-15/figures/rates_credit_vol_lines.png",
+    "chair_transition": "reports/woshi_2026-05-15/figures/chair_transition_extended.png"
+  },
+  "as_of": "2026-05-15",
+  "forecast_path": "data/generated/woshi_aggregate_forecast_latest.json",
+  "calibration_path": "data/generated/woshi_calibration_context.json",
+  "factor_cards_dir": "data/generated/agent_cards/2026-05-15",
+  "card_manifest_path": "data/generated/agent_cards/2026-05-15/manifest.json",
+  "capital_flow_ledger_dir": "data/generated/capital_flow_source_ledgers/2026-05-15",
+  "capital_flow_ledger_count": 5,
+  "source_runs": {
+    "run_1": "/Users/weichy/code/finance_woshi/runs/galaxy/2026-05-16/woshi_factor_cards_v2_codex_sub2api_haoxiang_subagents_ledgers_050010"
+  }
+}

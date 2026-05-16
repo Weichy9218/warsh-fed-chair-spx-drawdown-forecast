@@ -1,0 +1,20 @@
+# Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local app/editor state
+.DS_Store
+.claude/
+.env
+.env.*
+*.log
+
+# Local source snapshots, normalized ledgers, and run transcripts.
+# These are reproducible or license-sensitive evidence caches; publish compact
+# contexts/reports instead.
+data/raw/
+data/normalized/
+runs/

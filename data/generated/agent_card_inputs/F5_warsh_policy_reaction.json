@@ -1,0 +1,339 @@
+{
+  "schema_version": "woshi_agent_card_input_v1",
+  "full_context_schema_version": "woshi_factor_context_v2",
+  "case_id": "woshi_fed_chair",
+  "generated_at": "2026-05-16T07:28:54Z",
+  "as_of": "2026-05-15 Asia/Shanghai",
+  "module": "F5_warsh_policy_reaction",
+  "factor": "F5_warsh_policy_reaction",
+  "title": "F5 Warsh Policy Reaction Function",
+  "weight": 12,
+  "focus": "inflation tolerance, market drawdown tolerance, Fed put, QT/balance-sheet stance, independence, communication, Treasury coordination, AI productivity view",
+  "capital_flow_role": {
+    "primary_axis": "flow_velocity",
+    "secondary_axis": "flow_direction",
+    "role": "Warsh changes the policy-reaction valve: the same market state can reprice faster if Fed put, QT, or independence expectations move."
+  },
+  "source_ledger_dependencies": [
+    {
+      "module": "capital_flow_policy_path",
+      "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_policy_path.json",
+      "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_policy_path.json",
+      "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_policy_path*.json",
+      "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+      "exists": true,
+      "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+    }
+  ],
+  "output_contract": {
+    "posterior_contract": {
+      "schema_version": "woshi_factor_posterior_contract_v3",
+      "agent_output_role": "bounded factor posterior for deterministic aggregation",
+      "agent_must_model": [
+        "factor score on -2..+2 drawdown-risk scale",
+        "confidence based on evidence quality and recency",
+        "trigger state: inactive, watch, or active",
+        "source-dated evidence with value/source/date/caveat where available",
+        "what evidence would move the posterior up or down"
+      ],
+      "agent_must_not_model": [
+        "final SPX drawdown quantiles",
+        "threshold probabilities",
+        "global model weights",
+        "investment recommendation",
+        "T0/P0 resolution without official source"
+      ],
+      "aggregation_interface": "The aggregate script consumes factor_score, confidence, trigger_status, evidence, and missing_data. LLM narrative can guide diagnostics but cannot overwrite final probabilities."
+    },
+    "required_keys": [
+      "schema_version",
+      "module",
+      "as_of",
+      "factor",
+      "weight",
+      "factor_score",
+      "weighted_contribution",
+      "confidence",
+      "raw_indicators",
+      "latest_signal",
+      "evidence",
+      "trigger_status",
+      "what_would_change_this_score",
+      "double_counting_guardrail",
+      "missing_data",
+      "source_ledger_dependencies",
+      "source_ledger_refs",
+      "capital_flow_axis_impacts",
+      "aggregation_notes"
+    ],
+    "factor_score_scale": "integer or half-step in [-2,+2], positive means higher SPX DD_6m risk",
+    "weighted_contribution_formula": "weight * factor_score / 100",
+    "must_include": [
+      "raw data",
+      "latest value",
+      "historical percentile if available",
+      "direction",
+      "evidence",
+      "confidence",
+      "what would change this score"
+    ],
+    "forbidden": [
+      "final forecast quantiles",
+      "threshold probabilities",
+      "model weights",
+      "investment advice"
+    ]
+  },
+  "resolution": {
+    "event_trigger": "Kevin Warsh first official day as Chair of the Federal Reserve on or before 2027-01-31",
+    "event_source": "Official Federal Reserve or White House source",
+    "price_source": "FRED SP500",
+    "horizon_obs": 126,
+    "DD_entry_6m": "100 * (min SP500 close over 126 available observations including P0 as day 1 / P0 - 1)",
+    "MDD_path_6m": "largest peak-to-trough closing drawdown inside the same 126-observation window"
+  },
+  "double_counting_guardrail": "Do not score already-observed rates here; score Warsh reaction-function and event-shock risk relative to market expectations.",
+  "gap_policy": {
+    "web_fillable_missing_data": [
+      "Warsh speeches/testimony/op-eds primary corpus",
+      "market reaction around nomination/confirmation/swearing-in/first FOMC when available",
+      "Official Warsh T0/status update from Federal Reserve, White House, Congress.gov, or Senate Banking pages."
+    ],
+    "future_event_gaps": [
+      "first chaired FOMC and first press conference event-study rows if they have not happened yet"
+    ],
+    "structural_missing_data": [],
+    "rule": "Browse only for web_fillable_missing_data; report future/structural gaps without browse-looping."
+  },
+  "factor_card_seed": {
+    "schema_version": "woshi_factor_card_seed_v1",
+    "purpose": "Compact first-read evidence ledger for this factor. Use it before scanning the larger context arrays.",
+    "candidate": {
+      "factor_score": 0.5,
+      "confidence": "medium",
+      "trigger_status": "watch",
+      "weighted_contribution": 0.06
+    },
+    "raw_indicators": [
+      {
+        "id": "warsh_official_status",
+        "indicator": "Official Warsh T0/status ledger",
+        "latest_value": "unresolved_no_official_t0",
+        "current_official_chair": "Jerome H. Powell",
+        "source_count": 3,
+        "date": "2026-05-15T18:21:34Z",
+        "direction_for_drawdown_risk": "unresolved official T0 keeps event-study evidence unavailable",
+        "source": "data/normalized/events/warsh_official_status_ledger.csv"
+      }
+    ],
+    "latest_signal": "Warsh reaction-function risk is conditional rather than active: official-status ledger is unresolved_no_official_t0; current official chair page shows Jerome H. Powell; T0/P0 remain dynamic.",
+    "evidence": [
+      {
+        "claim": "Official ledger has not resolved Warsh T0.",
+        "value": "unresolved_no_official_t0",
+        "source": "warsh_official_status_ledger",
+        "date": "2026-05-15T18:21:34Z",
+        "direction": "neutral"
+      },
+      {
+        "claim": "Fed official chair page is still the source of truth for current chair.",
+        "value": "Jerome H. Powell",
+        "source": "Federal Reserve official page via local ledger",
+        "date": "2026-05-15T18:21:34Z",
+        "direction": "offset"
+      }
+    ],
+    "scoring_rationale": "Policy reaction uncertainty is a watch item, but local official-status evidence does not support an active market shock yet.",
+    "what_would_change_this_score": "Raise if official T0 resolves and first communications steepen long yields or weaken Fed-independence credibility; lower if communications anchor inflation and market expectations.",
+    "missing_data": [
+      "Warsh speeches/testimony/op-eds primary corpus",
+      "market reaction around nomination/confirmation/swearing-in/first FOMC when available",
+      "Official Warsh T0/status update from Federal Reserve, White House, Congress.gov, or Senate Banking pages.",
+      "first chaired FOMC and first press conference event-study rows if they have not happened yet"
+    ],
+    "source_boundary": "Local evidence is bounded by source_files. Browse only for gap_policy.web_fillable_missing_data.",
+    "process_guardrail": "Do not lower confidence because data was not visible in a transcript/tool output. Confidence should reflect evidence quality, source coverage, and recency. Never output runtime/tool-visibility phrases as missing data.",
+    "event_status_rule": "Senate confirmation, nomination, or committee action may support a transition-status note, but cannot resolve official T0/P0, cannot by itself set trigger_status=active, and cannot justify factor_score above +0.5. Scores above +0.5 require official first-day/swearing-in evidence or concrete source-dated market/policy evidence that changes the reaction-function risk."
+  },
+  "recommended_card": {
+    "schema_version": "woshi_factor_card_v2",
+    "module": "F5_warsh_policy_reaction",
+    "as_of": "2026-05-15 Asia/Shanghai",
+    "factor": "F5_warsh_policy_reaction",
+    "weight": 12,
+    "factor_score": 0.5,
+    "weighted_contribution": 0.06,
+    "confidence": "medium",
+    "raw_indicators": [
+      {
+        "id": "warsh_official_status",
+        "indicator": "Official Warsh T0/status ledger",
+        "latest_value": "unresolved_no_official_t0",
+        "current_official_chair": "Jerome H. Powell",
+        "source_count": 3,
+        "date": "2026-05-15T18:21:34Z",
+        "direction_for_drawdown_risk": "unresolved official T0 keeps event-study evidence unavailable",
+        "source": "data/normalized/events/warsh_official_status_ledger.csv"
+      }
+    ],
+    "latest_signal": "Warsh reaction-function risk is conditional rather than active: official-status ledger is unresolved_no_official_t0; current official chair page shows Jerome H. Powell; T0/P0 remain dynamic.",
+    "evidence": [
+      {
+        "claim": "Official ledger has not resolved Warsh T0.",
+        "value": "unresolved_no_official_t0",
+        "source": "warsh_official_status_ledger",
+        "date": "2026-05-15T18:21:34Z",
+        "direction": "neutral"
+      },
+      {
+        "claim": "Fed official chair page is still the source of truth for current chair.",
+        "value": "Jerome H. Powell",
+        "source": "Federal Reserve official page via local ledger",
+        "date": "2026-05-15T18:21:34Z",
+        "direction": "offset"
+      }
+    ],
+    "trigger_status": "watch",
+    "what_would_change_this_score": "Raise if official T0 resolves and first communications steepen long yields or weaken Fed-independence credibility; lower if communications anchor inflation and market expectations.",
+    "double_counting_guardrail": "Do not score already-observed rates here; score Warsh reaction-function and event-shock risk relative to market expectations.",
+    "missing_data": [
+      "Warsh speeches/testimony/op-eds primary corpus",
+      "market reaction around nomination/confirmation/swearing-in/first FOMC when available",
+      "Official Warsh T0/status update from Federal Reserve, White House, Congress.gov, or Senate Banking pages.",
+      "first chaired FOMC and first press conference event-study rows if they have not happened yet"
+    ],
+    "source_ledger_dependencies": [
+      {
+        "module": "capital_flow_policy_path",
+        "preferred_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_policy_path.json",
+        "current_path": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_policy_path.json",
+        "fallback_glob": "data/generated/capital_flow_source_ledgers/2026-05-15/capital_flow_policy_path*.json",
+        "source_prompt_path": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+        "exists": true,
+        "use_policy": "Inspect this source ledger before fresh browsing. Use it as evidence context, not as a factor score. If a new source changes the factor score, cite the source and add its ledger_id or source_url_or_path in source_ledger_refs."
+      }
+    ],
+    "source_ledger_refs": [],
+    "capital_flow_axis_impacts": [],
+    "aggregation_notes": "This card supplies a bounded factor posterior for deterministic aggregation. It does not set final forecast quantiles or model weights."
+  },
+  "quality_guardrails": {
+    "default_action": "Return recommended_card unless a named gap in gap_policy.web_fillable_missing_data is filled by concrete source-dated evidence that changes factor_score, confidence, or trigger_status.",
+    "tool_budget": {
+      "read_artifact_max_calls_for_agent_card_input": 1,
+      "do_not_reread_same_local_file": true,
+      "if_read_artifact_output_is_compressed": "Use recommended_card and embedded seed summary as authoritative local evidence."
+    },
+    "process_failures_forbidden": [
+      "factor_card_seed not exposed",
+      "candidate unavailable",
+      "not visible in surviving transcript",
+      "not visible in transcript",
+      "not visible",
+      "surviving transcript",
+      "tool budget",
+      "budget exhaustion",
+      "before budget exhaustion",
+      "unable to surface local seed",
+      "not surfaced"
+    ],
+    "missing_data_rule": "missing_data must name market/source gaps only. Never use transcript visibility, tool budget, artifact compression, or parsing trouble as missing market data.",
+    "event_status_rule": "Senate confirmation, nomination, or committee action may support a transition-status note, but cannot resolve official T0/P0, cannot by itself set trigger_status=active, and cannot justify factor_score above +0.5. Scores above +0.5 require official first-day/swearing-in evidence or concrete source-dated market/policy evidence that changes the reaction-function risk."
+  },
+  "historical_prior_summary": {
+    "rolling_126_window_count": 2388,
+    "rolling_126_baseline": {
+      "window_obs": 126,
+      "window_count": 2388,
+      "first_P0_date": "2016-05-16",
+      "last_P0_date": "2025-11-11",
+      "dd_entry_6m_quantiles": {
+        "q05": -23.031,
+        "q10": -17.72,
+        "q25": -8.608,
+        "q50": -3.442,
+        "q75": -0.99,
+        "q90": 0.0,
+        "q95": 0.0
+      },
+      "mdd_path_6m_quantiles": {
+        "q05": -26.486,
+        "q10": -19.778,
+        "q25": -13.048,
+        "q50": -8.485,
+        "q75": -5.213,
+        "q90": -3.13,
+        "q95": -2.797
+      },
+      "threshold_probabilities_dd_entry": {
+        "P_le_neg5": 0.3815,
+        "P_le_neg10": 0.2312,
+        "P_le_neg15": 0.1612,
+        "P_le_neg20": 0.0637,
+        "P_le_neg30": 0.0184
+      },
+      "worst_dd_entry_window": {
+        "start_index": 946,
+        "P0_date": "2020-02-19",
+        "P0": 3386.15,
+        "Pmin_date": "2020-03-23",
+        "Pmin": 2237.4,
+        "window_end_date": "2020-08-17",
+        "DD_entry_6m": -33.924959,
+        "MDD_path_6m": -33.924959,
+        "MDD_peak_date": "2020-02-19",
+        "MDD_trough_date": "2020-03-23"
+      },
+      "worst_mdd_path_window": {
+        "start_index": 844,
+        "P0_date": "2019-09-23",
+        "P0": 2991.78,
+        "Pmin_date": "2020-03-23",
+        "Pmin": 2237.4,
+        "window_end_date": "2020-03-23",
+        "DD_entry_6m": -25.215089,
+        "MDD_path_6m": -33.924959,
+        "MDD_peak_date": "2020-02-19",
+        "MDD_trough_date": "2020-03-23"
+      },
+      "coverage_note": "Baseline uses only observations exposed by the public FRED SP500 CSV endpoint. As of this build, that endpoint begins in 2016, so this is not a full post-1950 S&P 500 baseline."
+    },
+    "extended_rolling_126_window_count": 19087,
+    "source_coverage": {
+      "fred_sp500_first_date": "2016-05-16",
+      "fred_sp500_last_date": "2026-05-13",
+      "fred_sp500_observations": 2608,
+      "transition_rows_computed_from_fred": 1,
+      "transition_rows_total": 11,
+      "coverage_note": "Baseline uses only observations exposed by the public FRED SP500 CSV endpoint. As of this build, that endpoint begins in 2016, so this is not a full post-1950 S&P 500 baseline.",
+      "extended_spx_first_date": "1950-01-03",
+      "extended_spx_last_date": "2026-05-13",
+      "transition_rows_computed_from_extended_spx": 8
+    }
+  },
+  "missing_data": [
+    "Warsh speeches/testimony/op-eds primary corpus",
+    "market reaction around nomination/confirmation/swearing-in/first FOMC when available",
+    "Official Warsh T0/status update from Federal Reserve, White House, Congress.gov, or Senate Banking pages.",
+    "first chaired FOMC and first press conference event-study rows if they have not happened yet"
+  ],
+  "source_files": {
+    "agent_cards": "data/generated/agent_cards/2026-05-15",
+    "brief": "docs/woshi-forecast-brief.md",
+    "extended_spx_prices": "data/normalized/market/extended_spx_prices.csv",
+    "extended_spx_rolling_drawdowns": "data/normalized/market/extended_spx_rolling_126_drawdowns.csv",
+    "fed_chair_transitions_extended_spx": "data/normalized/events/fed_chair_transitions_extended_spx.csv",
+    "capital_flow_source_ledgers": "data/generated/capital_flow_source_ledgers/2026-05-15",
+    "capital_flow_source_scout_prompts": "data/questions/woshi-capital-flow-source-scout-prompts.jsonl",
+    "warsh_official_status_ledger": "data/normalized/events/warsh_official_status_ledger.csv"
+  },
+  "full_context_path": "data/generated/factor_contexts/F5_warsh_policy_reaction.json",
+  "read_policy": {
+    "first_read": "Use this compact file as the first-read source for scoring. Read it at most once.",
+    "factor_card_seed": "Inspect factor_card_seed before any broader extraction.",
+    "recommended_card": "recommended_card is the default complete output object unless source-dated gap evidence changes it.",
+    "source_ledgers": "If source_ledger_dependencies exist, inspect those ledgers before fresh browsing and cite used ledger_ids in source_ledger_refs.",
+    "full_context": "Read full_context_path only if a named scoring field is absent here.",
+    "web": "Browse only for gaps listed in gap_policy.web_fillable_missing_data."
+  }
+}
